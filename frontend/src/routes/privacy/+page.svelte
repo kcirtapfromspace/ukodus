@@ -4,7 +4,7 @@
 
 <SeoHead
 	title="Privacy Policy — Ukodus"
-	description="Privacy policy for Ukodus. No accounts, no tracking, no ads. Game data stored locally."
+	description="How Ukodus handles saved games, player IDs, leaderboard submissions, and optional Apple services on web and iOS."
 	url="https://ukodus.now/privacy/"
 />
 

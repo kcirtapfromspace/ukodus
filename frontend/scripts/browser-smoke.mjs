@@ -30,6 +30,25 @@ try {
   await new Promise(resolve => setTimeout(resolve, 100));
  }
  browser = await chromium.launch();
+ // Search engines and fetch-only agents must receive the same guides without running scripts.
+ const reader = await browser.newContext({ javaScriptEnabled: false });
+ const staticPage = await reader.newPage();
+ const sitemap = await reader.request.get(origin + '/sitemap.xml');
+ const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
+  .map(match => new URL(match[1]).pathname);
+ assert.ok(paths.includes('/play/') && paths.includes('/galaxy/'));
+ for (const path of paths) {
+  const response = await staticPage.goto(origin + path, { waitUntil: 'domcontentloaded' });
+  assert.equal(response?.status(), 200, path);
+  assert.ok(await staticPage.title(), path);
+  assert.equal(await staticPage.locator('link[rel="canonical"]').getAttribute('href'), 'https://ukodus.now' + path);
+  assert.ok(await staticPage.locator('main h1').innerText(), path);
+  assert.ok(await staticPage.locator('meta[name="description"]').getAttribute('content'), path);
+  assert.ok(await staticPage.locator('a[href="/llms.txt"]').count(), path);
+  if (path === '/play/') assert.match(await staticPage.locator('main').innerText(), /arrow keys/);
+  if (path === '/galaxy/') assert.match(await staticPage.locator('main').innerText(), /solving techniques/);
+ }
+ await reader.close();
  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
  /** @type {string[]} */
  const errors = [];
@@ -159,8 +178,17 @@ try {
  assert.doesNotThrow(() => JSON.parse(saved.game || ''));
  assert.doesNotThrow(() => JSON.parse(saved.stats || ''));
  assert.equal(await page.getByPlaceholder('ACE').count(), 0);
+ // Visit the prerendered Galaxy directly and verify that hydration enables its map and controls.
+ const star = { id: 'smoke', puzzle_hash: 'smoke', short_code: 'M1A2B3C4', difficulty: 'Easy',
+  se_rating: 2.3, techniques: ['NakedSingle'], play_count: 4 };
+ await page.route('**/api/v1/galaxy/overview', route => route.fulfill({ json: { nodes: [star], edges: [] } }));
+ await page.route('**/api/v1/galaxy/stats', route => route.fulfill({ json: { total_puzzles: 1, total_plays: 4 } }));
+ await page.goto(origin + '/galaxy/');
+ await page.getByRole('button', { name: 'Puzzle M1A2B3C4, Easy, 4 plays' }).waitFor();
+ await page.getByRole('button', { name: 'Filter sky' }).click();
+ await page.getByRole('complementary', { name: 'Galaxy filters' }).waitFor();
  assert.deepEqual(errors, []);
- console.log('Browser smoke passed: production WASM canvas, worker generation, modular proof replay and tamper rejection, keyboard edits, theme, player tag, and board restoration after reload and navigation.');
+ console.log('Browser smoke passed for the sitemap without JavaScript, the interactive Galaxy, WASM gameplay, proof replay, and saved boards.');
 } finally {
  await browser?.close();
  if (server.exitCode === null) {
