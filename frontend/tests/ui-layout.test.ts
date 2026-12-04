@@ -60,10 +60,10 @@ it('omits an unset player tag and captures only navigations with a destination U
   expect(posthogStore.capturePageView).toHaveBeenCalledExactlyOnceWith('https://ukodus.now/galaxy/?family=singles');
 });
 
-it('renders gameplay children and keeps browser-dependent routes compatible with static hosting', () => {
+it('renders gameplay children and prerenders the Play and Galaxy pages for static hosting', () => {
   render(PlayLayout, { children });
   expect(screen.getByRole('main')).toHaveTextContent('Route content');
   expect({ prerender, trailingSlash, playSsr, galaxySsr }).toEqual({
-    prerender: true, trailingSlash: 'always', playSsr: false, galaxySsr: false
+    prerender: true, trailingSlash: 'always', playSsr: true, galaxySsr: true
   });
 });
