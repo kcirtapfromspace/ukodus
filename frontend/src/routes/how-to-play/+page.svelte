@@ -10,7 +10,6 @@
 
 <main id="main-content" tabindex="-1" class="wrap">
 	<section class="page-intro">
-		<p class="kicker">Your first move starts here</p>
 		<h1>How to Play Sudoku</h1>
 		<p>
 			Fill every row, column, and 3&times;3 box with the digits 1&ndash;9.

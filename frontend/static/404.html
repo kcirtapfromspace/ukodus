@@ -4,16 +4,31 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/app-icon.png">
   <title>Page not found — Ukodus</title>
   <style>
-    body { margin: 12vh auto; max-width: 40rem; padding: 0 1.5rem; color: #26241f; background: #f6f1e7; font: 1rem/1.6 system-ui, sans-serif }
-    h1 { font-family: Georgia, serif } a { color: #654920 }
+    :root { color-scheme: light dark; --paper: #fcfbf9; --ink: #26232b; --muted: #5e5963; --line: #d9d5da; --accent: #61448a; }
+    @media (prefers-color-scheme: dark) { :root { --paper: #1c1b19; --ink: #f2ede4; --muted: #b9b1a5; --line: #494238; --accent: #cbb1f4; } }
+    * { box-sizing: border-box; }
+    body { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
+    header { padding-block: 1rem; border-bottom: 1px solid var(--line); }
+    .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-weight: 650; text-decoration: none; }
+    main { padding-block: clamp(3rem, 10vw, 8rem); }
+    small { font: 1rem monospace; color: var(--accent); }
+    h1 { margin: 1rem 0; font: 500 clamp(3rem,7vw,5rem)/1.05 Georgia, serif; letter-spacing: -.05em; }
+    p { color: var(--muted); }
+    nav { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
+    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 4px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   </style>
 </head>
 <body>
+  <header><a class="brand" href="/"><img src="/assets/app-icon.png" width="32" height="32" alt="">Ukodus</a></header>
   <main>
+    <small>404</small>
     <h1>Page not found</h1>
-    <p>You can <a href="/play/">play Sudoku</a>, <a href="/galaxy/">explore the puzzle Galaxy</a>, or return to the <a href="/">Ukodus homepage</a>.</p>
+    <p>Check the address or pick up a puzzle below.</p>
+    <nav aria-label="Explore Ukodus"><a href="/play/">Play Sudoku</a><a href="/galaxy/">Explore the Galaxy</a><a href="/how-to-play/">How to play</a></nav>
   </main>
 </body>
 </html>

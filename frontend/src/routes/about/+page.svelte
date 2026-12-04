@@ -16,7 +16,6 @@
 
 <main id="main-content" tabindex="-1" class="wrap">
 	<section class="page-intro">
-		<p class="kicker">Thoughtful puzzles. Shared discovery.</p>
 		<h1>Why Ukodus?</h1>
 		<p class="lead">
 			Ukodus is a free, open-source Sudoku platform with 46 techniques in its solver catalog,

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onDestroy, onMount } from 'svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+	import HintExample from '$lib/components/HintExample.svelte';
 	import GameCanvas from '$lib/game/GameCanvas.svelte';
 	import ShareButton from '$lib/components/ShareButton.svelte';
 	import StatsBar from '$lib/components/StatsBar.svelte';
@@ -9,7 +10,17 @@
 	import type { SudokuGame } from '$lib/wasm/loader';
 
 	let interactive = $state(false);
-	onMount(() => { interactive = true; });
+	// A narrow visit should not start a hidden board or overwrite a saved game.
+	onMount(() => {
+		function startWhenWide() {
+			if (window.innerWidth < 640) return;
+			interactive = true;
+			window.removeEventListener('resize', startWhenWide);
+		}
+		window.addEventListener('resize', startWhenWide);
+		startWhenWide();
+		return () => window.removeEventListener('resize', startWhenWide);
+	});
 
 	let game = $state<SudokuGame | null>(null);
 	let statsBar = $state<StatsBar>();
@@ -55,7 +66,8 @@
 	<header class="play-toolbar" id="play-toolbar">
 		<div>
 			<h1>Play Sudoku</h1>
-			<p>Choose a difficulty, use the arrow keys to move, and press 1–9 to place a digit. Press <kbd>?</kbd> for a hint.</p>
+			<p class="desktop-intro">Use the arrow keys to move, <kbd>1–9</kbd> to place a digit and <kbd>?</kbd> for a hint.</p>
+			<p class="phone-intro">Try a hint below, or open the iPhone app for touch controls. The full browser game uses a keyboard and a wider screen.</p>
 		</div>
 		<div class="play-actions">
 			<a href="/how-to-play/">Controls &amp; hints ↗</a>
@@ -68,6 +80,11 @@
 			<StatsBar bind:this={statsBar} {game} ontagclick={openTag} onleaderboard={openLeaderboard} />
 		</div>
 	{/if}
+	<section class="phone-play" aria-label="Play on a phone">
+		<HintExample linkToGame={false} />
+		<a class="btn primary" href="https://apps.apple.com/us/app/sudoku/id6758485043">Get the iPhone app <span aria-hidden="true">↗</span></a>
+		<a class="text-action" href="/galaxy/">Explore the Galaxy <span aria-hidden="true">→</span></a>
+	</section>
 	<noscript><p>Enable JavaScript to load the interactive board, or explore the <a href="/techniques/">Sudoku solving techniques</a>.</p></noscript>
 </main>
 
@@ -75,13 +92,20 @@
 <LeaderboardModal open={showLeaderboard} onclose={closeLeaderboard} />
 
 <style>
-	.play-layout { padding-block: 28px 36px; }
-	.play-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
-	.play-toolbar p { margin: 6px 0 0; color: var(--muted); }
+	.play-layout { padding-block: 24px 48px; max-width: 1110px; }
+	.phone-intro, .phone-play { display: none; }
+	.play-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 14px; }
+	.play-toolbar p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 	h1 { font-size: 32px; margin: 0; }
 	.play-actions { display: flex; align-items: center; gap: 24px; }
 	.play-actions a { font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
 	#stats-bar { margin-top: 8px; }
 	@media (max-width: 600px) { .play-toolbar { align-items: start; gap: 20px; flex-direction: column; } .play-actions { width: 100%; justify-content: space-between; } }
-	@media (max-width: 639px) { .game-share { display: none; } }
+	@media (max-width: 639px) {
+		.desktop-intro, .game-share, #game-container, #stats-bar { display: none; }
+		.phone-intro { display: block; }
+		.phone-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+		.phone-play :global(.example) { width: 100%; padding-block: 26px; margin-bottom: 12px; }
+		.play-toolbar { gap: 0; align-items: start; }
+	}
 </style>

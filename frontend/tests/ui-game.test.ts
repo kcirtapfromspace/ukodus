@@ -306,3 +306,18 @@ it('opens and dismisses gameplay dialogs and clears the periodic stats refresh w
   await vi.advanceTimersByTimeAsync(10000);
   expect(services.game.get_stats_json).not.toHaveBeenCalled();
 });
+
+it('keeps saved progress untouched on a narrow visit and restores it when the screen widens', async () => {
+  vi.stubGlobal('innerWidth', 390);
+  localStorage.setItem('sudoku_save', 'saved-game');
+  render(PlayPage);
+  await settle();
+  expect(services.loadWasm).not.toHaveBeenCalled();
+  expect(localStorage.getItem('sudoku_save')).toBe('saved-game');
+  vi.stubGlobal('innerWidth', 1024);
+  window.dispatchEvent(new Event('resize'));
+  await settle();
+  expect(services.game.load_state_json).toHaveBeenCalledWith('saved-game');
+  window.dispatchEvent(new Event('resize'));
+  expect(services.loadWasm).toHaveBeenCalledOnce();
+});

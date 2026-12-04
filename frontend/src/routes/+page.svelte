@@ -1,4 +1,5 @@
 <script lang="ts">
+	import HintExample from '$lib/components/HintExample.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 </script>
 
@@ -26,180 +27,90 @@
 	]}
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="hero" id="top">
-		<div>
-			<div class="kicker float-in delay-1">Every puzzle has a place</div>
-			<h1 class="float-in delay-2">Sudoku <span>Galaxy</span></h1>
-			<p class="subtitle float-in delay-3">
-				Play free Sudoku with step-by-step hints, then explore the puzzles on the Galaxy map.
-				Each star is a puzzle. Follow its connections to find others that use the same solving techniques.
-			</p>
-
-			<div class="chips float-in delay-4">
-				<div class="chip"><b>46</b> solving techniques</div>
-				<div class="chip"><b>8</b> difficulty tiers</div>
-				<div class="chip"><b>Share</b> via short codes</div>
-				<div class="chip"><b>Live</b> galaxy updates</div>
-			</div>
-
-			<div class="cta float-in delay-4">
-				<a class="btn primary" href="/play/">
-					<span class="dot" aria-hidden="true"></span>
-					Play Now
-				</a>
-				<a class="btn" href="/galaxy/">Explore Galaxy</a>
+<main id="main-content" tabindex="-1" class="wrap home">
+	<section class="product-hero" id="top" aria-labelledby="home-title">
+		<div class="hero-copy">
+			<p class="edition">Free online Sudoku</p>
+			<h1 id="home-title">Sudoku <em>Galaxy</em></h1>
+			<p class="lead">Find your next move with a hint that shows the logic. Then follow the same technique to another puzzle in the Galaxy.</p>
+			<div class="hero-actions">
+				<a class="btn primary desktop-play" href="/play/">Play Now <span aria-hidden="true">→</span></a>
+				<a class="btn primary mobile-hint" href="#hint-example">Try a hint <span aria-hidden="true">↓</span></a>
+				<a class="text-action" href="/galaxy/">Explore Galaxy <span aria-hidden="true">↗</span></a>
 			</div>
 		</div>
-
-		<figure class="galaxy-preview float-in delay-2" aria-label="Galaxy preview">
-			<svg viewBox="0 0 400 400" class="galaxy-mini" aria-hidden="true">
-				<defs>
-					<radialGradient id="glow-green" cx="50%" cy="50%" r="50%">
-						<stop offset="0%" stop-color="#22c55e" stop-opacity="0.6" />
-						<stop offset="100%" stop-color="#22c55e" stop-opacity="0" />
-					</radialGradient>
-					<radialGradient id="glow-amber" cx="50%" cy="50%" r="50%">
-						<stop offset="0%" stop-color="#f59e0b" stop-opacity="0.6" />
-						<stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
-					</radialGradient>
-					<radialGradient id="glow-red" cx="50%" cy="50%" r="50%">
-						<stop offset="0%" stop-color="#ef4444" stop-opacity="0.6" />
-						<stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
-					</radialGradient>
-					<radialGradient id="glow-purple" cx="50%" cy="50%" r="50%">
-						<stop offset="0%" stop-color="#9333ea" stop-opacity="0.6" />
-						<stop offset="100%" stop-color="#9333ea" stop-opacity="0" />
-					</radialGradient>
-				</defs>
-				<ellipse cx="120" cy="150" rx="80" ry="60" fill="#22c55e" opacity="0.08" />
-				<ellipse cx="280" cy="130" rx="70" ry="50" fill="#f59e0b" opacity="0.08" />
-				<ellipse cx="200" cy="280" rx="90" ry="65" fill="#9333ea" opacity="0.08" />
-				<line x1="100" y1="140" x2="140" y2="160" stroke="#22c55e" stroke-opacity="0.2" />
-				<line x1="140" y1="160" x2="130" y2="130" stroke="#22c55e" stroke-opacity="0.15" />
-				<line x1="260" y1="120" x2="290" y2="140" stroke="#f59e0b" stroke-opacity="0.2" />
-				<line x1="180" y1="270" x2="220" y2="290" stroke="#9333ea" stroke-opacity="0.2" />
-				<line x1="160" y1="180" x2="240" y2="220" stroke="#64748b" stroke-opacity="0.1" />
-				<circle cx="100" cy="140" r="6" fill="#86efac" opacity="0.9" />
-				<circle cx="140" cy="160" r="8" fill="#22c55e" opacity="0.9" />
-				<circle cx="130" cy="130" r="5" fill="#86efac" opacity="0.9" />
-				<circle cx="110" cy="170" r="4" fill="#22c55e" opacity="0.8" />
-				<circle cx="260" cy="120" r="7" fill="#f59e0b" opacity="0.9" />
-				<circle cx="290" cy="140" r="5" fill="#fb923c" opacity="0.9" />
-				<circle cx="270" cy="100" r="4" fill="#f59e0b" opacity="0.8" />
-				<circle cx="300" cy="160" r="6" fill="#fb923c" opacity="0.85" />
-				<circle cx="180" cy="270" r="9" fill="#9333ea" opacity="0.9" />
-				<circle cx="220" cy="290" r="6" fill="#a855f7" opacity="0.9" />
-				<circle cx="200" cy="250" r="5" fill="#9333ea" opacity="0.8" />
-				<circle cx="240" cy="270" r="4" fill="#a855f7" opacity="0.75" />
-				<circle cx="320" cy="250" r="7" fill="#ef4444" opacity="0.9" />
-				<circle cx="340" cy="270" r="5" fill="#dc2626" opacity="0.85" />
-				<circle cx="80" cy="260" r="5" fill="#1e293b" opacity="0.9" />
-				<circle cx="200" cy="180" r="6" fill="#0284c7" opacity="0.9" />
-				<circle cx="160" cy="80" r="4" fill="#86efac" opacity="0.7" />
-				<circle cx="340" cy="90" r="5" fill="#fb923c" opacity="0.8" />
-				<circle cx="180" cy="270" r="9" fill="none" stroke="#9333ea" stroke-opacity="0.4">
-				</circle>
-				<circle cx="140" cy="160" r="8" fill="none" stroke="#22c55e" stroke-opacity="0.4">
-				</circle>
-			</svg>
-			<figcaption><span>An illustrated puzzle constellation</span><a href="/galaxy/">Explore the map ↗</a></figcaption>
-		</figure>
+		<div id="hint-example" class="preview"><HintExample /></div>
 	</section>
 
-	<section class="section" id="features">
-		<h2>A universe of puzzles, visualized.</h2>
-		<p>
-			Every puzzle is a data point. The Galaxy maps them by technique,
-			difficulty, and player activity &mdash; revealing patterns in the
-			puzzle space.
-		</p>
-
-		<div class="grid">
-			<div class="card">
-				<h3>Galaxy Visualization</h3>
-				<p>
-					An interactive night-sky atlas where each bright star is a puzzle.
-					Constellations form around shared solving techniques. Zoom, pan, and
-					select a star to explore.
-				</p>
-			</div>
-			<div class="card">
-				<h3>Cross-platform Sharing</h3>
-				<p>
-					Share any puzzle with an 8-character code like
-					<code>M1A2B3C4</code>. Works across the web app, iOS, and
-					terminal UI &mdash; same engine, same puzzle.
-				</p>
-			</div>
-			<div class="card">
-				<h3>Technique Explorer</h3>
-				<p>
-					Filter the galaxy by solving technique: from simple singles to
-					advanced chains and forcing patterns. See which techniques cluster
-					together.
-				</p>
-			</div>
+	<section class="atlas-feature" id="features" aria-labelledby="atlas-title">
+		<a class="atlas-image" href="/galaxy/" aria-label="Open the interactive Sudoku Galaxy"><img src="/assets/galaxy-atlas.webp" width="1206" height="427" alt="A cluster of connected Sudoku puzzles in the Galaxy map" loading="lazy" /></a>
+		<div class="atlas-copy">
+			<h2 id="atlas-title">The puzzle atlas</h2>
+			<p>Each bright star is a puzzle. Select one to see its difficulty and solving techniques, or follow a connection to a related board.</p>
+			<a class="text-action" href="/galaxy/">Open the puzzle atlas <span aria-hidden="true">→</span></a>
 		</div>
 	</section>
 
-	<section class="section" id="ios">
-		<h2>Available on iOS</h2>
-		<p>
-			The same Rust engine compiled to native code. Fast puzzles, human-style
-			hints, Game Center leaderboards, and iCloud sync.
-		</p>
-		<div class="cta">
-			<a class="btn primary" href="https://apps.apple.com/us/app/sudoku/id6758485043">
-				<span class="dot" aria-hidden="true"></span>
-				Download on the App Store
-			</a>
-			<a class="btn" href="/app/">See demos &amp; details</a>
+	<section class="handbook" id="how" aria-labelledby="guides-title">
+		<h2 id="guides-title">Solving guides</h2>
+		<div class="guide-list">
+			<a href="/how-to-play/"><strong>How to play</strong><span>Rules, controls and your first hint</span><i aria-hidden="true">→</i></a>
+			<a href="/techniques/"><strong>Solving techniques</strong><span>Singles, wings, chains and more</span><i aria-hidden="true">→</i></a>
+			<a href="/difficulty/"><strong>Difficulty ratings</strong><span>What makes one puzzle harder than another</span><i aria-hidden="true">→</i></a>
 		</div>
 	</section>
 
-	<section class="section" id="how">
-		<h2>How it works</h2>
-		<p>
-			The Rust engine rates each puzzle using 46 catalogued solving
-			techniques and an SE-inspired engine score. The
-			Galaxy API collects anonymous play results and builds the
-			constellation in real time.
-		</p>
-
-		<div class="grid">
-			<div class="card">
-				<h3>Play a puzzle</h3>
-				<p>
-					Start a game at any difficulty tier. The WASM engine generates a
-					unique puzzle with a guaranteed single solution.
-				</p>
-			</div>
-			<div class="card">
-				<h3>Results flow in</h3>
-				<p>
-					When you finish, anonymous play data (time, difficulty, technique
-					profile) is sent to the Galaxy API. No accounts needed.
-				</p>
-			</div>
-			<div class="card">
-				<h3>Galaxy grows</h3>
-				<p>
-					New puzzles appear as stars, connected to similar puzzles. Live
-					WebSocket updates pulse new nodes into the visualization.
-				</p>
-			</div>
-		</div>
+	<section class="ios-link" id="ios" aria-labelledby="ios-title">
+		<img src="/assets/app-icon.png" width="52" height="52" alt="" loading="lazy" />
+		<div><h2 id="ios-title">Ukodus for iPhone</h2><p>Play by touch with the same puzzles and step-by-step hints.</p></div>
+		<a class="text-action" href="/app/">See the iOS app <span aria-hidden="true">→</span></a>
 	</section>
 </main>
 
 <style>
-	h1 span { display: block; color: var(--accent); }
-	.galaxy-preview { margin: 0; padding: 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 24px; transform: rotate(2deg); }
-	.galaxy-mini { display: block; width: 100%; height: auto; background-image: radial-gradient(var(--grid-strong) 1px, transparent 1px); background-size: 16px 16px; border-radius: 12px; }
-	figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px 4px 0; font-size: 10px; color: var(--muted); }
-	figcaption a { min-height: 44px; display: inline-flex; align-items: center; color: var(--ink); white-space: nowrap; }
-	#features .card:first-child { grid-column: 1 / -1; }
-	#ios { padding: 40px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
-	@media (max-width: 760px) { .galaxy-preview { max-width: 400px; margin-inline: auto; transform: none; } #ios { padding: 24px; } }
+	.home { padding-top: clamp(16px,3.2vw,44px); }
+	.product-hero { display: grid; grid-template-columns: .91fr 1.09fr; gap: 12px; align-items: stretch; }
+	.hero-copy { display: flex; flex-direction: column; justify-content: end; align-items: start; padding: clamp(26px,4.3vw,60px); background: var(--surface-muted); border-radius: 18px; }
+	.edition { margin: 0 0 clamp(26px,5vw,72px); color: var(--muted); font: 500 12px/1.3 var(--mono); }
+	h1 { font-size: clamp(62px,7.2vw,110px); line-height: .92; letter-spacing: -.065em; margin: 0 0 26px; }
+	h1 em { display: block; font-weight: 450; color: var(--accent); }
+	.lead { margin: 0; max-width: 36ch; color: var(--muted); font-size: clamp(15px,1.4vw,19px); line-height: 1.55; }
+	.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 26px; }
+	.mobile-hint { display: none; }
+	.preview { display: grid; min-width: 0; scroll-margin-top: 80px; }
+	.atlas-feature { display: grid; grid-template-columns: 1.16fr .84fr; align-items: center; gap: clamp(28px,5vw,80px); margin: clamp(48px,6vw,88px) 0; }
+	.atlas-image { display: block; border-radius: 14px; overflow: hidden; background: #101421; }
+	.atlas-image img { display: block; width: 100%; height: auto; aspect-ratio: 2.25; object-fit: cover; transition: transform 220ms ease; }
+	.atlas-image:hover img { transform: scale(1.025); }
+	.home h2 { margin: 0; font-size: clamp(28px,3.2vw,48px); }
+	.atlas-copy p, .ios-link p { color: var(--muted); max-width: 42ch; line-height: 1.65; }
+	.handbook { display: grid; grid-template-columns: .74fr 1.26fr; gap: 24px; border-top: 1px solid var(--border); padding-block: 36px; }
+	.guide-list a { min-height: 66px; padding: 14px 5px; display: grid; grid-template-columns: 1fr 1.4fr auto; align-items: center; gap: 16px; border-bottom: 1px solid var(--border); }
+	.guide-list a:hover { text-decoration: none; color: var(--accent); }
+	.guide-list strong { font-size: 16px; font-weight: 600; }
+	.guide-list span, .ios-link p { font-size: 14px; }
+	.guide-list span { color: var(--muted); }
+	.guide-list i { font-style: normal; }
+	.ios-link { display: flex; align-items: center; gap: 18px; background: var(--surface-muted); border-radius: 12px; padding: 24px 28px; margin-top: 26px; }
+	.ios-link img { border-radius: 12px; }
+	.ios-link h2 { font: 600 20px/1.3 var(--sans); }
+	.ios-link p { margin: 2px 0 0; max-width: none; }
+	.ios-link a { margin-left: auto; white-space: nowrap; }
+	@media(max-width:760px) {
+		.product-hero { grid-template-columns: 1fr; gap: 8px; }
+		.hero-copy { padding: 28px 24px; }
+		.edition { margin-bottom: 20px; }
+		h1 { font-size: clamp(48px,8.2vw,64px); margin-bottom: 14px; }
+		h1 em { display: inline; }
+		.hero-actions { margin-top: 16px; }
+		.atlas-feature, .handbook { grid-template-columns: 1fr; }
+		.atlas-feature { gap: 22px; }
+		.guide-list a { grid-template-columns: 1fr auto; gap: 4px; }
+		.guide-list span { grid-column: 1; }
+		.guide-list i { grid-column: 2; grid-row: 1 / 3; }
+		.ios-link { flex-wrap: wrap; padding: 22px; }
+		.ios-link > div { flex: 1; min-width: 160px; }
+		.ios-link a { margin-left: 0; }
+	}
+	@media(max-width:639px) { .desktop-play { display: none; } .mobile-hint { display: inline-flex; } }
 </style>

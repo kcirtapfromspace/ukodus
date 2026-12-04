@@ -27,7 +27,6 @@
 
 <main id="main-content" tabindex="-1" class="wrap">
 	<section class="page-intro">
-		<p class="kicker">Find your next challenge</p>
 		<h1>Difficulty Levels</h1>
 		<p>
 			Every Ukodus puzzle is rated using two systems: a technique-based

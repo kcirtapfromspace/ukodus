@@ -9,14 +9,14 @@
 		{ id: 'demo-wasm', label: 'WASM' }
 	];
 	const features = [
-		{ number: '01', title: 'A reason behind every hint.', text: 'Follow the logic, one step at a time. Hints explain the solving technique, so you learn something with every puzzle.' },
-		{ number: '02', title: 'A challenge that fits.', text: 'Difficulty is measured by the techniques a puzzle takes to solve. Find your rhythm, then work your way up.' },
-		{ number: '03', title: 'Space to concentrate.', text: 'No ads or tracking in the iOS app. Your progress stays on your device, with optional Game Center and iCloud.' }
+		{ title: 'A reason behind every hint.', text: 'Follow the logic, one step at a time. Hints explain the solving technique, so you learn something with every puzzle.' },
+		{ title: 'A challenge that fits.', text: 'Difficulty is measured by the techniques a puzzle takes to solve. Find your rhythm, then work your way up.' },
+		{ title: 'Space to concentrate.', text: 'No ads or tracking in the iOS app. Your progress stays on your device, with optional Game Center and iCloud.' }
 	];
 </script>
 
 <SeoHead
-	title="Ukodus for iOS — Sudoku with teeth"
+	title="Ukodus for iOS — Sudoku for iPhone"
 	description="Thoughtful Sudoku for iPhone. Unique puzzles, human-style difficulty, and hints that explain the logic. Free on the App Store."
 	url="https://ukodus.now/app/"
 	jsonLd={{
@@ -39,15 +39,15 @@
 <main id="main-content" tabindex="-1" class="wrap app-page">
 	<section class="app-hero" id="top" aria-labelledby="app-title">
 		<div class="hero-copy float-in">
-			<p class="eyebrow"><span class="availability" aria-hidden="true"></span> A little focus, wherever you go.</p>
-			<h1 id="app-title">Sudoku <br /><span>with teeth.</span></h1>
-			<p class="hero-description">Beautifully simple. Satisfyingly difficult. A Sudoku app for the quiet pleasure of figuring it out.</p>
+
+			<h1 id="app-title">Sudoku <br /><span>for iPhone.</span></h1>
+			<p class="hero-description">Tap to place a digit or add a pencil mark. Ask for a hint to see the technique behind your next move.</p>
 			<div class="hero-actions">
 				{@render downloadLink()}
 				<a class="text-link" href="/play/">Play in browser <span aria-hidden="true">↗</span></a>
 			</div>
-			<p class="download-note">Free for iPhone. Just you and the next move.</p>
-			<div class="hero-footnote"><span class="mini-grid" aria-hidden="true"></span><p>One solution. Every puzzle.<br /><span>Hints that show you why.</span></p></div>
+			<p class="download-note">Free on the App Store.</p>
+
 		</div>
 		<div class="phone-stage float-in delay-2">
 			<div class="phone-halo" aria-hidden="true"></div>
@@ -56,22 +56,22 @@
 	</section>
 
 	<div class="product-strip" aria-label="App highlights">
-		<span>Made for thoughtful play</span>
-		<p>Logical hints <i aria-hidden="true">/</i> Human-rated difficulty <i aria-hidden="true">/</i> No ads in the iOS app</p>
+		<span>iOS features</span>
+		<p>Logical hints <i aria-hidden="true">/</i> Technique-based difficulty <i aria-hidden="true">/</i> No ads in the iOS app</p>
 		<a href="#why" aria-label="Discover the app features">Explore <span aria-hidden="true">↓</span></a>
 	</div>
 
 	<section class="app-section features" id="why" aria-labelledby="features-title">
 		<div class="section-intro">
-			<p class="eyebrow">The joy is in the solving</p>
-			<h2 id="features-title">Less distraction.<br /><em>More discovery.</em></h2>
-			<p>From the first obvious number to the last unexpected connection, every detail gives you room to think.</p>
+
+			<h2 id="features-title">Playing on iPhone</h2>
+			<p>Use the same solving techniques on iPhone and in the browser.</p>
 			<a class="text-link" href="/techniques/">Meet the solving techniques <span aria-hidden="true">↗</span></a>
 		</div>
 		<div class="feature-list">
 			{#each features as feature}
 				<article class="feature">
-					<span class="feature-number">{feature.number}</span>
+
 					<div><h3>{feature.title}</h3><p>{feature.text}</p></div>
 				</article>
 			{/each}
@@ -80,7 +80,7 @@
 
 	<section class="app-section demo-section" id="demos" aria-labelledby="demos-title">
 		<div class="section-heading">
-			<div><p class="eyebrow">The same logic, everywhere</p><h2 id="demos-title">Find your way to play.</h2></div>
+			<div><h2 id="demos-title">Watch a demo</h2></div>
 			<p>On your phone, in your browser, or at the terminal. One shared engine keeps every puzzle honest.</p>
 		</div>
 		<div class="demo-shell">
@@ -119,22 +119,21 @@ python3 serve.py 8080</code></pre>
 
 	<section class="closing-section" aria-labelledby="closing-title">
 		<img src="/assets/app-icon.png" alt="" width="56" height="56" loading="lazy" />
-		<p class="eyebrow">Your next small obsession</p>
-		<h2 id="closing-title">Make room for<br /><em>one more puzzle.</em></h2>
+
+		<h2 id="closing-title">Play Ukodus on iPhone</h2>
 		<div class="hero-actions">{@render downloadLink()}<a class="text-link" href="/play/">Play in browser <span aria-hidden="true">↗</span></a></div>
 	</section>
 </main>
 
 <style>
-	.app-page { --app-accent: #a64d29; padding-top: 0; padding-bottom: 0; }
-	:global([data-theme='dark']) .app-page { --app-accent: #efa878; }
-	:global([data-theme='high-contrast']) .app-page { --app-accent: #ffc091; }
+	.app-page { padding-top: 0; padding-bottom: 0; }
+
 	.app-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 64px; align-items: center; padding: 48px 0 52px; overflow: clip; }
 	.hero-copy { padding: 14px 0 24px; }
 	.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 24px; font-size: 11px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: var(--muted); }
-	.availability { width: 6px; height: 6px; border-radius: 50%; background: var(--app-accent); }
+
 	h1 { margin: 0 0 28px; font-size: clamp(60px, 7.6vw, 98px); line-height: 0.97; font-weight: 550; letter-spacing: -0.065em; }
-	h1 span { color: var(--app-accent); }
+	h1 span { color: var(--accent); }
 	.hero-description { max-width: 35ch; margin: 0 0 30px; font-size: 18px; line-height: 1.65; color: var(--muted); text-wrap: pretty; }
 	.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
 	.store-link { display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; min-height: 60px; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); border-radius: 12px; transition: transform 200ms ease, box-shadow 200ms ease; }
@@ -148,10 +147,7 @@ python3 serve.py 8080</code></pre>
 	.text-link span { transition: transform 200ms ease; }
 	.text-link:hover span { transform: translate(2px, -2px); }
 	.download-note { font-size: 11px; color: var(--muted); margin: 14px 0 0; }
-	.hero-footnote { display: flex; align-items: center; gap: 14px; margin-top: 50px; }
-	.hero-footnote p { margin: 0; font-size: 12px; line-height: 1.7; }
-	.hero-footnote p span { color: var(--muted); }
-	.mini-grid { width: 32px; height: 32px; flex-shrink: 0; border: 1px solid var(--faint); background: repeating-linear-gradient(0deg, transparent 0 9px, var(--grid-strong) 9px 10px), repeating-linear-gradient(90deg, transparent 0 9px, var(--grid-strong) 9px 10px); transform: rotate(-8deg); }
+
 	.phone-stage { position: relative; padding: 4px 0 0; --phone-width: 270px; }
 	.phone-halo { position: absolute; inset: 12% -10% 12%; border: 1px solid var(--grid-strong); border-radius: 50%; background: radial-gradient(ellipse, #db9e6720, transparent 70%); transform: rotate(-18deg); }
 	.phone-halo::after { content: ''; position: absolute; inset: -25px; border: 1px solid var(--grid); border-radius: inherit; }
@@ -163,12 +159,12 @@ python3 serve.py 8080</code></pre>
 	.app-section { padding: 96px 0; scroll-margin-top: 100px; }
 	.features, .engine-section { display: grid; grid-template-columns: 1fr 1.1fr; gap: 100px; }
 	h2 { margin: 0 0 24px; font: 500 clamp(32px, 3.8vw, 48px)/1.1 var(--serif); letter-spacing: -0.045em; text-wrap: balance; }
-	h2 em { font-weight: 400; color: var(--app-accent); }
+	h2 em { font-weight: 400; color: var(--accent); }
 	.section-intro > p:not(.eyebrow), .section-heading > p, .engine-copy > p { max-width: 43ch; margin: 0 0 20px; font-size: 15px; color: var(--muted); line-height: 1.75; text-wrap: pretty; }
-	.feature { display: grid; grid-template-columns: 28px 1fr; gap: 22px; padding: 27px 0; border-bottom: 1px solid var(--grid-strong); }
+	.feature { display: block; padding: 27px 0; border-bottom: 1px solid var(--grid-strong); }
 	.feature:first-child { padding-top: 0; }
 	.feature:last-child { border-bottom: 0; padding-bottom: 0; }
-	.feature-number { padding-top: 4px; color: var(--app-accent); font: 11px var(--mono); }
+
 	.feature h3 { margin: 0 0 10px; font-size: 18px; font-weight: 500; letter-spacing: -0.025em; }
 	.feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.75; }
 	.demo-section { border-block: 1px solid var(--grid-strong); }
@@ -192,7 +188,7 @@ python3 serve.py 8080</code></pre>
 	.developer-details pre { max-width: 100%; margin: 0 0 16px; font-size: 10px; }
 	.closing-section { text-align: center; padding: 64px 24px 72px; margin-bottom: 64px; border-radius: 28px; border: 1px solid var(--grid-strong); background: color-mix(in srgb, var(--paper2) 72%, transparent); }
 	.closing-section > img { border-radius: 15px; margin-bottom: 24px; }
-	.closing-section .eyebrow, .closing-section .hero-actions { justify-content: center; }
+	.closing-section .hero-actions { justify-content: center; }
 	.closing-section h2 { margin-bottom: 32px; }
 	@media (max-width: 1050px) { .app-hero { gap: 28px; } .hero-actions { gap: 16px; } .features, .engine-section { gap: 48px; } .product-strip > span { display: none; } }
 	@media (max-width: 760px) {
@@ -201,7 +197,7 @@ python3 serve.py 8080</code></pre>
 		h1 { font-size: clamp(62px, 12vw, 84px); margin-bottom: 24px; }
 		.eyebrow { font-size: 10px; margin-bottom: 20px; }
 		.hero-description { font-size: 16px; max-width: 35ch; margin-bottom: 24px; }
-		.hero-footnote { display: none; }
+
 		.phone-stage { --phone-width: 264px; padding-bottom: 4px; }
 		.phone-halo { inset: 12% 8%; }
 		.product-strip { padding: 18px 8px; }

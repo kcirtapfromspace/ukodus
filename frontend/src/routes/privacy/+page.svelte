@@ -10,7 +10,6 @@
 
 <main id="main-content" tabindex="-1" class="wrap">
 	<section class="page-intro">
-		<p class="kicker">Your data, explained</p>
 		<h1>Privacy Policy</h1>
 		<p><strong>Last updated:</strong> February 14, 2026</p>
 		<p>

@@ -275,24 +275,14 @@
 	<div class="canvas-frame">
 		<canvas bind:this={canvasEl} id="game-canvas" tabindex="0" aria-label="Sudoku game board. Arrow keys move, digits enter numbers, and question mark requests a hint." width="1000" height="700"></canvas>
 	</div>
-	<div class="mobile-warning">
-		<span class="board-placeholder" aria-hidden="true"></span>
-		<p class="kicker">Made for a little more space</p><h2>Take your next puzzle<br />to iPhone.</h2>
-		<p>The browser game uses a keyboard and a wider screen. On your phone, the iOS app gives every move room to breathe.</p>
-		<a class="btn primary" href="https://apps.apple.com/us/app/sudoku/id6758485043">Get the iOS app ↗</a>
-		<a class="mobile-guide" href="/how-to-play/">Learn the rules while you’re here</a>
-	</div>
 </div>
 
 <style>
 	.canvas-area { display: flex; align-items: center; justify-content: center; min-width: 0; }
 	.canvas-frame { max-width: 100%; padding: 6px; border: 1px solid var(--border); background: var(--paper); border-radius: 16px; line-height: 0; overflow: hidden; }
 	:global(#game-canvas) { display: block; max-width: 100%; height: auto !important; border-radius: 10px; }
-	.game-state, .mobile-warning { min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; }
-	.game-state h2, .mobile-warning h2 { margin: 0 0 16px; font-size: 32px; }
-	.game-state p, .mobile-warning > p:not(.kicker) { max-width: 38ch; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
+	.game-state { min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; }
+	.game-state h2 { margin: 0 0 16px; font-size: 32px; }
+	.game-state p { max-width: 38ch; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 	.board-placeholder { display: block; width: 72px; height: 72px; border: 1px solid var(--border); background: repeating-linear-gradient(0deg, transparent 0 23px, var(--border) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, var(--border) 23px 24px); margin-bottom: 32px; border-radius: 4px; }
-	.mobile-warning { display: none; }
-	.mobile-guide { margin-top: 20px; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
-	@media (max-width: 639px) { .mobile-warning { display: flex; width: 100%; padding: 32px 22px; } .canvas-frame { display: none; } }
 </style>

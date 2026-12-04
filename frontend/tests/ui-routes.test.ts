@@ -70,3 +70,21 @@ it('switches the app demonstration using both click and arrow keys', async () =>
     expect(link).toHaveAttribute('href', '/play/');
   }
 });
+
+it('filters available techniques by name, family and tier and restores the catalog on clear', async () => {
+  render(Techniques);
+  const search = screen.getByRole('searchbox', { name: 'Find a technique' });
+  await fireEvent.input(search, { target: { value: 'x-wing' } });
+  expect(screen.getByRole('status')).toHaveTextContent('2 matches');
+  expect(screen.getByRole('heading', { name: 'Fish' })).toBeInTheDocument();
+  expect(screen.queryByText('Swordfish', { exact: true })).not.toBeInTheDocument();
+  await fireEvent.input(search, { target: { value: 'Beginner' } });
+  expect(screen.getByRole('status')).toHaveTextContent('1 match');
+  await fireEvent.input(search, { target: { value: 'intersections' } });
+  expect(screen.getByText('Pointing Pair', { exact: true })).toBeInTheDocument();
+  await fireEvent.input(search, { target: { value: 'Arithmetic Counting' } });
+  expect(screen.getByRole('status')).toHaveTextContent('0 matches');
+  await fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  expect(search).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Singles' })).toBeInTheDocument();
+});

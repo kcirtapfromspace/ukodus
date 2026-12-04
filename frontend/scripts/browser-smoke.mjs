@@ -48,6 +48,13 @@ try {
   if (path === '/play/') assert.match(await staticPage.locator('main').innerText(), /arrow keys/);
   if (path === '/galaxy/') assert.match(await staticPage.locator('main').innerText(), /solving techniques/);
  }
+ await staticPage.setViewportSize({ width: 390, height: 844 });
+ await staticPage.goto(origin);
+ await staticPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Guides' }).waitFor();
+ await staticPage.locator('.example summary').press('Enter');
+ assert.ok(await staticPage.getByText('The center cell is 5.').isVisible());
+ await staticPage.locator('.example summary').press('Enter');
+ assert.equal(await staticPage.getByText('The center cell is 5.').isVisible(), false);
  await reader.close();
  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
  /** @type {string[]} */
