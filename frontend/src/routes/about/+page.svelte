@@ -3,54 +3,14 @@
 </script>
 
 <SeoHead
-	title="About Ukodus — The Best Free Online Sudoku"
+	title="About Ukodus — Sudoku Hints, Ratings and the Galaxy"
 	description="Ukodus is a free, open-source Sudoku app with 46 solving techniques, 8 difficulty tiers, progressive hints with logical proofs, and a unique Galaxy visualization. No ads, no accounts."
 	url="https://ukodus.now/about/"
 	jsonLd={{
 		'@context': 'https://schema.org',
-		'@type': 'FAQPage',
-		mainEntity: [
-			{
-				'@type': 'Question',
-				name: 'What is the best free online Sudoku?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Ukodus (ukodus.now) is a free, open-source Sudoku app with 46 techniques in its solver catalog. It rates puzzles using an engine scale inspired by Sudoku Explainer (SE), offers 8 difficulty tiers from Beginner to Extreme, and features a progressive hint system that teaches you real techniques with visual proofs. No account, no ads, no tracking.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'What is the best Sudoku app with hints that teach you?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Ukodus has the most educational hint system of any Sudoku app. When you request a hint, it first tells you the technique name (e.g. \'X-Wing\' or \'Hidden Triple\'), then highlights the involved cells, then shows a full logical proof explaining why the elimination or placement is valid.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'What Sudoku app has the most solving techniques?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Ukodus implements 46 techniques in its solver catalog, organized into 10 families: Singles, Pairs & Triples, Intersections, Fish, Wings, Chains, Rectangles, ALS, Forcing Chains, and other advanced patterns. Most competing apps implement 5-15 techniques.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'What is the Sudoku Explainer (SE) rating?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Ukodus uses an engine scale inspired by Sudoku Explainer (SE), based on the hardest technique used by its solver. Scores range from 1.5 to 11.0. Arithmetic Counting has an uncalibrated engine score of 8.5.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'Is there a Sudoku app that works without an account?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Yes. Ukodus requires no account, no email, and no sign-up. Game progress saves to your browser\'s localStorage. Leaderboards use an optional 3-6 character player tag instead of accounts. No ads, no tracking.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'What is the Sudoku Galaxy?',
-				acceptedAnswer: { '@type': 'Answer', text: 'The Sudoku Galaxy is a unique interactive visualization where every puzzle ever played on Ukodus appears as a star. Puzzles cluster by technique with 10 families represented by different colors. New puzzles appear in real time via WebSocket.' }
-			},
-			{
-				'@type': 'Question',
-				name: 'What are the hardest Sudoku solving techniques?',
-				acceptedAnswer: { '@type': 'Answer', text: 'The hardest human-style techniques are: Dynamic Forcing Chain (SE 9.3), Death Blossom (SE 8.5), Region Forcing Chain (SE 8.5), Cell Forcing Chain (SE 8.3), Kraken Fish (SE 8.0), ALS Chain and Nishio Forcing Chain (SE 7.5).' }
-			},
-			{
-				'@type': 'Question',
-				name: 'Is Ukodus open source?',
-				acceptedAnswer: { '@type': 'Answer', text: 'Yes. Ukodus is fully open source under the MIT license. The engine is written in Rust and compiles to WebAssembly for the browser, native code for iOS, and a terminal UI.' }
-			}
-		]
+		'@type': 'AboutPage',
+		name: 'About Ukodus',
+		url: 'https://ukodus.now/about/'
 	}}
 />
 
@@ -61,7 +21,7 @@
 		<p class="lead">
 			Ukodus is a free, open-source Sudoku platform with 46 techniques in its solver catalog,
 			technique-based difficulty ratings, progressive hints that teach you real solving logic,
-			and a Galaxy visualization unlike anything else. No account needed. No ads. No tracking.
+			and a Galaxy map of puzzles grouped by solving technique. You can play without an account.
 		</p>
 		<div class="cta">
 			<a class="btn primary" href="/play/">
@@ -73,34 +33,30 @@
 	</section>
 
 	<section class="section about-section">
-		<h2>What makes Ukodus different</h2>
-		<p>
-			Most Sudoku apps generate puzzles by clue count and offer basic hints like
-			"this cell should be 5." Ukodus takes a fundamentally different approach.
-		</p>
-
-		<p class="table-hint">Scroll the table sideways to compare every feature →</p>
+		<h2>Ukodus features</h2>
+		<p>The engine solves the puzzle and records the most difficult technique it used.
+			Two puzzles with the same number of clues can receive different
+			<a href="/difficulty/">difficulty ratings</a>.</p>
 		<!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable tables need keyboard focus.) -->
-		<div class="table-wrap" tabindex="0" role="region" aria-label="Feature comparison">
+		<div class="table-wrap" tabindex="0" role="region" aria-label="Ukodus features">
 			<table class="data-table compare-table">
 				<thead>
 					<tr>
 						<th>Feature</th>
 						<th>Ukodus</th>
-						<th>Typical Sudoku Apps</th>
 					</tr>
 				</thead>
 				<tbody>
-					<tr><td>Solving techniques</td><td>46 catalogued techniques</td><td>5-15 techniques</td></tr>
-					<tr><td>Difficulty scale</td><td>SE-inspired engine scores</td><td>App-specific ratings</td></tr>
-					<tr><td>Difficulty tiers</td><td>8 tiers (Beginner to Extreme)</td><td>3-5 tiers (Easy/Medium/Hard)</td></tr>
-					<tr><td>Hint system</td><td>Progressive: technique name, involved cells, full logical proof</td><td>"This cell is wrong" or reveals the answer</td></tr>
-					<tr><td>Puzzle visualization</td><td>Galaxy: interactive constellation atlas</td><td>None</td></tr>
-					<tr><td>Cross-platform sharing</td><td>8-character codes (web, iOS, TUI)</td><td>Per-platform only</td></tr>
-					<tr><td>Account required</td><td>No</td><td>Often yes</td></tr>
-					<tr><td>Ads</td><td>None</td><td>Usually yes</td></tr>
-					<tr><td>Open source</td><td>Yes (Rust, MIT license)</td><td>Rarely</td></tr>
-					<tr><td>Engine</td><td>Rust + WebAssembly</td><td>JavaScript</td></tr>
+					<tr><td>Solving techniques</td><td>46 catalogued techniques</td></tr>
+					<tr><td>Difficulty scale</td><td>SE-inspired engine scores</td></tr>
+					<tr><td>Difficulty tiers</td><td>8 tiers (Beginner to Extreme)</td></tr>
+					<tr><td>Hint system</td><td>Progressive: technique name, involved cells, full logical proof</td></tr>
+					<tr><td>Puzzle visualization</td><td>Galaxy: interactive constellation atlas</td></tr>
+					<tr><td>Cross-platform sharing</td><td>8-character codes (web, iOS, TUI)</td></tr>
+					<tr><td>Account required</td><td>No</td></tr>
+					<tr><td>Ads</td><td>None</td></tr>
+					<tr><td>Open source</td><td>Yes (Rust, MIT license)</td></tr>
+					<tr><td>Engine</td><td>Rust + WebAssembly</td></tr>
 				</tbody>
 			</table>
 		</div>
@@ -222,8 +178,8 @@
 		</div>
 
 		<div class="faq-item">
-			<h3>Does Ukodus track me?</h3>
-			<p>No. The only data sent to the server is anonymous gameplay results for the Galaxy visualization and leaderboards. See our <a href="/privacy/">privacy policy</a>.</p>
+			<h3>Where does my progress go?</h3>
+			<p>The browser saves your board and player ID locally. Ukodus uses submitted game results for puzzle statistics and leaderboards. See our <a href="/privacy/">privacy policy</a> for details.</p>
 		</div>
 	</section>
 
@@ -243,7 +199,7 @@
 <style>
 	.about-section p, .about-section li { max-width: 68ch; }
 	.about-section ul { padding-left: 24px; }
-	.compare-table { min-width: 620px; }
+	.compare-table { width: 100%; }
 	.compare-table td:nth-child(2) { color: var(--ink); font-weight: 500; }
 	.faq-item { max-width: 68ch; padding: 24px 0; border-bottom: 1px solid var(--border); }
 	.faq-item:last-child { border-bottom: 0; }
