@@ -343,6 +343,7 @@ async fn mining_deduplicates_and_discovery_removes_pool_entry() {
         ("difficulty", json!("Easy")),
         ("puzzle_string", json!("x".repeat(81))),
         ("solution_string", json!("0".repeat(81))),
+        ("solution_string", json!("1".repeat(81))),
     ] {
         let mut body = mined();
         body[field] = value;
@@ -387,6 +388,10 @@ async fn mining_deduplicates_and_discovery_removes_pool_entry() {
         )
         .await;
     assert_eq!(duplicate, json!({"accepted":true,"duplicate":true}));
+    let mut alternate = mined();
+    alternate["puzzle_string"] = json!(PUZZLE.replace('0', "."));
+    alternate["puzzle_hash"] = json!("different-miner-id");
+    assert_eq!(t.ok("POST", "/api/v1/internal/puzzles/mine", Some(alternate), Some(KEY)).await["duplicate"], true);
     let inventory = t
         .ok("GET", "/api/v1/internal/puzzles/pool", None, Some(KEY))
         .await;
@@ -870,4 +875,177 @@ async fn live_stream_recovers_after_a_slow_subscriber_misses_events() {
             format!("data: {}\n\n", json!({"sequence": sequence}))
         );
     }
+}
+
+#[tokio::test]
+async fn catalog_restores_by_canonical_key_and_selects_only_unwon_puzzles() {
+    let t = TestApp::new().await;
+    catalog::initialize(t.state.graph.inner()).await.unwrap();
+    let hash = catalog::key(PUZZLE);
+    let path = format!("/api/v1/catalog/{hash}");
+    let board = json!({"hash":hash, "givens":PUZZLE, "solution":SOLUTION, "difficulty":"Hard", "rating":2.6});
+    let (a, b) = tokio::join!(
+        t.ok("PUT", &path, Some(board.clone()), None),
+        t.ok("PUT", &path, Some(board.clone()), None)
+    );
+    assert_ne!(a["created"], b["created"]);
+    assert_eq!(t.ok("GET", &path, None, None).await["solution"], SOLUTION);
+    let page = "/api/v1/catalog/unsolved?rating=2.6";
+    assert_eq!(t.ok("GET", page, None, None).await[0]["hash"], hash);
+    assert_eq!(
+        t.ok("GET", &format!("{page}&after={hash}"), None, None)
+            .await,
+        json!([])
+    );
+    let mut loss = game("catalog-player");
+    loss["result"] = json!("Loss");
+    t.ok("POST", "/api/v1/results", Some(loss), None).await;
+    assert_eq!(
+        t.ok(
+            "GET",
+            "/api/v1/catalog/unsolved?difficulty=Hard",
+            None,
+            None
+        )
+        .await[0]["hash"],
+        hash
+    );
+    t.ok(
+        "POST",
+        "/api/v1/results",
+        Some(game("catalog-player")),
+        None,
+    )
+    .await;
+    assert_eq!(t.ok("GET", page, None, None).await, json!([]));
+    assert_eq!(
+        t.ok("PUT", &path, Some(board.clone()), None).await["solved"],
+        true
+    );
+    assert_eq!(t.ok("GET", &path, None, None).await["solution"], SOLUTION);
+    let mut invalid = board;
+    invalid["solution"] = json!("1".repeat(81));
+    assert_eq!(
+        t.request("PUT", &path, Some(invalid), None).await.0,
+        StatusCode::BAD_REQUEST
+    );
+}
+
+#[tokio::test]
+async fn legacy_shares_and_result_aliases_backfill_one_replayable_board() {
+    let t = TestApp::new().await;
+    catalog::initialize(t.state.graph.inner()).await.unwrap();
+    t.state
+        .graph
+        .inner()
+        .run(
+            query(
+                "CREATE (:Share {puzzle_string:$dots, difficulty:'Easy',se_rating:1.5}),
+        (:Puzzle {hash:'old',puzzle_string:$zeros, difficulty:'Easy',se_rating:1.5, win_count:2})",
+            )
+            .param("dots", PUZZLE.replace('0', "."))
+            .param("zeros", PUZZLE),
+        )
+        .await
+        .unwrap();
+    assert_eq!(catalog::backfill(t.state.graph.inner()).await.unwrap(), 2);
+    assert_eq!(catalog::backfill(t.state.graph.inner()).await.unwrap(), 1);
+    assert_eq!(catalog::backfill(t.state.graph.inner()).await.unwrap(), 0);
+    let path = format!("/api/v1/catalog/{}", catalog::key(PUZZLE));
+    assert_eq!(t.ok("GET", &path, None, None).await["solution"], SOLUTION);
+    assert_eq!(
+        t.ok(
+            "GET",
+            "/api/v1/catalog/unsolved?difficulty=Easy",
+            None,
+            None
+        )
+        .await,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn offline_win_retries_are_idempotent_and_code_resolves_to_canonical_board() {
+    let t = TestApp::new().await;
+    catalog::initialize(t.state.graph.inner()).await.unwrap();
+    let hash = catalog::key(PUZZLE);
+    let path = format!("/api/v1/catalog/{hash}");
+    let stub = json!({"hash":hash, "givens":PUZZLE, "difficulty":"Hard", "short_code":"Abc12345"});
+    assert_eq!(
+        t.ok("PUT", &path, Some(stub.clone()), None).await["solved"],
+        false
+    );
+    assert_eq!(
+        t.ok("GET", &path, None, None).await["solution"],
+        Value::Null
+    );
+    let mined = t
+        .ok(
+            "POST",
+            "/api/v1/internal/puzzles/mine",
+            Some(mined()),
+            Some(KEY),
+        )
+        .await;
+    assert_eq!(mined["duplicate"], true);
+    assert_eq!(
+        t.ok("GET", "/api/v1/catalog/Abc12345", None, None).await["solution"],
+        SOLUTION
+    );
+    assert_eq!(
+        t.ok("PUT", &format!("{path}?won=true"), Some(stub.clone()), None)
+            .await["solved"],
+        true
+    );
+    assert_eq!(t.ok("PUT", &path, Some(stub), None).await["solved"], true);
+    assert_eq!(
+        t.ok(
+            "GET",
+            "/api/v1/catalog/unsolved?difficulty=Hard",
+            None,
+            None
+        )
+        .await,
+        json!([])
+    );
+}
+
+#[tokio::test]
+async fn a_collision_between_old_client_ids_does_not_transfer_a_win() {
+    let t = TestApp::new().await;
+    catalog::initialize(t.state.graph.inner()).await.unwrap();
+    let loss = {
+        let mut body = game("first");
+        body["result"] = json!("Loss");
+        body
+    };
+    t.ok("POST", "/api/v1/results", Some(loss), None).await;
+    let mut win = game("second");
+    let second = PUZZLE.replacen('5', "0", 1);
+    win["puzzle_string"] = json!(second);
+    t.ok("POST", "/api/v1/results", Some(win), None).await;
+    catalog::backfill(t.state.graph.inner()).await.unwrap();
+    let board = json!({"hash":catalog::key(PUZZLE), "givens":PUZZLE, "difficulty":"hard"});
+    assert_eq!(
+        t.ok(
+            "PUT",
+            &format!("/api/v1/catalog/{}", catalog::key(PUZZLE)),
+            Some(board),
+            None
+        )
+        .await["solved"],
+        false
+    );
+    let board = json!({"hash":catalog::key(&second), "givens":second, "difficulty":"hard"});
+    assert_eq!(
+        t.ok(
+            "PUT",
+            &format!("/api/v1/catalog/{}", catalog::key(&second)),
+            Some(board),
+            None
+        )
+        .await["solved"],
+        true
+    );
 }

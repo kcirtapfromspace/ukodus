@@ -16,27 +16,34 @@ pub async fn upsert_puzzle(
     short_code: Option<&str>,
     difficulty: &str,
     se_rating: f32,
-) -> Result<bool, ApiError> {
-    let q = query(
+) -> Result<(bool, String), ApiError> {
+    let canonical = crate::catalog::key(puzzle_string);
+    let stmt = [
         "MERGE (p:Puzzle {hash: $hash})
-         ON CREATE SET p.puzzle_string = $ps, p.short_code = $sc, p.difficulty = $diff,
+         ON CREATE SET p.puzzle_string = $ps, p.difficulty = $diff,
                        p.se_rating = $rating, p.play_count = 0, p.total_solve_time = 0,
                        p.win_count = 0, p.needs_analysis = true, p.created_at = datetime()
-         ON MATCH SET  p.short_code = COALESCE($sc, p.short_code)
-         RETURN p.play_count = 0 AS is_new",
-    )
-    .param("hash", puzzle_hash)
-    .param("ps", puzzle_string)
-    .param("sc", short_code.unwrap_or(""))
-    .param("diff", difficulty)
-    .param("rating", se_rating as f64);
-
-    let mut result = graph.execute(q).await?;
-    if let Some(row) = result.next().await? {
-        Ok(row.get::<bool>("is_new").unwrap_or(true))
-    } else {
-        Ok(true)
+         WITH p AS source WHERE replace(source.puzzle_string,'0','.') = replace($ps,'0','.')
+         SET source.short_code = coalesce($sc,source.short_code)",
+        crate::catalog::LINK_SOURCE,
+        " RETURN source.play_count = 0 AS is_new"
+    ].concat();
+    // Historical web IDs are 32 bits. Resolve a collision by keeping each result
+    // attached to the givens submitted with it.
+    for hash in [puzzle_hash, &canonical] {
+        let q = query(&stmt)
+            .param("canonical", canonical.as_str())
+            .param("catalog_diff", crate::catalog::tier(difficulty))
+            .param("hash", hash)
+            .param("ps", puzzle_string)
+            .param("sc", short_code.filter(|s| !s.is_empty()))
+            .param("diff", difficulty)
+            .param("rating", se_rating as f64);
+        if let Some(row) = graph.execute(q).await?.next().await? {
+            return Ok((row.get::<bool>("is_new").unwrap_or(true), hash.to_owned()));
+        }
     }
+    Err(ApiError::BadRequest("Puzzle key conflicts with stored givens".into()))
 }
 
 pub async fn create_game_result(
@@ -510,15 +517,17 @@ pub async fn upsert_shared_puzzle(
     let share_id = Uuid::new_v4().to_string();
     let puzzle_hash = format!("{:x}", md5_hash(&input.puzzle_string));
 
-    let q = query(
+    let q = query(&[
         "MERGE (s:Share {puzzle_hash: $phash, player_id: $player})
          ON CREATE SET s.share_id = $sid, s.puzzle_string = $ps,
                        s.short_code = $sc, s.difficulty = $diff,
                        s.se_rating = $rating, s.platform = $platform,
                        s.created_at = datetime()
          ON MATCH SET  s.platform = $platform
-         RETURN s.share_id AS share_id, s.short_code AS short_code",
-    )
+         WITH s AS source ", crate::catalog::LINK_SOURCE, " RETURN source.share_id AS share_id, source.short_code AS short_code"
+    ].concat())
+    .param("canonical", crate::catalog::key(&input.puzzle_string))
+    .param("catalog_diff", crate::catalog::tier(&input.difficulty))
     .param("phash", puzzle_hash.as_str())
     .param("player", input.player_id.as_str())
     .param("sid", share_id.as_str())
@@ -716,25 +725,27 @@ pub async fn upsert_mined_puzzle(
     short_code: Option<&str>,
 ) -> Result<bool, ApiError> {
     let q = query(
-        "MERGE (p:Puzzle {hash: $hash})
-         ON CREATE SET
-           p.puzzle_string = $ps,
-           p.solution_string = $sol,
-           p.difficulty = $diff,
-           p.se_rating = $rating,
-           p.short_code = $sc,
-           p.discovered = false,
-           p.mined = true,
-           p.needs_analysis = false,
-           p.play_count = 0,
-           p.total_solve_time = 0,
-           p.win_count = 0,
-           p.created_at = datetime(),
-           p._mining_created = true
-         WITH p, coalesce(p._mining_created, false) AS created
-         REMOVE p._mining_created
+        "MERGE (f:FoundPuzzle {hash:$canonical})
+         ON CREATE SET f.givens=replace($ps,'0','.'), f.just_created=true
+         SET f.difficulty=coalesce(f.difficulty,$diff)
+         SET f.solution=coalesce(f.solution,$sol), f.rating=coalesce(f.rating,$rating),
+             f.short_code=coalesce(f.short_code,CASE WHEN size($sc)=8 THEN $sc END)
+         WITH f, coalesce(f.just_created,false) AS created
+         REMOVE f.just_created
+         WITH f,created OPTIONAL MATCH (alias:Puzzle {hash:$hash})
+         WITH f,created, CASE WHEN alias IS NULL OR replace(alias.puzzle_string,'0','.')=f.givens
+             THEN $hash ELSE $canonical END AS puzzle_id
+         FOREACH (_ IN CASE WHEN NOT EXISTS { MATCH (:Puzzle)-[:INDEXED_AS]->(f) }
+                       THEN [1] ELSE [] END |
+           MERGE (p:Puzzle {hash:puzzle_id})
+           ON CREATE SET p.puzzle_string=$ps, p.solution_string=$sol, p.difficulty=$diff,
+             p.se_rating=$rating, p.short_code=$sc, p.discovered=false, p.mined=true,
+             p.needs_analysis=false, p.play_count=0, p.total_solve_time=0, p.win_count=0,
+             p.created_at=datetime()
+           MERGE (p)-[:INDEXED_AS]->(f))
          RETURN NOT created AS duplicate",
     )
+    .param("canonical", crate::catalog::key(puzzle_string))
     .param("hash", hash)
     .param("ps", puzzle_string)
     .param("sol", solution_string)

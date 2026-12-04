@@ -7,6 +7,39 @@ export interface PregeneratedPuzzle {
 	short_code: string;
 }
 
+// Persist discoveries before handing them to a player. A closed tab or a lost
+// connection must not discard a board the worker already generated.
+const pendingPrefix = 'ukodus_pending_discovery_';
+let publishing = false;
+
+async function publishDiscoveries() {
+	if (publishing) return;
+	publishing = true;
+	try {
+		// Read one key at a time so discoveries added during a PUT are included.
+		for (let key = Object.keys(localStorage).find(k => k.startsWith(pendingPrefix));
+			key; key = Object.keys(localStorage).find(k => k.startsWith(pendingPrefix))) {
+			const body = localStorage.getItem(key);
+			if (!body) return;
+			const response = await fetch('/api/v1/catalog/' + key.slice(pendingPrefix.length), {
+				method: 'PUT', headers: { 'Content-Type': 'application/json' }, body
+			});
+			if (!response.ok && response.status !== 400) return;
+			localStorage.removeItem(key);
+		}
+	} catch { /* Retry the next time a worker starts or completes. */ } finally { publishing = false; }
+}
+
+function recordDiscovery(puzzle: PregeneratedPuzzle) {
+	try {
+		localStorage.setItem(pendingPrefix + puzzle.puzzle_hash, JSON.stringify({
+			hash: puzzle.puzzle_hash, givens: puzzle.puzzle_string, solution: puzzle.solution_string,
+			difficulty: puzzle.difficulty, rating: puzzle.se_rating, short_code: puzzle.short_code || null
+		}));
+	} catch { /* Storage may be unavailable in a private browser. */ }
+	publishDiscoveries();
+}
+
 class PuzzlePrefetch {
 	private worker: Worker | null = null;
 	private cache: Map<string, PregeneratedPuzzle> = new Map();
@@ -64,6 +97,7 @@ class PuzzlePrefetch {
 
 	private ensureWorker(): void {
 		if (this.worker) return;
+		publishDiscoveries();
 		this.worker = new Worker(
 			new URL('./puzzle-worker.ts', import.meta.url),
 			{ type: 'module' }
@@ -72,6 +106,7 @@ class PuzzlePrefetch {
 			const { type, data, difficulty } = e.data;
 			if (type === 'generated') {
 				const puzzle = data as PregeneratedPuzzle;
+				recordDiscovery(puzzle);
 				const waiters = this.pending.get(difficulty);
 				this.pending.delete(difficulty);
 				if (waiters && waiters.length > 0) {

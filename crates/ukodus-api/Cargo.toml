@@ -9,6 +9,7 @@ description = "Axum REST + WebSocket backend for Ukodus Galaxy"
 integration-tests = []
 
 [dependencies]
+sudoku-core.workspace = true
 axum = { version = "0.8", features = ["json", "ws"] }
 axum-extra = { version = "0.10", features = ["typed-header"] }
 tokio.workspace = true

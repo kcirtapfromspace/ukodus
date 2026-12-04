@@ -1,3 +1,4 @@
+mod catalog;
 mod config;
 mod error;
 mod extractors;
@@ -66,6 +67,8 @@ async fn run() -> anyhow::Result<()> {
         galaxy_tx,
     });
 
+    catalog::initialize(state.graph.inner()).await?;
+    tokio::spawn(catalog::maintain(state.graph.inner().clone()));
     let app = build_router(state);
 
     let addr = config.listen_addr();
@@ -85,6 +88,8 @@ fn build_router(state: Arc<AppState>) -> Router {
         // Results
         .route("/results", post(routes::results::submit_result))
         .route("/results/leaderboard", get(routes::results::leaderboard))
+        .route("/catalog/unsolved", get(catalog::unsolved))
+        .route("/catalog/{hash}", get(catalog::by_hash).put(catalog::register))
         // Puzzles
         .route("/puzzles/random", get(routes::puzzles::get_random))
         .route("/puzzles/{hash}", get(routes::puzzles::get_by_hash))

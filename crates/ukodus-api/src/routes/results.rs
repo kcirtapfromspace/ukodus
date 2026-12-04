@@ -69,7 +69,7 @@ pub async fn submit_result(
     let verified = verification.verified && replay_valid;
 
     // Upsert puzzle
-    let puzzle_is_new = queries::upsert_puzzle(
+    let (puzzle_is_new, hash) = queries::upsert_puzzle(
         state.graph.inner(),
         &input.puzzle_hash,
         &input.puzzle_string,
@@ -82,19 +82,19 @@ pub async fn submit_result(
     // Create game result
     let id = queries::create_game_result(
         state.graph.inner(),
-        &input.puzzle_hash,
+        &hash,
         &input,
         verified,
     )
     .await?;
 
     // Mark puzzle as discovered (transitions mined puzzles to public)
-    if let Err(e) = queries::mark_puzzle_discovered(state.graph.inner(), &input.puzzle_hash).await {
+    if let Err(e) = queries::mark_puzzle_discovered(state.graph.inner(), &hash).await {
         tracing::warn!("Failed to mark puzzle discovered: {e}");
     }
 
     // Update aggregates
-    queries::update_puzzle_aggregates(state.graph.inner(), &input.puzzle_hash).await?;
+    queries::update_puzzle_aggregates(state.graph.inner(), &hash).await?;
 
     // Invalidate galaxy cache on new data
     if let Err(e) = galaxy_service::invalidate_cache(&state).await {
@@ -109,7 +109,7 @@ pub async fn submit_result(
         let msg = serde_json::json!({
             "type": "new_puzzle",
             "data": {
-                "puzzle_hash": &input.puzzle_hash,
+                "puzzle_hash": &hash,
                 "short_code": &input.short_code,
                 "difficulty": &input.difficulty,
                 "se_rating": input.se_rating,
@@ -121,11 +121,11 @@ pub async fn submit_result(
         let _ = state.galaxy_tx.send(msg.to_string());
     } else {
         // Fetch updated play count for existing puzzle
-        if let Ok(count) = queries::get_puzzle_play_count(state.graph.inner(), &input.puzzle_hash).await {
+        if let Ok(count) = queries::get_puzzle_play_count(state.graph.inner(), &hash).await {
             let msg = serde_json::json!({
                 "type": "play_result",
                 "data": {
-                    "puzzle_hash": &input.puzzle_hash,
+                    "puzzle_hash": &hash,
                     "play_count": count,
                 }
             });

@@ -62,6 +62,12 @@ pub async fn submit_mined(
         ));
     }
 
+    if !crate::catalog::valid_solution(&input.puzzle_string, &input.solution_string)
+        || !(0.1..=12.0).contains(&input.se_rating)
+    {
+        return Err(ApiError::BadRequest("Invalid mined solution or rating".into()));
+    }
+
     let duplicate = queries::upsert_mined_puzzle(
         state.graph.inner(),
         &input.puzzle_hash,
