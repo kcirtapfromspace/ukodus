@@ -75,6 +75,9 @@
 						<tr><td><code>x</code> / <code>Shift + X</code></td><td>Clear candidates in this cell / every cell</td></tr>
 						<tr><td><code>?</code></td><td>Get a hint</td></tr>
 						<tr><td><code>!</code></td><td>Apply the current hint</td></tr>
+						<tr><td><code>Shift</code> + <code>1–9</code></td><td>Toggle a single pencil mark</td></tr>
+						<tr><td><code>g</code> / <code>v</code></td><td>Toggle ghost hints / valid cells</td></tr>
+						<tr><td><code>Shift + S</code></td><td>Open game statistics</td></tr>
 						<tr><td><code>Enter</code> / <code>Space</code></td><td>Confirm selection</td></tr>
 					</tbody>
 				</table>

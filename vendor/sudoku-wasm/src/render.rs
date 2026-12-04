@@ -230,12 +230,6 @@ pub fn render_game(
                 font_size,
             );
 
-            // Hint panel below grid when hint is active
-            if state.current_hint().is_some() {
-                let panel_y = grid_y + grid_height + 40.0;
-                render_hint_panel(ctx, state, theme, grid_x, panel_y, grid_width, font_size);
-            }
-
             if state.screen() == ScreenState::Paused {
                 render_pause_overlay(ctx, theme, width, height, font_size);
             }
@@ -285,11 +279,8 @@ fn render_grid(
         .current_hint()
         .map(|hint| compute_hint_roles(hint, state.hint_detail()));
 
-    // Set font for numbers
-    ctx.set_font(&format!(
-        "{}px 'JetBrains Mono', 'Fira Code', 'Consolas', monospace",
-        font_size
-    ));
+    let number_font = format!("500 {}px 'IBM Plex Sans', system-ui, sans-serif", font_size);
+    ctx.set_font(&number_font);
     ctx.set_text_align("center");
     ctx.set_text_baseline("middle");
 
@@ -387,7 +378,7 @@ fn render_grid(
                 }
 
                 // Reset font
-                ctx.set_font(&format!("{}px 'JetBrains Mono', monospace", font_size));
+                ctx.set_font(&number_font);
             }
         }
     }
@@ -481,7 +472,7 @@ fn render_info_panel(
     let info_font = font_size * 0.65;
     let small_font = font_size * 0.5;
     let line_height = font_size * 0.9;
-    let small_line = font_size * 0.55;
+    let small_line = font_size * 0.78;
 
     ctx.set_text_align("left");
     ctx.set_text_baseline("top");
@@ -491,7 +482,7 @@ fn render_info_panel(
     // Game stats section
     ctx.set_font(&format!("bold {}px 'JetBrains Mono', monospace", info_font));
     ctx.set_fill_style_str(&theme.given_text.as_css());
-    let _ = ctx.fill_text("Game", x, cy);
+    let _ = ctx.fill_text("Current puzzle", x, cy);
     cy += line_height;
 
     ctx.set_font(&format!("{}px 'JetBrains Mono', monospace", info_font));
@@ -501,7 +492,7 @@ fn render_info_panel(
     cy += line_height;
 
     let _ = ctx.fill_text(
-        &format!("{} (SE {:.1})", state.difficulty(), state.se_rating()),
+        &format!("{} · {:.1}", state.difficulty(), state.se_rating()),
         x,
         cy,
     );
@@ -551,28 +542,20 @@ fn render_info_panel(
     // Controls - single column, compact
     ctx.set_font(&format!("bold {}px 'JetBrains Mono', monospace", info_font));
     ctx.set_fill_style_str(&theme.given_text.as_css());
-    let _ = ctx.fill_text("Controls", x, cy);
+    let _ = ctx.fill_text("Keyboard", x, cy);
     cy += line_height;
 
     ctx.set_font(&format!("{}px 'JetBrains Mono', monospace", small_font));
     ctx.set_fill_style_str(&theme.candidate_text.as_css());
 
     let controls = [
-        "↑↓←→ hjkl   Move",
-        "wasd        Jump box",
-        "1-9         Number",
-        "Shift+1-9   Toggle note",
-        "0/Del       Clear cell",
-        "c           Mode",
-        "f           Fill notes",
-        "F           Fill ALL notes",
-        "x           Clear notes",
-        "X           Clear ALL notes",
-        "g           Ghost hints",
-        "v           Valid cells",
-        "? / !       Hint/Apply",
-        "u           Undo",
-        "p  n  S     Pause/New/Stats",
+        "Arrows    Move",
+        "1–9       Place a digit",
+        "C         Pencil marks",
+        "? / !     Hint / Apply",
+        "U         Undo",
+        "P         Pause",
+        "N         New puzzle",
     ];
 
     for line in controls {
@@ -1124,123 +1107,61 @@ fn render_stats_screen(
     let _ = ctx.fill_text("Press Escape or S to return", w / 2.0, h - 40.0);
 }
 
-/// Render hint info panel below the grid
-fn render_hint_panel(
-    ctx: &CanvasRenderingContext2d,
-    state: &GameState,
-    theme: &Theme,
-    x: f64,
-    y: f64,
-    width: f64,
-    font_size: f64,
-) {
-    let hint = match state.current_hint() {
-        Some(h) => h,
-        None => return,
-    };
-
-    let panel_height = font_size * 3.0;
-    let padding = 8.0;
-    let line_height = font_size * 0.75;
-    let small_font = font_size * 0.55;
-
-    // Panel background
-    ctx.set_fill_style_str(&theme.hint_panel_bg.as_css());
-    ctx.fill_rect(x, y, width, panel_height);
-
-    // Technique name + SE rating
-    ctx.set_text_align("left");
-    ctx.set_text_baseline("top");
-    ctx.set_font(&format!(
-        "bold {}px 'JetBrains Mono', monospace",
-        small_font
-    ));
-    ctx.set_fill_style_str(&theme.hint_technique_text.as_css());
-    let header = format!("{} (SE {:.1})", hint.technique, hint.technique.se_rating());
-    let _ = ctx.fill_text(&header, x + padding, y + padding);
-
-    // Explanation text
-    ctx.set_font(&format!(
-        "{}px 'JetBrains Mono', monospace",
-        small_font * 0.9
-    ));
-    ctx.set_fill_style_str(&theme.hint_explain_text.as_css());
-    let _ = ctx.fill_text(&hint.explanation, x + padding, y + padding + line_height);
-
-    // Proof summary line (only at ProofDetail)
-    if state.hint_detail() == HintDetailLevel::ProofDetail {
-        if let Some(ref proof) = hint.proof {
-            let proof_summary = match proof {
-                ProofCertificate::Basic { kind } => format!("Proof: {}", kind),
-                ProofCertificate::Fish {
+/// Text counterpart to the proof highlights drawn on the board.
+pub fn proof_summary(proof: &ProofCertificate) -> String {
+    match proof {
+        ProofCertificate::Basic { kind } => format!("Proof: {}", kind),
+        ProofCertificate::Fish {
+            digit,
+            base_sectors,
+            fins,
+            ..
+        } => {
+            if fins.is_empty() {
+                format!(
+                    "Fish on digit {}, {} base sectors",
                     digit,
-                    base_sectors,
-                    fins,
-                    ..
-                } => {
-                    if fins.is_empty() {
-                        format!(
-                            "Fish on digit {}, {} base sectors",
-                            digit,
-                            base_sectors.len()
-                        )
-                    } else {
-                        format!("Finned fish on digit {}, {} fins", digit, fins.len())
-                    }
-                }
-                ProofCertificate::Aic {
-                    chain, link_types, ..
-                } => {
-                    format!("Chain: {} nodes, {} links", chain.len(), link_types.len())
-                }
-                ProofCertificate::Als {
-                    als_chain,
-                    rcc_values,
-                    ..
-                } => {
-                    format!(
-                        "ALS chain: {} sets, {} RCC values",
-                        als_chain.len(),
-                        rcc_values.len()
-                    )
-                }
-                ProofCertificate::Uniqueness { pattern, .. } => {
-                    format!("Uniqueness: {}", pattern)
-                }
-                ProofCertificate::Forcing { branches, .. } => {
-                    format!("Forcing: {} branches converge", branches)
-                }
-                ProofCertificate::Backtracking => "Backtracking".to_string(),
-                ProofCertificate::Arithmetic(proof) => match proof.terminal {
-                    sudoku_core::ArithmeticTerminal::IntervalGcd => format!(
-                        "{} weighted rules: bounds or divisibility contradiction",
-                        proof.terms.len()
-                    ),
-                    sudoku_core::ArithmeticTerminal::Residue { modulus } => format!(
-                        "{} weighted rules: required remainder unreachable modulo {}",
-                        proof.terms.len(),
-                        modulus
-                    ),
-                },
-            };
-            ctx.set_fill_style_str(&theme.hint_explain_text.as_css_alpha(0.7));
-            let _ = ctx.fill_text(&proof_summary, x + padding, y + padding + line_height * 2.0);
+                    base_sectors.len()
+                )
+            } else {
+                format!("Finned fish on digit {}, {} fins", digit, fins.len())
+            }
         }
+        ProofCertificate::Aic {
+            chain, link_types, ..
+        } => {
+            format!("Chain: {} nodes, {} links", chain.len(), link_types.len())
+        }
+        ProofCertificate::Als {
+            als_chain,
+            rcc_values,
+            ..
+        } => {
+            format!(
+                "ALS chain: {} sets, {} RCC values",
+                als_chain.len(),
+                rcc_values.len()
+            )
+        }
+        ProofCertificate::Uniqueness { pattern, .. } => {
+            format!("Uniqueness: {}", pattern)
+        }
+        ProofCertificate::Forcing { branches, .. } => {
+            format!("Forcing: {} branches converge", branches)
+        }
+        ProofCertificate::Backtracking => "Backtracking".to_string(),
+        ProofCertificate::Arithmetic(proof) => match proof.terminal {
+            sudoku_core::ArithmeticTerminal::IntervalGcd => format!(
+                "{} weighted rules: bounds or divisibility contradiction",
+                proof.terms.len()
+            ),
+            sudoku_core::ArithmeticTerminal::Residue { modulus } => format!(
+                "{} weighted rules: required remainder unreachable modulo {}",
+                proof.terms.len(),
+                modulus
+            ),
+        },
     }
-
-    // Right-aligned prompt
-    ctx.set_text_align("right");
-    ctx.set_font(&format!(
-        "{}px 'JetBrains Mono', monospace",
-        small_font * 0.85
-    ));
-    ctx.set_fill_style_str(&theme.hint_technique_text.as_css_alpha(0.6));
-    let prompt = if state.hint_detail() == HintDetailLevel::ProofDetail {
-        "[proof shown]"
-    } else {
-        "[? for details]"
-    };
-    let _ = ctx.fill_text(prompt, x + width - padding, y + padding);
 }
 
 /// Render temporary message

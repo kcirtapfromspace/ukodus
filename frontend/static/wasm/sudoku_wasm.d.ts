@@ -62,6 +62,10 @@ export class SudokuGame {
      */
     get_stats_json(): string;
     /**
+     * Read the active hint for the wrapping, screen-reader-accessible browser panel.
+     */
+    get_visible_hint_json(): string | undefined;
+    /**
      * Get current width
      */
     get_width(): number;
@@ -200,6 +204,7 @@ export interface InitOutput {
     readonly sudokugame_get_short_code: (a: number) => [number, number];
     readonly sudokugame_get_state_json: (a: number) => [number, number];
     readonly sudokugame_get_stats_json: (a: number) => [number, number];
+    readonly sudokugame_get_visible_hint_json: (a: number) => [number, number];
     readonly sudokugame_get_width: (a: number) => number;
     readonly sudokugame_handle_key: (a: number, b: any) => number;
     readonly sudokugame_hints_used: (a: number) => number;

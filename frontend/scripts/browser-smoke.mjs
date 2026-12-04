@@ -137,6 +137,17 @@ try {
   assert.ok(serialized, 'The live game must emit its current state');
   return JSON.parse(serialized);
  };
+ // Read the engine's actual hint in the document, including the detailed view.
+ await page.getByRole('button', { name: 'Hint', exact: true }).click();
+ const hintPanel = page.getByRole('region', { name: 'Current hint' });
+ await hintPanel.waitFor();
+ assert.ok(await hintPanel.locator('h2').innerText());
+ assert.ok(await hintPanel.locator('p').first().innerText());
+ assert.match(await hintPanel.innerText(), /for details/);
+ await page.locator('#game-canvas').press('?');
+ assert.doesNotMatch(await hintPanel.innerText(), /for details/);
+ await page.locator('#game-canvas').press('ArrowRight');
+ await hintPanel.waitFor({ state: 'hidden' });
  const initialGame = await captureGame();
  const initialBoard = puzzle.replaceAll('0', '.');
  assert.equal(initialGame.puzzle, initialBoard);

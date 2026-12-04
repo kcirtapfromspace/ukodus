@@ -24,6 +24,7 @@
 
 	let game = $state<SudokuGame | null>(null);
 	let statsBar = $state<StatsBar>();
+	let board = $state<GameCanvas>();
 	let showTag = $state(false);
 	let showLeaderboard = $state(false);
 
@@ -70,12 +71,13 @@
 			<p class="phone-intro">Try a hint below, or open the iPhone app for touch controls. The full browser game uses a keyboard and a wider screen.</p>
 		</div>
 		<div class="play-actions">
-			<a href="/how-to-play/">Controls &amp; hints ↗</a>
+			{#if game}<button class="hint-action" onclick={() => board?.requestHint()}>Hint <kbd aria-hidden="true">?</kbd></button>{/if}
+			<a href="/how-to-play/#controls">Controls &amp; hints ↗</a>
 			{#if interactive}<div class="game-share"><ShareButton {game} /></div>{/if}
 		</div>
 	</header>
 	{#if interactive}
-		<div id="game-container"><GameCanvas onready={onGameReady} /></div>
+		<div id="game-container"><GameCanvas bind:this={board} onready={onGameReady} /></div>
 		<div id="stats-bar">
 			<StatsBar bind:this={statsBar} {game} ontagclick={openTag} onleaderboard={openLeaderboard} />
 		</div>
@@ -98,11 +100,13 @@
 	.play-toolbar p { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
 	h1 { font-size: 32px; margin: 0; }
 	.play-actions { display: flex; align-items: center; gap: 24px; }
+	.hint-action { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; background: var(--accent-soft); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+	.hint-action:hover { border-color: var(--accent); }
 	.play-actions a { font-size: 12px; min-height: 44px; display: inline-flex; align-items: center; }
 	#stats-bar { margin-top: 8px; }
 	@media (max-width: 600px) { .play-toolbar { align-items: start; gap: 20px; flex-direction: column; } .play-actions { width: 100%; justify-content: space-between; } }
 	@media (max-width: 639px) {
-		.desktop-intro, .game-share, #game-container, #stats-bar { display: none; }
+		.desktop-intro, .hint-action, .game-share, #game-container, #stats-bar { display: none; }
 		.phone-intro { display: block; }
 		.phone-play { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
 		.phone-play :global(.example) { width: 100%; padding-block: 26px; margin-bottom: 12px; }

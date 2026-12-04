@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import { loadWasm, type SudokuGame } from '$lib/wasm/loader';
+	import { loadWasm, type SudokuGame, type VisibleHint } from '$lib/wasm/loader';
 	import { themeStore } from '$lib/stores/theme.svelte';
 	import { playerStore } from '$lib/stores/player.svelte';
 	import { posthogStore } from '$lib/stores/posthog.svelte';
@@ -23,6 +23,7 @@
 	let resizeTimeout: ReturnType<typeof setTimeout> | null = null;
 	let destroyed = false;
 	let loading = $state(true);
+	let hint = $state<VisibleHint | null>(null);
 	let errorMsg = $state('');
 
 	function calculateSize(): { width: number; height: number } {
@@ -50,7 +51,19 @@
 			event.preventDefault();
 		}
 
+		playKey(event);
+	}
+
+	function playKey(event: KeyboardEvent) {
+		if (!game) return;
 		game.handle_key(event);
+		const current = game.get_visible_hint_json();
+		hint = current ? JSON.parse(current) : null;
+	}
+
+	export function requestHint() {
+		playKey(new KeyboardEvent('keydown', { key: '?' }));
+		canvasEl.focus({ preventScroll: true });
 	}
 
 	function setPageBackground(theme: string) {
@@ -271,6 +284,17 @@
 	<div class="game-state" role="alert"><h2>We couldn’t start the puzzle.</h2><p>{errorMsg}</p><button class="btn" onclick={() => window.location.reload()}>Try again</button></div>
 {/if}
 
+<div aria-live="polite" aria-atomic="true">
+	{#if hint}
+		<section class="hint-panel" aria-label="Current hint">
+			<h2>{hint.technique} <span>Engine score {hint.rating.toFixed(1)}</span></h2>
+			<p>{hint.explanation}</p>
+			{#if hint.proof}<p class="proof">{hint.proof}</p>{/if}
+			<p class="hint-keys">{#if !hint.detailed}Press <kbd>?</kbd> for details. {/if}Press <kbd>!</kbd> to apply a hint.</p>
+		</section>
+	{/if}
+</div>
+
 <div class="canvas-area" style:display={loading || errorMsg ? 'none' : 'flex'}>
 	<div class="canvas-frame">
 		<canvas bind:this={canvasEl} id="game-canvas" tabindex="0" aria-label="Sudoku game board. Arrow keys move, digits enter numbers, and question mark requests a hint." width="1000" height="700"></canvas>
@@ -278,6 +302,11 @@
 </div>
 
 <style>
+	.hint-panel { margin: 0 0 12px; padding: 16px 20px; border-inline-start: 3px solid var(--accent); border-radius: 4px; background: var(--accent-soft); }
+	.hint-panel h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0; font: 600 18px var(--sans); }
+	.hint-panel h2 span, .hint-keys { color: var(--muted); font-size: 13px; }
+	.hint-panel p { max-width: 76ch; margin: 6px 0 0; line-height: 1.6; }
+	.proof { font-weight: 500; }
 	.canvas-area { display: flex; align-items: center; justify-content: center; min-width: 0; }
 	.canvas-frame { max-width: 100%; padding: 6px; border: 1px solid var(--border); background: var(--paper); border-radius: 16px; line-height: 0; overflow: hidden; }
 	:global(#game-canvas) { display: block; max-width: 100%; height: auto !important; border-radius: 10px; }

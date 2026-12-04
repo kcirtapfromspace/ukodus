@@ -1,3 +1,11 @@
+export interface VisibleHint {
+	technique: string;
+	explanation: string;
+	rating: number;
+	detailed: boolean;
+	proof: string | null;
+}
+
 export interface SudokuGame {
 	tick(): void;
 	resize(width: number, height: number): void;
@@ -12,6 +20,7 @@ export interface SudokuGame {
 	elapsed_secs(): number;
 	mistakes(): number;
 	hints_used(): number;
+	get_visible_hint_json(): string | undefined;
 	get_state_json(): string;
 	get_arithmetic_state_json(): string;
 	get_current_arithmetic_replay_json(): string;

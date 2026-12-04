@@ -205,6 +205,19 @@ export class SudokuGame {
         }
     }
     /**
+     * Read the active hint for the wrapping, screen-reader-accessible browser panel.
+     * @returns {string | undefined}
+     */
+    get_visible_hint_json() {
+        const ret = wasm.sudokugame_get_visible_hint_json(this.__wbg_ptr);
+        let v1;
+        if (ret[0] !== 0) {
+            v1 = getStringFromWasm0(ret[0], ret[1]);
+            wasm.__wbindgen_free(ret[0], ret[1] * 1, 1);
+        }
+        return v1;
+    }
+    /**
      * Get current width
      * @returns {number}
      */

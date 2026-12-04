@@ -43,7 +43,7 @@ beforeEach(() => {
   services.game = {
     resize: vi.fn(), set_theme: vi.fn(), load_short_code: vi.fn(), load_puzzle_string: vi.fn(),
     load_state_json: vi.fn(), difficulty: vi.fn(() => 'Medium'), load_stats_json: vi.fn(),
-    set_secrets_unlocked: vi.fn(), handle_key: vi.fn(), take_pending_difficulty: vi.fn(() => ''),
+    set_secrets_unlocked: vi.fn(), handle_key: vi.fn(), get_visible_hint_json: vi.fn(), take_pending_difficulty: vi.fn(() => ''),
     screen_state: vi.fn(() => 'Playing'), load_pregenerated: vi.fn(), new_game: vi.fn(), tick: vi.fn(),
     get_state_json: vi.fn(() => '{"state":"saved"}'), get_stats_json: vi.fn(() => '{}'),
     is_secrets_unlocked: vi.fn(() => false)
@@ -320,4 +320,19 @@ it('keeps saved progress untouched on a narrow visit and restores it when the sc
   expect(services.game.load_state_json).toHaveBeenCalledWith('saved-game');
   window.dispatchEvent(new Event('resize'));
   expect(services.loadWasm).toHaveBeenCalledOnce();
+});
+
+it('displays the engine explanation and detailed proof and clears the hint with the next move', async () => {
+  render(PlayPage);
+  await settle();
+  const hint = { technique: 'Hidden Single', rating: 1.5, explanation: 'Only one cell in the row can contain 7.', detailed: false, proof: null };
+  services.game.get_visible_hint_json.mockReturnValueOnce(JSON.stringify(hint));
+  await fireEvent.click(screen.getByRole('button', { name: 'Hint' }));
+  expect(screen.getByRole('region', { name: 'Current hint' })).toHaveTextContent(hint.explanation);
+  expect(document.querySelector('#game-canvas')).toHaveFocus();
+  services.game.get_visible_hint_json.mockReturnValueOnce(JSON.stringify({ ...hint, detailed: true, proof: 'Proof: Hidden Single' }));
+  await fireEvent.keyDown(window, { key: '?' });
+  expect(screen.getByText('Proof: Hidden Single')).toBeInTheDocument();
+  await fireEvent.keyDown(window, { key: 'ArrowDown' });
+  expect(screen.queryByRole('region', { name: 'Current hint' })).not.toBeInTheDocument();
 });

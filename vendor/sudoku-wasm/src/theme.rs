@@ -124,25 +124,25 @@ impl Theme {
         }
     }
 
-    /// Light theme — warm paper palette matching the ukodus.now site
+    /// Light theme — same paper, ink and selection colors as the browser host.
     pub fn light() -> Self {
         Self {
-            background: Color::new(246, 241, 231), // --paper #f6f1e7
-            grid_lines: Color::new(190, 182, 168),
-            box_border: Color::new(100, 95, 82),
-            cell_bg: Color::new(250, 247, 240),
-            highlight_bg: Color::new(237, 228, 210),
-            cursor_bg: Color::new(200, 185, 155),
-            same_value_bg: Color::new(220, 210, 188),
-            given_text: Color::new(34, 32, 29),    // --ink
+            background: Color::new(252, 251, 249), // --paper #fcfbf9
+            grid_lines: Color::new(208, 204, 215),
+            box_border: Color::new(112, 101, 130),
+            cell_bg: Color::new(255, 255, 255),
+            highlight_bg: Color::new(237, 232, 246),
+            cursor_bg: Color::new(192, 175, 221),
+            same_value_bg: Color::new(222, 212, 240),
+            given_text: Color::new(38, 35, 43),    // --ink
             player_text: Color::new(33, 106, 138), // --accent2
-            candidate_text: Color::new(108, 101, 89),
-            error_text: Color::new(255, 59, 48), // --accent
+            candidate_text: Color::new(88, 81, 99),
+            error_text: Color::new(173, 42, 43),
             completed_bg: Color::new(210, 228, 200),
-            info_text: Color::new(99, 99, 93), // --muted
+            info_text: Color::new(94, 89, 99), // --muted
             message_text: Color::new(180, 120, 0),
             win_color: Color::new(50, 180, 80),
-            lose_color: Color::new(255, 59, 48),
+            lose_color: Color::new(173, 42, 43),
             hint_involved_bg: Color::new(220, 230, 200),
             hint_target_bg: Color::new(255, 220, 180),
             hint_chain_on: Color::new(200, 240, 210),
