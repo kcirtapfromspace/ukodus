@@ -7,20 +7,16 @@
  import TechniqueStarKey from '$lib/galaxy/TechniqueStarKey.svelte';
  import { galaxyStore, TECHNIQUE_FAMILIES, SECRET_FAMILIES, nodePrimaryFamily } from '$lib/stores/galaxy.svelte';
  import { playerStore } from '$lib/stores/player.svelte';
- let interactive = $state(false);
  let filtersOpen = $state(false);
- let filterButton = $state<HTMLButtonElement>();
+ let filterButton: HTMLButtonElement;
  let families = $derived(Object.entries(TECHNIQUE_FAMILIES).filter(([key]) => playerStore.secrets || !SECRET_FAMILIES.has(key)).map(([key, family]) => ({ key, ...family, count: galaxyStore.nodes.filter(node => nodePrimaryFamily(node) === key).length })));
  let chartedCount = $derived(families.reduce((sum, family) => sum + family.count, 0));
  function explore(key: string | null) {
   if (key && !galaxyStore.activeFilters.has(key)) galaxyStore.toggleFilter(key);
   galaxyStore.selectNode(null); galaxyStore.focusFamily(key); filtersOpen = false;
  }
- function closeFilters(event: KeyboardEvent) { if (event.key === 'Escape' && filtersOpen) { filtersOpen = false; filterButton?.focus(); } }
- onMount(() => {
-  galaxyStore.initWithSecrets(playerStore.secrets);
-  interactive = true;
- });
+ function closeFilters(event: KeyboardEvent) { if (event.key === 'Escape' && filtersOpen) { filtersOpen = false; filterButton.focus(); } }
+ onMount(() => galaxyStore.initWithSecrets(playerStore.secrets));
 </script>
 
 <svelte:window onkeydown={closeFilters} />
@@ -29,9 +25,8 @@
 <main id="main-content" tabindex="-1" class="observatory">
  <header class="observatory-heading">
   <div><p class="observatory-kicker"><span aria-hidden="true">✦</span> THE SUDOKU GALAXY</p><h1>Find your <em>constellation.</em></h1></div>
-  <div class="observatory-intro"><p>Each star represents a Sudoku puzzle. Explore puzzles by the solving techniques they share.</p><a href="/play/">Play Sudoku <span aria-hidden="true">↗</span></a></div>
+  <div class="observatory-intro"><p>Every puzzle is a star.<br />Follow a thread of logic. Discover a new perspective.</p><a href="/play/">Add your next discovery <span aria-hidden="true">↗</span></a></div>
  </header>
- {#if interactive}
  <div class="atlas-navigation">
   <nav class="constellation-rail" aria-label="Choose a constellation">
    <button class:active={!galaxyStore.focusedFamily && !galaxyStore.focusedTechnique} aria-pressed={!galaxyStore.focusedFamily && !galaxyStore.focusedTechnique} onclick={() => explore(null)}><span class="rail-star" aria-hidden="true">✦</span><span>All constellations</span><span class="rail-count">{chartedCount}</span></button>
@@ -43,13 +38,12 @@
   {#if filtersOpen}<aside id="galaxy-filter-list" class="filter-popover" aria-label="Galaxy filters"><GalaxyFilters /></aside>{/if}
  </div>
  <GalaxyGraph />
- {/if}
- <noscript><p>Enable JavaScript to explore the interactive map, or browse the <a href="/techniques/">solving technique guide</a>.</p></noscript>
  <section class="atlas-notes" aria-label="Reading the sky">
   <div class="atlas-description"><span class="section-number">01 / READING THE SKY</span><h2>A little logic.<br /><em>A much bigger picture.</em></h2><p>Every selectable object is a real puzzle. Their constellations are formed by solving techniques. Follow a connection, find a challenge, and make your own discovery.</p></div>
   <div class="atlas-legend"><div><span class="legend-symbol star-symbol" aria-hidden="true">✦</span><p><strong>One star, one puzzle</strong><span>Select a puzzle to see its difficulty, solving techniques, and best times.</span></p></div><div><span class="legend-symbol line-symbol" aria-hidden="true"></span><p><strong>Connected by logic</strong><span>Lines show catalog connections or a shared named technique.</span></p></div><div><span class="legend-symbol field-symbol" aria-hidden="true">· ⁙ ·</span><p><strong>A sky with room to grow</strong><span>Explore familiar techniques, try a new challenge, and add your next puzzle to the galaxy.</span></p></div></div>
  </section>
- {#if interactive}<TechniqueStarKey /><GalaxyStats />{/if}
+ <TechniqueStarKey />
+ <GalaxyStats />
 </main>
 
 <style>

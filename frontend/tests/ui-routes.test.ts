@@ -30,7 +30,7 @@ it('offers a direct path from the home page to playing and exploring puzzles', (
   expect(screen.getByRole('link', { name: 'Play Now' })).toHaveAttribute('href', '/play/');
   expect(screen.getByRole('link', { name: 'Explore Galaxy' })).toHaveAttribute('href', '/galaxy/');
   const schemas = [...document.querySelectorAll('script[type="application/ld+json"]')].map((el) => JSON.parse(el.textContent!));
-  expect(schemas.map((schema) => schema['@type'])).toEqual(['WebSite', 'WebApplication']);
+  expect(schemas.map((schema) => schema['@type'])).toEqual(['WebSite', 'FAQPage', 'WebApplication']);
 });
 
 it('updates the difficulty guide when secret tiers are unlocked', async () => {

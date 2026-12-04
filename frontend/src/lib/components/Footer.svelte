@@ -7,7 +7,6 @@
 			<a href="/how-to-play/">How to play</a>
 			<a href="/difficulty/">Difficulty</a>
 			<a href="/about/">About</a>
-			<a href="/llms.txt">AI reading guide</a>
 			<a href="/privacy/">Privacy</a>
 			<a href="https://apps.apple.com/us/app/sudoku/id6758485043">iOS App</a>
 			<a href="https://github.com/kcirtapfromspace/sudoku-core">GitHub</a>

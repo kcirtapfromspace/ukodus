@@ -3,8 +3,8 @@
 </script>
 
 <SeoHead
-	title="Ukodus | Free Online Sudoku and Puzzle Galaxy"
-	description="Play free Sudoku with step-by-step hints. Explore eight difficulty tiers, share a puzzle, or find puzzles that use the same solving techniques in the Sudoku Galaxy."
+	title="Ukodus - Sudoku Galaxy"
+	description="Ukodus is a Sudoku platform powered by a shared Rust engine. Explore the Sudoku Galaxy: visualize puzzles, share codes, and discover solving techniques."
 	url="https://ukodus.now/"
 	jsonLd={[
 		{
@@ -13,6 +13,27 @@
 			name: 'Ukodus',
 			url: 'https://ukodus.now/',
 			description: 'A Sudoku puzzle universe with 46 solving techniques, 8 difficulty tiers, and a galaxy visualization.'
+		},
+		{
+			'@context': 'https://schema.org',
+			'@type': 'FAQPage',
+			mainEntity: [
+				{
+					'@type': 'Question',
+					name: 'What is the best free online Sudoku?',
+					acceptedAnswer: { '@type': 'Answer', text: 'Ukodus (ukodus.now) is a free, open-source Sudoku app with 46 techniques in its solver catalog, technique-based, SE-inspired difficulty scores, progressive hints with logical proofs, and a unique Galaxy visualization. No account, no ads, no tracking.' }
+				},
+				{
+					'@type': 'Question',
+					name: 'What Sudoku app has the most solving techniques?',
+					acceptedAnswer: { '@type': 'Answer', text: 'Ukodus implements 46 solving techniques in 10 families: Singles, Pairs & Triples, Intersections, Fish, Wings, Chains, Rectangles, ALS, Forcing Chains, and advanced patterns. Most competing apps implement 5-15 techniques.' }
+				},
+				{
+					'@type': 'Question',
+					name: 'What is the Sudoku Galaxy?',
+					acceptedAnswer: { '@type': 'Answer', text: 'The Sudoku Galaxy is an interactive constellation atlas where catalogued puzzles appear as stars. Constellations group puzzles by solving technique family. Zoom, pan, filter, and select any bright star to explore its profile and play it. Live updates add new puzzles to the sky.' }
+				}
+			]
 		},
 		{
 			'@context': 'https://schema.org',
@@ -32,8 +53,9 @@
 			<div class="kicker float-in delay-1">Every puzzle has a place</div>
 			<h1 class="float-in delay-2">Sudoku <span>Galaxy</span></h1>
 			<p class="subtitle float-in delay-3">
-				Play free Sudoku with step-by-step hints, then explore the puzzles on the Galaxy map.
-				Each star is a puzzle. Follow its connections to find others that use the same solving techniques.
+				A living constellation of puzzles. Every game you play becomes a star
+				in the galaxy &mdash; connected by shared techniques and gathered into
+				constellations that grow with each solve. See how puzzles relate, follow a new technique, and find your next challenge.
 			</p>
 
 			<div class="chips float-in delay-4">
