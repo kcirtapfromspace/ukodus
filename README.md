@@ -140,15 +140,19 @@ Use genuine captures from Ukodus running on iOS for every phone presentation.
 Use the simulator’s native display mask and Apple’s matching device artwork when
 showing a handset. Future feature chapters use recordings of the actual controls.
 
-The six chapter films, inline iPhone preview, full portrait tour, and iPad
-landscape captures live in `frontend/static/assets/ios-native/`. The recording
-source is Ukodus 1.1.7 at native revision `e36d680`. The iPhone hero combines its
-1206 × 2622 screen recording with Xcode’s iPhone 17 DeviceKit composite and
-simulator display mask. The film chapters crop the same native footage. The
-iPad light and dark images are separate native captures of the same board.
+The chapter films, three switchable handset recordings, full portrait tour, import
+demonstration, and iPad landscape captures live in `frontend/static/assets/ios-native/`.
+The recording source is Ukodus 1.1.7 at native revision `e36d680`. The iPhone
+presentation uses the 1206 × 2622 simulator recording, Xcode’s matching iPhone 17
+DeviceKit composite and the simulator’s own display mask. Its outer silhouette
+comes from the alpha channel of that composite and display. The iPad appearances
+are native captures of the same board.
 
-See the [showcase review](docs/ios-showcase-review.md) for the comparison with Rex
-and the next feature worth filming.
+The photo comparison aligns the original puzzle image with the board opened
+after recognition, manual correction, and validation in Ukodus. The import film
+shows the last correction and the transition into play. The amber glass behind
+the opening handset is separate artwork. See the [showcase review](docs/ios-showcase-review.md)
+for its source and the design comparison with Rex.
 
 ### Building
 

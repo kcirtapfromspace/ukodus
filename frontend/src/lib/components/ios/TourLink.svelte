@@ -1,12 +1,26 @@
 <script lang="ts">
 	import { tick } from 'svelte';
-	let { chapters }: { chapters: string } = $props();
+	let {
+		chapters,
+		movie = '/assets/ios-native/ukodus-tour.mp4',
+		poster = '/assets/ios-native/tour-poster.webp',
+		label = 'Watch the tour',
+		title = 'Ukodus on iOS',
+		description = 'Ukodus on iPhone, from choosing a puzzle to finishing a game'
+	}: {
+		chapters?: string;
+		movie?: string;
+		poster?: string;
+		label?: string;
+		title?: string;
+		description?: string;
+	} = $props();
+	const titleId = $props.id();
 	let dialog: HTMLDialogElement;
 	let trigger: HTMLAnchorElement;
 	let followingChapters = false;
 	let player = $state<HTMLVideoElement>();
 	let showing = $state(false);
-	const movie = '/assets/ios-native/ukodus-tour.mp4';
 
 	function closed() {
 		showing = false;
@@ -26,11 +40,11 @@
 </script>
 
 <a bind:this={trigger} class="watch" href={movie} onclick={open}
-	><i aria-hidden="true"></i> Watch the tour</a
+	><i aria-hidden="true"></i> {label}</a
 >
-<dialog bind:this={dialog} aria-labelledby="film-title" onclose={closed}>
+<dialog bind:this={dialog} aria-labelledby={titleId} onclose={closed}>
 	<div class="head">
-		<h2 id="film-title">Ukodus on iOS</h2>
+		<h2 id={titleId}>{title}</h2>
 		<form method="dialog">
 			<button type="submit" aria-label="Close film">Close <span aria-hidden="true">×</span></button>
 		</form>
@@ -41,28 +55,28 @@
 			controls
 			playsinline
 			muted
-			poster="/assets/ios-native/tour-poster.webp"
+			{poster}
 			src={movie}
 			width="804"
 			height="1748"
-			aria-label="Ukodus on iPhone, from choosing a puzzle to finishing a game"
-			><track
-				kind="chapters"
-				src="/assets/ios-native/chapters.vtt"
-				srclang="en"
-				label="Features"
-			/></video
+			aria-label={description}
+			>{#if chapters}<track
+					kind="chapters"
+					src="/assets/ios-native/chapters.vtt"
+					srclang="en"
+					label="Features"
+				/>{/if}</video
 		>
 	{/if}
-	<div class="foot">
-		<a
-			href={chapters}
-			onclick={() => {
-				followingChapters = true;
-				dialog.close();
-			}}>Explore each move <span aria-hidden="true">↓</span></a
-		>
-	</div>
+	{#if chapters}<div class="foot">
+			<a
+				href={chapters}
+				onclick={() => {
+					followingChapters = true;
+					dialog.close();
+				}}>Explore each move <span aria-hidden="true">↓</span></a
+			>
+		</div>{/if}
 </dialog>
 
 <style>

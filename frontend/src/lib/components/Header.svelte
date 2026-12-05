@@ -43,7 +43,7 @@
 		if (menuOpen && event.target instanceof Node && !header.contains(event.target)) menuOpen = false;
 	}} />
 
-<header bind:this={header} id="topbar" class="topbar" class:enhanced>
+<header bind:this={header} id="topbar" class="topbar" class:product={page.url.pathname === '/app/'} class:enhanced>
 	<div class="wrap topbar-inner">
 		<a class="brand" href="/" aria-label="Ukodus home">
 			<img src="/assets/app-icon.png" alt="" width="34" height="34" />
@@ -63,6 +63,9 @@
 				</a>
 			{/each}
 		</nav>
+		{#if page.url.pathname === '/app/'}
+			<a class="store-shortcut" href="https://apps.apple.com/us/app/ukodus/id6758485043">App Store <span aria-hidden="true">↗</span></a>
+		{/if}
 		<div class="nav-controls">
 			<ThemeToggle />
 			<button class="menu-toggle" type="button" bind:this={menuButton}
@@ -94,6 +97,22 @@
 	.topbar:not(.enhanced) .nav-controls { display: none; }
 	.nav-controls { padding-left: 12px; border-left: 1px solid var(--border); }
 	.menu-toggle { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--grid-strong); border-radius: 8px; font: 500 13px var(--sans); background: var(--paper2); color: var(--ink); cursor: pointer; }
+	.store-shortcut { display:inline-flex; align-items:center; gap:5px; min-height:38px; padding:0 14px; border-radius:24px; color:var(--paper); background:var(--ink); font:600 13px var(--sans); white-space:nowrap; }
+	.store-shortcut:hover { text-decoration:none; background:var(--accent); }
+	@media(max-width:760px) {
+		.product .store-shortcut { margin-right:6px; padding-inline:11px; }
+		.product .nav-controls :global(.theme-name) { display:none; }
+		.product .nav-controls :global(.theme-toggle) { min-width:38px; }
+		.product:not(.enhanced) .navigation { flex-wrap:wrap; }
+	}
+	@media(max-width:365px) {
+		.product .topbar-inner { width:calc(100% - 20px); gap:6px; }
+		.product .brand { gap:6px; }
+		.product .brand img { width:27px; height:27px; }
+		.product .wordmark { font-size:18px; }
+		.product .store-shortcut { font-size:12px; padding-inline:8px; gap:2px; margin-right:4px; }
+		.product .menu-toggle { width:42px; font-size:0; gap:0; justify-content:center; }
+	}
 	@media (max-width: 760px) {
 		.topbar-inner { min-height: 60px; gap: 12px; }
 		.navigation { gap: 0; }

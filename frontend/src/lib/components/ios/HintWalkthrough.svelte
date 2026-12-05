@@ -86,10 +86,8 @@
 		grid-template-columns: 1.12fr 0.88fr;
 		align-items: center;
 		gap: clamp(28px, 6vw, 95px);
-		padding: clamp(24px, 5vw, 78px);
-		border: 1px solid var(--border);
-		background: var(--surface-muted);
-		border-radius: 18px;
+		padding: clamp(18px, 4vw, 66px) 0;
+		border-block: 1px solid var(--border);
 	}
 	.step {
 		position: absolute;
@@ -99,7 +97,7 @@
 	}
 	h2 {
 		margin: 0;
-		font: 480 clamp(35px, 4.1vw, 68px)/1.04 var(--serif);
+		font: 470 clamp(40px, 5.2vw, 83px)/0.99 var(--serif);
 		letter-spacing: -0.055em;
 	}
 	h2 em {
@@ -113,7 +111,7 @@
 		line-height: 1.65;
 	}
 	.steps {
-		margin-top: 22px;
+		margin-top: 28px;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 7px;
@@ -161,12 +159,12 @@
 		display: block;
 	}
 	.sheet {
-		padding: clamp(14px, 2vw, 30px);
+		padding: clamp(17px, 2.3vw, 35px);
 		background: var(--paper2);
 		color: var(--ink);
 		border: 1px solid var(--border);
 		border-radius: 10px;
-		box-shadow: 0 10px 22px -14px #27252755;
+		box-shadow: 6px 7px 0 var(--accent-soft);
 	}
 	.caption {
 		display: flex;

@@ -5,13 +5,15 @@
 		description,
 		phone = false,
 		auto = true,
-		height = 576
+		height = 576,
+		onprogress
 	}: {
 		film: string;
 		description: string;
 		phone?: boolean;
 		auto?: boolean;
 		height?: number;
+		onprogress?: (fraction: number) => void;
 	} = $props();
 	let video: HTMLVideoElement;
 	let enhanced = $state(false);
@@ -92,7 +94,10 @@
 		height={phone ? 1362 : height}
 		aria-label={description}
 		onloadedmetadata={() => (duration = video.duration)}
-		ontimeupdate={() => (time = video.currentTime)}
+		ontimeupdate={() => {
+			time = video.currentTime;
+			if (duration > 0) onprogress?.(time / duration);
+		}}
 		onplay={() => {
 			playing = true;
 			ended = false;
@@ -202,15 +207,19 @@
 	input::-webkit-slider-runnable-track {
 		height: 3px;
 		border-radius: 4px;
-		background: linear-gradient(to right, #f8dec1 var(--progress), #75756d var(--progress));
+		background: linear-gradient(
+			to right,
+			var(--track-ink, #f8dec1) var(--progress),
+			var(--track-muted, #75756d) var(--progress)
+		);
 	}
 	input::-moz-range-track {
 		height: 3px;
-		background: #75756d;
+		background: var(--track-muted, #75756d);
 	}
 	input::-moz-range-progress {
 		height: 3px;
-		background: #f8dec1;
+		background: var(--track-ink, #f8dec1);
 	}
 	input::-webkit-slider-thumb {
 		appearance: none;
@@ -218,14 +227,14 @@
 		height: 9px;
 		margin-top: -3px;
 		border-radius: 50%;
-		background: #fff6e9;
+		background: var(--track-ink, #fff6e9);
 	}
 	input::-moz-range-thumb {
 		border: 0;
 		width: 9px;
 		height: 9px;
 		border-radius: 50%;
-		background: #fff6e9;
+		background: var(--track-ink, #fff6e9);
 	}
 	.enlarge {
 		display: grid;
@@ -249,34 +258,53 @@
 		}
 	}
 	.phone {
+		position: relative;
 		border: 0;
 		overflow: visible;
 		background: transparent;
-		color: #282d35;
-		border-radius: 0;
+		color: white;
 	}
 	.phone video {
 		width: auto;
 		max-width: 100%;
-		height: clamp(375px, 62svh, 574px);
+		height: clamp(384px, 57svh, 627px);
 		aspect-ratio: 654/1362;
+		mask: url('/assets/ios-native/iphone-outline.png') center/100% 100% no-repeat;
 	}
 	.phone .transport {
-		min-height: 36px;
-		justify-content: center;
+		position: absolute;
+		bottom: 0;
+		right: -42px;
+		min-height: 0;
 		padding: 0;
 	}
 	.phone button {
-		min-height: 36px;
-		min-width: 52px;
-		justify-content: center;
+		display: grid;
+		place-items: center;
+		width: 36px;
+		height: 36px;
+		min-width: 0;
+		min-height: 0;
+		border-radius: 50%;
+		border: 1px solid #fff8;
+		background: #231a22e8;
+		color: #fff;
+		font-size: 0;
+		gap: 0;
 	}
 	.phone button:hover {
-		color: #46347a;
+		background: #3a2334;
+		color: white;
 	}
-	@media (max-width: 640px) {
+	.phone button:focus-visible {
+		outline-color: white;
+	}
+	@media (max-width: 680px) {
 		.phone video {
-			height: clamp(324px, 86vw, 436px);
+			height: clamp(306px, 85vw, 425px);
+		}
+		.phone .transport {
+			right: -37px;
 		}
 	}
 </style>

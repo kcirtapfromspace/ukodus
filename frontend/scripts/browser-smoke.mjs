@@ -92,6 +92,35 @@ try {
    }
   };
  });
+ // Keep the controls usable on the narrowest supported layout.
+ await page.setViewportSize({ width: 320, height: 720 });
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ await page.goto(origin + '/app/#film-share');
+ const features = page.getByRole('navigation', { name: 'App features' });
+ await page.locator('#film-share').waitFor({ state: 'visible' });
+ assert.equal(await features.getByRole('link', { name: 'Puzzle sharing' }).getAttribute('aria-current'), 'true');
+ assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+ const scrubber = await page.locator('#film-share').getByRole('slider').boundingBox();
+ assert.ok(scrubber && scrubber.width >= 40, 'The scrubber must be usable on the square films');
+ await page.getByRole('button', { name: 'Next feature' }).click();
+ assert.equal(new URL(page.url()).hash, '#film-finish');
+ await page.getByRole('button', { name: 'Next feature' }).click();
+ await page.locator('#film-hint').waitFor({ state: 'visible' });
+ const phoneDemos = page.getByRole('navigation', { name: 'iPhone demos' });
+ await phoneDemos.getByRole('link', { name: 'Notes' }).click();
+ assert.equal(await page.locator('.phone video').getAttribute('src'), '/assets/ios-native/iphone-notes.mp4');
+ const comparison = page.getByRole('slider', { name: 'Compare the original and imported grid' });
+ await comparison.focus();
+ await comparison.press('End');
+ assert.equal(await comparison.getAttribute('aria-valuetext'), '100% original image');
+ await page.getByRole('link', { name: 'Watch the import' }).click();
+ const imported = page.getByRole('dialog', { name: 'Importing a puzzle' });
+ await imported.waitFor();
+ assert.equal(await imported.locator('video').getAttribute('src'), '/assets/ios-native/import.mp4');
+ await imported.getByRole('button', { name: 'Close film' }).click();
+ await imported.waitFor({ state: 'hidden' });
+ await page.emulateMedia({ reducedMotion: 'no-preference' });
+ await page.setViewportSize({ width: 1280, height: 900 });
  const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
  await page.goto(`${origin}/play/?p=${puzzle}`);
  await page.getByRole('button', { name: 'Set player tag', exact: true }).click();
