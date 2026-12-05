@@ -78,7 +78,7 @@
   },
   "artifacts": {
     "sudoku_wasm.js": "9e53583f9fd9d6b312f19502cd5889b95e86be6c665d5f0c39dd046f3ca7bba0",
-    "sudoku_wasm_bg.wasm": "3391bc659ceb7b5b79dfe46010a720f924052aa0f56cf77d957d996d413a7f65",
+    "sudoku_wasm_bg.wasm": "f2647c6dbbab743619262504c0f921516334e37f098e0fbf7a9dcd785e8700eb",
     "sudoku_wasm.d.ts": "7358ce1e91a69fff8fa4e4945299a659fc25d3bdbd3d0d4f224515b01c562995",
     "sudoku_wasm_bg.wasm.d.ts": "c6bc0520a2f48363156bac9df4a1e56d1a18524503ee8d58e9e0472ba8766677",
     "package.json": "fb2acf11d9e0f6cb69204280356fbc565f894c9cd0914d7e4c5343c0ca74bd0c"

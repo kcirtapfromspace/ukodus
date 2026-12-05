@@ -20,8 +20,8 @@ resources:
 
 images:
 - name: ghcr.io/kcirtapfromspace/ukodus-analyzer
-  newTag: sha-0d9c3d3
+  newTag: sha-5b1e85b
 - name: ghcr.io/kcirtapfromspace/ukodus-api
-  newTag: sha-0d9c3d3
+  newTag: sha-5b1e85b
 - name: ghcr.io/kcirtapfromspace/ukodus-frontend
-  newTag: sha-0d9c3d3
+  newTag: sha-5b1e85b
