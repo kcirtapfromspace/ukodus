@@ -94,7 +94,7 @@
 		padding: clamp(30px, 3.5vw, 72px) clamp(20px, 3.3vw, 63px);
 		min-width: 0;
 		color: #fff;
-		background: #2941b3;
+		background: var(--field);
 	}
 	.device-position {
 		position: relative;
@@ -172,7 +172,7 @@
 		color: #f4f5ff;
 	}
 	.takes a[aria-current] {
-		background: #e9ff8e;
+		background: var(--mark);
 		color: #17254c;
 	}
 	.takes a:hover {

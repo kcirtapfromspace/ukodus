@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
+	import PairStudy from '$lib/components/PairStudy.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { playerStore } from '$lib/stores/player.svelte';
 
@@ -142,18 +143,14 @@
 	title="Sudoku Solving Techniques — Ukodus"
 	description={`All ${totalTechniqueCount} Sudoku techniques in the Ukodus engine catalog, including Arithmetic Counting. SE-inspired scores and difficulty tiers.`}
 	url="https://ukodus.now/techniques/"
+	image="https://ukodus.now/assets/share/techniques.jpg"
+	imageAlt="A naked pair from the Ukodus technique catalog."
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<h1>Solving Techniques</h1>
-		<p>
-			Explore {techniqueCount} techniques from the Ukodus engine catalog, organized by family.
-			Scores use an engine scale inspired by Sudoku Explainer (SE). Arithmetic Counting's
-			8.5 score is an uncalibrated estimate; it does not establish human solving difficulty.
-		</p>
-	</section>
+<main id="main-content" tabindex="-1" class="wrap study-main">
+	<section class="study-head"><div class="study-copy"><h1>Solving <em>Techniques</em></h1><p>Explore {techniqueCount} techniques by family, from a single candidate to a chain of deductions.</p></div><PairStudy/></section>
 
+	<p class="catalog-scale">Engine scores use a scale inspired by Sudoku Explainer. Arithmetic Counting’s 8.5 is an uncalibrated estimate.</p>
 	{#if searchable}
 		<div class="catalog-search" role="search" aria-label="Technique catalog">
 			<label for="find-technique">Find a technique</label>
@@ -211,9 +208,9 @@
 </main>
 
 <style>
-	.catalog-search { max-width: 38rem; margin-top: 16px; }
+	.catalog-scale{font:400 14px/1.5 var(--sans);color:var(--muted);max-width:65ch}.catalog-search { max-width: 100%; background:var(--surface-muted);padding:clamp(15px,2.2vw,31px);margin:20px 0 0;border-top:2px solid var(--ink) }
 	.catalog-search label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
-	.search-field { display: flex; align-items: center; padding: 0 6px 0 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; }
+	.search-field { display: flex; align-items: center; padding: 0 6px 0 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
 	.search-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
 	.search-field input { border: 0; outline: 0; color: var(--ink); background: transparent; width: 100%; min-height: 46px; min-width: 0; font-size: 16px; }
 	.search-field input::-webkit-search-cancel-button { display: none; }

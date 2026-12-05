@@ -14,12 +14,12 @@ beforeEach(() => { playerStore.secrets = false; });
 afterEach(cleanup);
 
 it.each([
-  [Home, 'Sudoku Galaxy', 'https://ukodus.now/'],
-  [About, 'Why Ukodus?', 'https://ukodus.now/about/'],
-  [HowToPlay, 'How to Play Sudoku', 'https://ukodus.now/how-to-play/'],
-  [Privacy, 'Privacy Policy', 'https://ukodus.now/privacy/']
-])('renders a public information page with its canonical URL', (component, heading, url) => {
-  render(component);
+  [() => render(Home), 'Sudoku Galaxy', 'https://ukodus.now/'],
+  [() => render(About), 'Why Ukodus?', 'https://ukodus.now/about/'],
+  [() => render(HowToPlay), 'How to Play Sudoku', 'https://ukodus.now/how-to-play/'],
+  [() => render(Privacy), 'Privacy Policy', 'https://ukodus.now/privacy/']
+] as const)('renders a public information page with its canonical URL', (renderPage, heading, url) => {
+  renderPage();
   expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
   expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', url);
   expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBeTruthy();

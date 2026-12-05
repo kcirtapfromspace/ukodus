@@ -11,15 +11,8 @@
 </nav>
 
 <style>
-	.guide-nav { position: sticky; top: 102px; align-self: start; display: grid; padding-block: 12px; gap: 2px; }
-	strong { margin: 0 0 14px 12px; font: 600 14px var(--sans); color: var(--ink); }
-	a { display: flex; align-items: center; min-height: 44px; padding: 8px 12px; color: var(--muted); border-radius: 7px; font-size: 14px; }
-	a:hover { color: var(--ink); background: var(--surface-muted); text-decoration: none; }
-	a[aria-current] { color: var(--accent); background: var(--accent-soft); font-weight: 600; }
-	@media (max-width: 820px) {
-		.guide-nav { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 4px 0 8px; border-bottom: 1px solid var(--border); }
-		strong { margin: 0 12px 0 0; }
-		a { font-size: 13px; padding-inline: 9px; }
-	}
-	@media (max-width: 480px) { strong { flex-basis: 100%; margin: 0 0 2px 8px; } }
+ .guide-nav{display:flex;align-items:center;flex-wrap:wrap;gap:4px clamp(10px,2vw,30px);border-bottom:1px solid var(--border)}
+ strong{font:600 12px var(--mono);margin-right:auto}.guide-nav a{display:inline-flex;align-items:center;min-height:43px;border-block:2px solid transparent;font:550 14px var(--sans);color:var(--muted)}
+ .guide-nav a[aria-current]{border-bottom-color:var(--accent);color:var(--accent)}
+ @media(max-width:470px){strong{font-size:11px;margin-right:2px}.guide-nav{gap:0 10px}.guide-nav a{font-size:12px}}
 </style>

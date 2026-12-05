@@ -12,7 +12,7 @@
 	title="Ukodus for iPhone and iPad — See Sudoku in motion"
 	description="Watch the native Ukodus Sudoku app in action. Try guided hints and pencil marks, compare an imported puzzle with the original, and see the native iPad layout."
 	url="https://ukodus.now/app/"
-	image="https://ukodus.now/assets/ios-native/grid-cover.jpg"
+	image="https://ukodus.now/assets/ios-native/grid-cover.jpg" imageAlt="Ukodus on iPhone and its synchronized center-box close-up."
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',
@@ -92,7 +92,7 @@
 				</div>
 			</div>
 			<div class="signoff">
-				<img src="/assets/app-icon.png" alt="" width="66" height="66" loading="lazy" />
+				<img src="/assets/icon-72.png" alt="" width="66" height="66" loading="lazy" />
 				<strong>Ukodus.</strong>
 			</div>
 
@@ -111,7 +111,7 @@
 					<a href="/difficulty/">Difficulty ratings</a><a href="/techniques/">Solving techniques</a
 					><a href="https://github.com/kcirtapfromspace/sudoku-core">Source code</a><a
 						href="/assets/demos/ios-demo.mp4">Full-screen gameplay recording</a
-					><a href="/assets/demos/tui.gif">Terminal demo</a><a href="/assets/demos/wasm.gif"
+					><a href="/assets/demos/tui.mp4">Terminal demo</a><a href="/assets/demos/wasm.mp4"
 						>WebAssembly demo</a
 					>
 				</div>

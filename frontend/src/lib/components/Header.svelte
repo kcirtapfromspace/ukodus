@@ -46,7 +46,7 @@
 <header bind:this={header} id="topbar" class="topbar" class:product={page.url.pathname === '/app/'} class:enhanced>
 	<div class="wrap topbar-inner">
 		<a class="brand" href="/" aria-label="Ukodus home">
-			<img src="/assets/app-icon.png" alt="" width="34" height="34" />
+			<img src="/assets/icon-72.png" alt="" width="34" height="34" />
 			<strong class="wordmark">Ukodus</strong>
 		</a>
 
@@ -87,13 +87,13 @@
 	.brand { display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
 	.brand:hover { text-decoration: none; }
 	.brand img { border-radius: 10px; }
-	.wordmark { font-family: var(--sans); font-weight: 600; font-size: 22px; letter-spacing: -0.6px; line-height: 1; }
+	.wordmark { font-family: var(--serif); font-weight: 550; font-size: 28px; letter-spacing: -1.4px; line-height: 1; }
 
 	.navigation, nav, .nav-controls { display: flex; align-items: center; gap: 6px; }
 	.navigation { gap: 20px; }
-	.navlink { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--muted); transition: color 180ms ease, background 180ms ease; border-radius: 8px; }
+	.navlink { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 500; color: var(--muted); transition: color 180ms ease, background 180ms ease; border-radius: 2px; }
 	.navlink:hover { color: var(--ink); background: var(--grid); text-decoration: none; }
-	.navlink[aria-current] { color: var(--ink); background: var(--surface-muted); }
+	.navlink[aria-current] { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
 	.topbar:not(.enhanced) .nav-controls { display: none; }
 	.nav-controls { padding-left: 12px; border-left: 1px solid var(--border); }
 	.menu-toggle { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border: 1px solid var(--grid-strong); border-radius: 8px; font: 500 13px var(--sans); background: var(--paper2); color: var(--ink); cursor: pointer; }

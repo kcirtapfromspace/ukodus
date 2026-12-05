@@ -137,7 +137,7 @@ it('keeps the engine and page background in sync when the theme changes after lo
   themeStore.set('dark');
   await settle();
   expect(services.game.set_theme).toHaveBeenLastCalledWith('dark');
-  expect(document.body.style.background).toBe('rgb(28, 27, 25)');
+  expect(document.body.style.background).toBe('var(--paper)');
   themeStore.set('high-contrast');
   await settle();
   expect(services.game.set_theme).toHaveBeenLastCalledWith('high_contrast');

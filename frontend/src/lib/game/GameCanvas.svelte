@@ -61,16 +61,16 @@
 		hint = current ? JSON.parse(current) : null;
 	}
 
-	export function requestHint() {
-		playKey(new KeyboardEvent('keydown', { key: '?' }));
+	export function activateShortcut(key: '?' | 'u') {
+		playKey(new KeyboardEvent('keydown', { key }));
 		canvasEl.focus({ preventScroll: true });
 	}
 
 	function setPageBackground(theme: string) {
 		const layout = document.getElementById('game-container');
 		if (theme === 'dark') {
-			document.body.style.background = '#1c1b19';
-			if (layout) layout.style.background = '#1c1b19';
+			document.body.style.background = 'var(--paper)';
+			if (layout) layout.style.background = 'var(--paper)';
 		} else if (theme === 'high-contrast') {
 			document.body.style.background = '#000';
 			if (layout) layout.style.background = '#000';
@@ -308,9 +308,9 @@
 	.hint-panel p { max-width: 76ch; margin: 6px 0 0; line-height: 1.6; }
 	.proof { font-weight: 500; }
 	.canvas-area { display: flex; align-items: center; justify-content: center; min-width: 0; }
-	.canvas-frame { max-width: 100%; padding: 6px; border: 1px solid var(--border); background: var(--paper); border-radius: 16px; line-height: 0; overflow: hidden; }
-	:global(#game-canvas) { display: block; max-width: 100%; height: auto !important; border-radius: 10px; }
-	.game-state { min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; }
+	.canvas-frame { max-width: 100%; padding: 6px; border: 1px solid var(--border); background: var(--paper); border-radius: 4px; line-height: 0; overflow: hidden; }
+	:global(#game-canvas) { display: block; max-width: 100%; height: auto !important; border-radius: 0; }
+	.game-state { min-height: 480px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; border: 1px solid var(--border); background: var(--surface); border-radius: 3px; }
 	.game-state h2 { margin: 0 0 16px; font-size: 32px; }
 	.game-state p { max-width: 38ch; margin: 0 0 24px; color: var(--muted); font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; }
 	.board-placeholder { display: block; width: 72px; height: 72px; border: 1px solid var(--border); background: repeating-linear-gradient(0deg, transparent 0 23px, var(--border) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, var(--border) 23px 24px); margin-bottom: 32px; border-radius: 4px; }

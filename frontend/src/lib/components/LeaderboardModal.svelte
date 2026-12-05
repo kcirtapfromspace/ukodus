@@ -128,8 +128,8 @@
 {/if}
 
 <style>
-	.lb-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: #18151080; backdrop-filter: blur(6px); }
-	.lb-panel { width: min(600px, 100%); max-height: calc(100dvh - 40px); overflow: hidden; display: flex; flex-direction: column; background: var(--paper2); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); }
+	.lb-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 20px; background: #14213a99; backdrop-filter: blur(6px); }
+	.lb-panel { width: min(600px, 100%); max-height: calc(100dvh - 40px); overflow: hidden; display: flex; flex-direction: column; background: var(--paper2); border: 1px solid var(--border); border-radius: 8px; box-shadow: var(--shadow); }
 	.lb-header { display: flex; align-items: start; justify-content: space-between; gap: 20px; padding: 28px 28px 20px; }
 	h2 { margin: 0; font-size: 32px; }
 	.lb-close { display: grid; place-items: center; min-width: 44px; height: 44px; border: 1px solid var(--border); background: transparent; color: var(--ink); border-radius: 8px; font-size: 24px; }

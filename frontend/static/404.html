@@ -1,34 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex">
-  <link rel="icon" href="/assets/app-icon.png">
-  <title>Page not found — Ukodus</title>
-  <style>
-    :root { color-scheme: light dark; --paper: #fcfbf9; --ink: #26232b; --muted: #5e5963; --line: #d9d5da; --accent: #61448a; }
-    @media (prefers-color-scheme: dark) { :root { --paper: #1c1b19; --ink: #f2ede4; --muted: #b9b1a5; --line: #494238; --accent: #cbb1f4; } }
-    * { box-sizing: border-box; }
-    body { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; color: var(--ink); background: var(--paper); font: 1rem/1.6 system-ui, sans-serif; }
-    header { padding-block: 1rem; border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--ink); font-weight: 650; text-decoration: none; }
-    main { padding-block: clamp(3rem, 10vw, 8rem); }
-    small { font: 1rem monospace; color: var(--accent); }
-    h1 { margin: 1rem 0; font: 500 clamp(3rem,7vw,5rem)/1.05 Georgia, serif; letter-spacing: -.05em; }
-    p { color: var(--muted); }
-    nav { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; margin-top: 1.5rem; }
-    nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); text-underline-offset: 4px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  </style>
-</head>
-<body>
-  <header><a class="brand" href="/"><img src="/assets/app-icon.png" width="32" height="32" alt="">Ukodus</a></header>
-  <main>
-    <small>404</small>
-    <h1>Page not found</h1>
-    <p>Check the address or pick up a puzzle below.</p>
-    <nav aria-label="Explore Ukodus"><a href="/play/">Play Sudoku</a><a href="/galaxy/">Explore the Galaxy</a><a href="/how-to-play/">How to play</a></nav>
-  </main>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#f8f6ee"><link rel="icon" href="/assets/icon-32.png"><title>Page not found — Ukodus</title>
+<link rel="stylesheet" href="/assets/recovery.css"><style>
+@font-face{font-family:Fraunces;src:url('/assets/fonts/fraunces-latin-standard-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'IBM Plex Sans';src:url('/assets/fonts/ibm-plex-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 700;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f8f6ee;color:#1c2947;font-family:'IBM Plex Sans',system-ui,sans-serif}header{border-bottom:1px solid #a7b1c2;padding:13px max(16px,calc((100vw - 1200px)/2))}header a{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none;font:550 27px Fraunces,Georgia,serif}a:focus-visible{outline:2px solid #465ccb;outline-offset:3px}
+@media(prefers-color-scheme:dark){body{background:#151d30;color:#f5f2e7;--ink:#f5f2e7;--muted:#c2cce0}}
+</style></head><body><header><a href="/"><img src="/assets/icon-72.png" alt="" height="32" width="32">Ukodus</a></header>
+<main class="recovery" id="main-content"><h1 class="status-code" aria-label="404"><span aria-hidden="true">4</span><span aria-hidden="true">0</span><span aria-hidden="true">4</span></h1><div><h2>Page not found</h2><p>Check the address or pick up a puzzle below.</p><nav aria-label="Recovery links"><a href="/play/">Play Sudoku</a><a href="/galaxy/">Explore Galaxy</a><a href="/">Home</a></nav></div></main></body></html>

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RegionStudy from '$lib/components/RegionStudy.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 </script>
 
@@ -6,18 +7,12 @@
 	title="How to Play Sudoku — Ukodus"
 	description="Learn how to play Sudoku on Ukodus. Controls, hints, sharing, and strategy."
 	url="https://ukodus.now/how-to-play/"
+	image="https://ukodus.now/assets/share/how-to-play.jpg"
+	imageAlt="The Sudoku rules with a highlighted row on a solved board."
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<h1>How to Play Sudoku</h1>
-		<p>
-			Fill every row, column, and 3&times;3 box with the digits 1&ndash;9.
-			Each digit appears exactly once in each region. Ukodus generates
-			puzzles with a guaranteed unique solution, powered by a Rust engine
-			running in your browser via WebAssembly.
-		</p>
-	</section>
+<main id="main-content" tabindex="-1" class="wrap study-main">
+	<section class="study-head"><div class="study-copy"><h1>How to Play <em>Sudoku</em></h1><p>Fill every row, column, and 3×3 box with the digits 1–9. Choose a region to see all nine digits in place.</p></div><RegionStudy/></section>
 
 	<nav class="section-nav" aria-label="Playing guide sections"><a href="#getting-started">Getting started ↓</a><a href="#controls">Controls ↓</a><a href="#hints">Hints ↓</a><a href="#sharing">Sharing ↓</a></nav>
 	<section class="section" id="getting-started">

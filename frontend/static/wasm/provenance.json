@@ -55,7 +55,7 @@
   "browser": {
     "repository": "https://github.com/kcirtapfromspace/sudoku",
     "base_revision": "c371f588aec8a80bb5402d853b6d7414cdb9013c",
-    "source_sha256": "9c4a37e1da6fb8019861b20415c5b5282df04d93931f81698ace8aa9bbf6e90e",
+    "source_sha256": "617eb91a71c511d4d63676b6d1a3111620bee4ea56a0642d0ce0dd11319b3700",
     "files": {
       "Cargo.lock": "151e5121b6bc94c4e80885e5219bb2b969a09e853ae9e2a7a000416801454353",
       "Cargo.toml": "8824ae645306181e1c15369d2fef4d262c84fd4ef624f69027b44bfc59e0d867",
@@ -65,7 +65,7 @@
       "src/lib.rs": "d8cb90df4919656adf2f6c3bda9423d6077a6bdcab8b32f2b9b2a4068ec9f375",
       "src/render.rs": "da82b77fe1d63aa4f9383b9c751062dfe1a03501eb2852dbd7b28309bfa45655",
       "src/tests.rs": "f99cf7055a44c5c478599a8765e3212d08eaf1044f35aa41e552947961f07a74",
-      "src/theme.rs": "ce0c91728b43e9bfc7b0b0141410994b233aa194f6336e88a2ad33f304f55a13"
+      "src/theme.rs": "354c41df9b220a81e0f6a7d8c0aa500f23b5020a13202150452eb76fb7de3db3"
     }
   },
   "toolchain": {
@@ -78,7 +78,7 @@
   },
   "artifacts": {
     "sudoku_wasm.js": "9e53583f9fd9d6b312f19502cd5889b95e86be6c665d5f0c39dd046f3ca7bba0",
-    "sudoku_wasm_bg.wasm": "6783e2d0c71da6afa80f0e21b06421020c4ce676649c1b59a341806a653747fe",
+    "sudoku_wasm_bg.wasm": "3391bc659ceb7b5b79dfe46010a720f924052aa0f56cf77d957d996d413a7f65",
     "sudoku_wasm.d.ts": "7358ce1e91a69fff8fa4e4945299a659fc25d3bdbd3d0d4f224515b01c562995",
     "sudoku_wasm_bg.wasm.d.ts": "c6bc0520a2f48363156bac9df4a1e56d1a18524503ee8d58e9e0472ba8766677",
     "package.json": "fb2acf11d9e0f6cb69204280356fbc565f894c9cd0914d7e4c5343c0ca74bd0c"

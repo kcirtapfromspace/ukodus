@@ -197,14 +197,7 @@
 		text-decoration: line-through;
 	}
 	.lesson {
-		--ink: #172a48;
-		--paper: #faf8ed;
-		--paper2: #fffdf8;
-		--border: #bcc5cb;
-		--faint: #738396;
-		--accent: #293eb6;
-		--accent-soft: #dce5ff;
-		--muted: #45556a;
+
 		background: var(--paper);
 		color: var(--ink);
 		padding: 0;
@@ -363,4 +356,6 @@
 			}
 		}
 	}
+ :global([data-theme='dark']) .grid,:global([data-theme='high-contrast']) .grid{color:#172a48;background:#fffcf4}
+ :global([data-theme='dark']) .peer-row,:global([data-theme='dark']) .peer-col,:global([data-theme='high-contrast']) .peer-row,:global([data-theme='high-contrast']) .peer-col{--accent-soft:#dce5ff}
 </style>

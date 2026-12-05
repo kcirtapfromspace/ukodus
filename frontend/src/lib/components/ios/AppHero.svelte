@@ -9,7 +9,7 @@
 	<div class="cover-inner">
 		<div class="copy">
 			<p class="identity">
-				<img src="/assets/app-icon.png" alt="" width="32" height="32" /> Ukodus for iPhone and iPad
+				<img src="/assets/icon-72.png" alt="" width="32" height="32" /> Ukodus for iPhone and iPad
 			</p>
 			<h1 id="cover-title">Sudoku that <em>shows its work.</em></h1>
 			<div class="actions">
@@ -33,9 +33,9 @@
 
 <style>
 	.app-cover {
-		color: #1a2445;
-		background: #f9f6ed;
-		border-block: 1px solid #242d492b;
+		color: var(--ink);
+		background: var(--paper);
+		border-block: 1px solid var(--border);
 	}
 	.cover-inner {
 		display: grid;
@@ -70,7 +70,7 @@
 	}
 	h1 em {
 		display: block;
-		color: #293fbb;
+		color: var(--accent);
 		font-weight: 420;
 	}
 	.actions {
@@ -84,24 +84,24 @@
 		display: inline-flex;
 		align-items: center;
 		gap: 12px;
-		background: #172247;
-		color: #fff;
+		background: var(--ink);
+		color: var(--paper);
 		border-radius: 24px;
 		padding: 0 18px;
 		min-height: 46px;
 		font: 600 14px var(--sans);
 	}
 	.store:hover {
-		background: #2c41a0;
+		background: var(--accent);
 		text-decoration: none;
 	}
 	.contents {
 		display: flex;
 		justify-content: center;
 		flex-wrap: wrap;
-		border-top: 1px solid #222e492b;
+		border-top: 1px solid var(--border);
 		padding: 0 5%;
-		color: #26304c;
+		color: var(--ink);
 	}
 	.contents a {
 		display: flex;
@@ -110,17 +110,17 @@
 		gap: clamp(8px, 2vw, 40px);
 		padding: 15px clamp(10px, 2vw, 35px);
 		font: 550 13px var(--sans);
-		border-inline-start: 1px solid #222e4922;
+		border-inline-start: 1px solid var(--grid-strong);
 	}
 	.contents a:last-child {
-		border-inline-end: 1px solid #222e4922;
+		border-inline-end: 1px solid var(--grid-strong);
 	}
 	.contents a:hover {
-		background: #e8ebfa;
+		background: var(--accent-soft);
 		text-decoration: none;
 	}
 	.contents .go {
-		color: #3950c5;
+		color: var(--accent);
 	}
 	.contents .small {
 		display: none;

@@ -37,6 +37,7 @@ try {
  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(match => new URL(match[1]).pathname);
  assert.ok(paths.includes('/play/') && paths.includes('/galaxy/'));
+ const shareImages = new Set();
  for (const path of paths) {
   const response = await staticPage.goto(origin + path, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.status(), 200, path);
@@ -45,6 +46,11 @@ try {
   assert.ok(await staticPage.locator('main h1').innerText(), path);
   assert.ok(await staticPage.locator('meta[name="description"]').getAttribute('content'), path);
   assert.ok(await staticPage.locator('a[href="/llms.txt"]').count(), path);
+  const image = await staticPage.locator('meta[property="og:image"]').getAttribute('content');
+  assert.ok(image && !shareImages.has(image), 'Each route should have its own social image: ' + path);
+  shareImages.add(image);
+  const card = await reader.request.get(origin + new URL(image).pathname);
+  assert.ok(card.ok() && card.headers()['content-type']?.startsWith('image/'), path);
   if (path === '/play/') assert.match(await staticPage.locator('main').innerText(), /arrow keys/);
   if (path === '/galaxy/') assert.match(await staticPage.locator('main').innerText(), /solving techniques/);
  }
@@ -55,6 +61,21 @@ try {
  assert.ok(await staticPage.getByText('The center cell is 5.').isVisible());
  await staticPage.locator('.example summary').press('Enter');
  assert.equal(await staticPage.getByText('The center cell is 5.').isVisible(), false);
+ await staticPage.goto(origin + '/how-to-play/');
+ await staticPage.getByText('Column', { exact: true }).click();
+ assert.ok(await staticPage.getByRole('radio', { name: 'Column' }).isChecked());
+ await staticPage.goto(origin + '/techniques/');
+ await staticPage.locator('.pair-study summary').press('Enter');
+ assert.ok(await staticPage.getByText(/The pair reserves 1 and 5/).isVisible());
+ await staticPage.goto(origin + '/difficulty/');
+ await staticPage.locator('label[for="inspect-Expert"]').click();
+ assert.ok(await staticPage.locator('.tier-reading:visible').getByText('4.5 – 5.5').isVisible());
+ await staticPage.goto(origin + '/about/');
+ await staticPage.locator('label[for="build-terminal"]').click();
+ assert.equal(await staticPage.locator('.build-frame video:visible').getAttribute('src'), '/assets/demos/tui.mp4');
+ await staticPage.goto(origin + '/privacy/');
+ await staticPage.getByRole('navigation', { name: 'Privacy policy sections' }).getByRole('link', { name: 'Your rights' }).click();
+ assert.equal(new URL(staticPage.url()).hash, '#rights');
  await staticPage.goto(origin + '/app/');
  await staticPage.getByRole('navigation', { name: 'App features' }).getByRole('link', { name: 'Difficulty' }).click();
  assert.ok(await staticPage.locator('#film-pace video[controls]').isVisible());
@@ -181,7 +202,7 @@ try {
  assert.equal(arithmetic.exhausted.hint, null);
  await page.getByRole('button', { name: 'Toggle theme: light' }).click();
  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'
-  && getComputedStyle(document.body).backgroundColor === 'rgb(28, 27, 25)');
+  && getComputedStyle(document.body).backgroundColor === 'rgb(21, 29, 48)');
  // Read a freshly emitted WASM state, never the save left by an earlier page.
  const captureGame = async () => {
   const serialized = await page.evaluate(() => {

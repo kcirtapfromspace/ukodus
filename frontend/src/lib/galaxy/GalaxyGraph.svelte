@@ -193,7 +193,7 @@
   <div class="map-state"><strong>No stars in this view.</strong><p>{focused ? 'This family has no visible puzzles yet. Explore another constellation.' : 'Turn on a constellation in the filters to see its puzzles.'}</p><button class="sky-action" onclick={() => { galaxyStore.focusFamily(null); galaxyStore.activeFilters = new Set(Object.keys(TECHNIQUE_FAMILIES).filter(key => playerStore.secrets || !SECRET_FAMILIES.has(key))); }}>Back to the atlas</button></div>
  {/if}
  {#if hovered && inScope(hovered)}
-  <div class="galaxy-tooltip visible" style:left={`${tooltipX}px`} style:top={`${tooltipY}px`}><span class="tooltip-kicker">YOUR NEXT DISCOVERY</span><strong class="tt-hash">{hovered.short_code || hovered.puzzle_hash || '---'}</strong><div class="tt-row"><span>Difficulty</span><span class="tt-val">{hovered.difficulty || '?'}</span></div><div class="tt-row"><span>SE rating</span><span class="tt-val">{hovered.se_rating ?? '?'}</span></div><div class="tt-row"><span>Plays</span><span class="tt-val">{hovered.play_count || 0}</span></div><span class="tooltip-footer">Select to explore ↗</span></div>
+  <div class="galaxy-tooltip visible" style:left={`${tooltipX}px`} style:top={`${tooltipY}px`}><strong class="tt-hash">{hovered.short_code || hovered.puzzle_hash || '---'}</strong><div class="tt-row"><span>Difficulty</span><span class="tt-val">{hovered.difficulty || '?'}</span></div><div class="tt-row"><span>SE rating</span><span class="tt-val">{hovered.se_rating ?? '?'}</span></div><div class="tt-row"><span>Plays</span><span class="tt-val">{hovered.play_count || 0}</span></div><span class="tooltip-footer">Select to explore ↗</span></div>
  {/if}
  {#if galaxyStore.selectedNode}
   <aside class="stellar-detail" aria-label="Puzzle details"><button class="detail-close" aria-label="Close puzzle details" onclick={closeDetails}>×</button><GalaxyDetail /></aside>
@@ -260,7 +260,6 @@
  .loading-star { color: #d1e4ff; font-size: 38px; filter: drop-shadow(0 0 14px #9ec6fa); animation: star-breathe 2s ease-in-out infinite alternate; }
  .sky-action { pointer-events: auto; margin-top: 10px; border: 1px solid #a9bbd04a; border-radius: 8px; padding: 13px 20px; color: #e6edf7; background: #162335; font-size: 13px; }
  .galaxy-tooltip { position: absolute; z-index: 5; pointer-events: none; width: 216px; padding: 18px; border: 1px solid #acbfd333; border-radius: 12px; background: #0a1321ed; box-shadow: 0 16px 40px #0008; backdrop-filter: blur(18px); animation: tooltip-in 180ms ease; }
- .tooltip-kicker { display: block; color: #a8bbd3; font: 8px var(--mono); letter-spacing: .06em; margin-bottom: 12px; }
  .tt-hash { display: block; margin-bottom: 14px; font: 13px var(--mono); overflow-wrap: anywhere; }
  .tt-row { display: flex; justify-content: space-between; color: #97aac3; font-size: 11px; line-height: 1.9; }
  .tt-val { color: #dbe7f8; font-family: var(--mono); }

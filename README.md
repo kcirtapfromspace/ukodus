@@ -152,6 +152,8 @@ The photo comparison aligns the original puzzle image with the board opened
 after recognition, manual correction, and validation in Ukodus. The import film
 shows the last correction and the transition into play. The box beside the opening handset magnifies the same video frame. Its static fallback, the chapter thumbnails, and both views of the corrected clue are crops of the native captures. See the [showcase review](docs/ios-showcase-review.md) for the comparison with Rex.
 
+The guides use the same example board as the app showcase. The region study displays its solution. The naked-pair example uses column two after placing 5 at R5C5 and 2 at R5C2. The browser and terminal examples on the About page use real gameplay recordings with still posters. Page-specific share images and guide thumbnails use those captures and the rendered studies. The web fonts and their licenses are bundled under `frontend/static/assets/fonts/`.
+
 ### Building
 
 ```bash

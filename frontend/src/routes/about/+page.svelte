@@ -1,4 +1,5 @@
 <script lang="ts">
+	import BuildGallery from '$lib/components/BuildGallery.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 </script>
 
@@ -6,6 +7,8 @@
 	title="About Ukodus — Sudoku Hints, Ratings and the Galaxy"
 	description="Ukodus is an open-source Sudoku project with 46 solving techniques, 8 difficulty tiers, progressive hints with logical proofs, and a unique Galaxy visualization. No ads, no accounts."
 	url="https://ukodus.now/about/"
+	image="https://ukodus.now/assets/share/about.jpg"
+	imageAlt="About Ukodus. The Rust engine in the browser, iOS and the terminal."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'AboutPage',
@@ -14,9 +17,9 @@
 	}}
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<h1>Why Ukodus?</h1>
+<main id="main-content" tabindex="-1" class="wrap study-main about">
+	<section class="study-head"><div class="study-copy">
+		<h1>Why <em>Ukodus?</em></h1>
 		<p class="lead">
 			Ukodus is an open-source Sudoku platform with 46 techniques in its solver catalog,
 			technique-based difficulty ratings, progressive hints that teach you real solving logic,
@@ -29,7 +32,7 @@
 			</a>
 			<a class="btn" href="/galaxy/">Explore Galaxy</a>
 		</div>
-	</section>
+	</div><BuildGallery /></section>
 
 	<section class="section about-section">
 		<h2>Ukodus features</h2>
@@ -113,7 +116,7 @@
 	</section>
 
 	<section class="section about-section">
-		<h2>The Sudoku Galaxy</h2>
+		<h2>The Sudoku Galaxy</h2><a class="about-map" href="/galaxy/" aria-label="Explore the interactive puzzle atlas"><img loading="lazy" src="/assets/galaxy-atlas.webp" width="1206" height="427" alt="Connected Sudoku puzzles in the Galaxy constellation map"/></a>
 		<p>
 			The <a href="/galaxy/">Galaxy</a> is an interactive night-sky atlas where catalogued
 			puzzles appear as bright stars. Constellations group puzzles by solving technique family,
@@ -141,45 +144,37 @@
 	<section class="section about-section">
 		<h2>Frequently asked questions</h2>
 
-		<div class="faq-item">
-			<h3>How much does Ukodus cost?</h3>
+		<details class="faq-item"><summary>How much does Ukodus cost?</summary>
 			<p>The browser game is free. The native iPhone and iPad app is a paid download. See the <a href="https://apps.apple.com/us/app/ukodus/id6758485043">App Store listing</a> for your local price.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>Do I need to create an account?</h3>
+		<details class="faq-item"><summary>Do I need to create an account?</summary>
 			<p>No. Just open <a href="/play/">ukodus.now/play</a> and start playing. Your progress saves to your browser's localStorage. For leaderboards, you pick a 3-6 character tag (like "ACE") &mdash; no email or password.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>What makes the difficulty rating accurate?</h3>
+		<details class="faq-item"><summary>What makes the difficulty rating accurate?</summary>
 			<p>Ukodus rates puzzles using an engine scale inspired by Sudoku Explainer (SE), based on the hardest technique used by its solver. The catalog includes a backtracking fallback. Arithmetic Counting's 8.5 score is uncalibrated.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>How does the hint system work?</h3>
+		<details class="faq-item"><summary>How does the hint system work?</summary>
 			<p>Press <kbd>?</kbd> for a hint. The first press shows the technique name. Press again to see the involved cells highlighted. Press again for the full logical proof. Press <kbd>!</kbd> to apply the hint to the board.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>Can I share puzzles?</h3>
+		<details class="faq-item"><summary>Can I share puzzles?</summary>
 			<p>Yes. Click Share to get an 8-character code (like <code>M1A2B3C4</code>) or a URL. The code works across the web app, iOS app, and terminal UI &mdash; same engine, same puzzle.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>What are the "secret" difficulty tiers?</h3>
+		<details class="faq-item"><summary>What are the "secret" difficulty tiers?</summary>
 			<p>Master (SE 5.5-7.0) and Extreme (SE 7.0-11.0) are hidden by default. They require advanced techniques like forcing chains, ALS chains, and 3D Medusa. They can be unlocked in the difficulty selection menu.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>Is there an iOS app?</h3>
+		<details class="faq-item"><summary>Is there an iOS app?</summary>
 			<p>Yes. The iOS app uses the same Rust engine compiled to native code via UniFFI. It supports Game Center leaderboards and iCloud sync.</p>
-		</div>
+		</details>
 
-		<div class="faq-item">
-			<h3>Where does my progress go?</h3>
+		<details class="faq-item"><summary>Where does my progress go?</summary>
 			<p>The browser saves your board and player ID locally. Ukodus uses submitted game results for puzzle statistics and leaderboards. See our <a href="/privacy/">privacy policy</a> for details.</p>
-		</div>
+		</details>
 	</section>
 
 	<section class="section" style="text-align: center; padding: 30px 0;">
@@ -202,6 +197,11 @@
 	.compare-table td:nth-child(2) { color: var(--ink); font-weight: 500; }
 	.faq-item { max-width: 68ch; padding: 24px 0; border-bottom: 1px solid var(--border); }
 	.faq-item:last-child { border-bottom: 0; }
-	.faq-item h3 { margin: 0 0 12px; font-size: 18px; }
+
 	.faq-item p { margin: 0; color: var(--muted); line-height: 1.8; }
+
+ .faq-item{border-block-start:1px solid var(--border);padding:0;margin:0}.faq-item summary{display:flex;justify-content:space-between;align-items:center;min-height:50px;cursor:pointer;font:550 16px var(--sans)}.faq-item summary::after{content:'+'}.faq-item[open] summary::after{content:'−'}.faq-item p{margin:0 0 16px;line-height:1.65;max-width:65ch}.faq-item summary::-webkit-details-marker{display:none}
+
+ .about-map{display:block;max-width:65ch;overflow:hidden}.about-map img{display:block;width:100%;height:auto;transition:transform .4s}.about-map:hover img{transform:scale(1.035)}
+ @media(min-width:820px){.about-section{display:grid;grid-template-columns:minmax(180px,.66fr) minmax(0,1.34fr);gap:12px clamp(24px,4vw,65px);align-items:start}.about-section>h2{grid-column:1;grid-row:1/3}.about-section>:not(h2){grid-column:2}.about-section .table-wrap{width:100%}.about-section .faq-item{max-width:none}.about-section>p{margin:0}}
 </style>

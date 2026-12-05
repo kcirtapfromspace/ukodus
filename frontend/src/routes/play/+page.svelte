@@ -51,7 +51,7 @@
 	title="Ukodus — Play Sudoku"
 	description="Play Sudoku in the browser, powered by a Rust WASM engine. Unique puzzles, human-style difficulty, keyboard-driven."
 	url="https://ukodus.now/play/"
-	image="https://ukodus.now/assets/og-play.png"
+	image="https://ukodus.now/assets/og-play.png" imageAlt="The Ukodus WebAssembly Sudoku board running in a browser."
 	jsonLd={{
 		'@context': 'https://schema.org',
 		'@type': 'WebApplication',
@@ -66,12 +66,12 @@
 <main class="wrap play-layout" id="main-content" tabindex="-1">
 	<header class="play-toolbar" id="play-toolbar">
 		<div>
-			<h1>Play Sudoku</h1>
+			<h1>Play <em>Sudoku</em></h1>
 			<p class="desktop-intro">Use the arrow keys to move, <kbd>1–9</kbd> to place a digit and <kbd>?</kbd> for a hint.</p>
 			<p class="phone-intro">Try a hint below, or open the iPhone app for touch controls. The full browser game uses a keyboard and a wider screen.</p>
 		</div>
 		<div class="play-actions">
-			{#if game}<button class="hint-action" onclick={() => board?.requestHint()}>Hint <kbd aria-hidden="true">?</kbd></button>{/if}
+			{#if game}<button class="hint-action" onclick={() => board?.activateShortcut('?')}>Hint <kbd aria-hidden="true">?</kbd></button><button class="hint-action" onclick={()=>board?.activateShortcut('u')}>Undo <kbd aria-hidden="true">U</kbd></button>{/if}
 			<a href="/how-to-play/#controls">Controls &amp; hints ↗</a>
 			{#if interactive}<div class="game-share"><ShareButton {game} /></div>{/if}
 		</div>
@@ -87,7 +87,7 @@
 		<a class="btn primary" href="https://apps.apple.com/us/app/sudoku/id6758485043">Get the iPhone app <span aria-hidden="true">↗</span></a>
 		<a class="text-action" href="/galaxy/">Explore the Galaxy <span aria-hidden="true">→</span></a>
 	</section>
-	<noscript><p>Enable JavaScript to load the interactive board, or explore the <a href="/techniques/">Sudoku solving techniques</a>.</p></noscript>
+	<noscript><figure class="game-still"><img src="/assets/demos/wasm.webp" width="940" height="696" alt="A captured browser game with the Sudoku grid and keyboard controls"/><figcaption>Enable JavaScript to play the full board, or explore the <a href="/techniques/">Sudoku solving techniques</a>.</figcaption></figure></noscript>
 </main>
 
 <PlayerTagModal open={showTag} onclose={closeTag} />
@@ -112,4 +112,10 @@
 		.phone-play :global(.example) { width: 100%; padding-block: 26px; margin-bottom: 12px; }
 		.play-toolbar { gap: 0; align-items: start; }
 	}
+
+ .play-toolbar{border-block:1px solid var(--border);padding:clamp(14px,1.9vw,25px) 0}.play-toolbar h1{font:470 clamp(38px,4vw,58px)/.95 var(--serif);letter-spacing:-.055em}.play-toolbar h1 em{color:var(--accent);font-weight:410}
+ .play-actions{gap:6px;flex-wrap:wrap}.play-actions>a{padding:0 10px}.hint-action{border-radius:3px;min-height:42px}.phone-play{border-bottom:1px solid var(--border)}
+ @media(max-width:639px){.play-layout{padding-top:14px}.play-toolbar{align-items:stretch;flex-direction:column;gap:4px}.phone-play .btn{margin:3px 0 12px}.play-actions>a{padding:0}}
+ .game-still{margin:0;background:var(--surface-muted);border-block:1px solid var(--border);padding:15px}.game-still img{display:block;width:min(100%,720px);height:auto;margin:auto}.game-still figcaption{font:500 14px/1.5 var(--sans);margin:12px 0 0}.game-still a{text-decoration:underline}
+ @media(max-width:639px){.game-still img{display:none}}
 </style>
