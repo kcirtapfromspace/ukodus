@@ -6,14 +6,16 @@
 		phone = false,
 		auto = true,
 		height = 576,
-		onprogress
+		onprogress,
+		onframe
 	}: {
 		film: string;
 		description: string;
 		phone?: boolean;
 		auto?: boolean;
 		height?: number;
-		onprogress?: (fraction: number) => void;
+		onprogress?: (fraction: number, seconds: number) => void;
+		onframe?: (source: HTMLVideoElement) => void;
 	} = $props();
 	let video: HTMLVideoElement;
 	let enhanced = $state(false);
@@ -23,6 +25,42 @@
 	let duration = $state(0);
 	let attempted = false;
 	const format = (value: number) => '0:' + String(Math.floor(value)).padStart(2, '0');
+
+	let pendingPosition: number | undefined;
+	export function seekTo(seconds: number) {
+		attempted = true;
+		video.pause();
+		if (video.readyState >= 1) video.currentTime = seconds;
+		else {
+			pendingPosition = seconds;
+			video.load();
+		}
+	}
+
+	function mirrorFrames(node: HTMLVideoElement) {
+		if (!onframe) return;
+		let frameId: number | undefined;
+		function paint() {
+			onframe?.(node);
+		}
+		function next() {
+			paint();
+			frameId = node.requestVideoFrameCallback(next);
+		}
+		if (typeof node.requestVideoFrameCallback === 'function')
+			frameId = node.requestVideoFrameCallback(next);
+		node.addEventListener('seeked', paint);
+		node.addEventListener('loadeddata', paint);
+		node.addEventListener('timeupdate', paint);
+		return {
+			destroy() {
+				if (frameId !== undefined) node.cancelVideoFrameCallback(frameId);
+				node.removeEventListener('seeked', paint);
+				node.removeEventListener('loadeddata', paint);
+				node.removeEventListener('timeupdate', paint);
+			}
+		};
+	}
 
 	function play() {
 		attempted = true;
@@ -84,6 +122,7 @@
 <div class="film" class:phone>
 	<video
 		bind:this={video}
+		use:mirrorFrames
 		playsinline
 		muted
 		preload="none"
@@ -93,10 +132,16 @@
 		width={phone ? 654 : 768}
 		height={phone ? 1362 : height}
 		aria-label={description}
-		onloadedmetadata={() => (duration = video.duration)}
+		onloadedmetadata={() => {
+			duration = video.duration;
+			if (pendingPosition !== undefined) {
+				video.currentTime = pendingPosition;
+				pendingPosition = undefined;
+			}
+		}}
 		ontimeupdate={() => {
 			time = video.currentTime;
-			if (duration > 0) onprogress?.(time / duration);
+			if (duration > 0) onprogress?.(time / duration, time);
 		}}
 		onplay={() => {
 			playing = true;

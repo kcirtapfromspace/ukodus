@@ -62,6 +62,14 @@ try {
  assert.ok(await staticPage.locator('.reason .column').isVisible());
  await staticPage.locator('label[for="look-dark"]').click();
  assert.ok(await staticPage.locator('#look-dark').isChecked());
+ await staticPage.locator('label[for="read-after"]').click();
+ assert.ok(await staticPage.getByText('30 clues · Unique solution').isVisible());
+ await staticPage.locator('label[for="view-keys"]').click();
+ assert.ok(await staticPage.locator('#view-keys').isChecked());
+ await staticPage.locator('label[for="last-2"]').click();
+ assert.ok(await staticPage.locator('#answer-2').isVisible());
+ await staticPage.locator('label[for="last-5"]').click();
+ assert.ok(await staticPage.getByRole('link', { name: 'Watch the native finish' }).isVisible());
  const movie = await staticPage.getByRole('link', { name: 'Watch the tour' }).getAttribute('href');
  const movieHeader = await reader.request.get(origin + movie, { headers: { Range: 'bytes=0-63' } });
  assert.ok(movieHeader.ok());
@@ -102,6 +110,13 @@ try {
  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
  const scrubber = await page.locator('#film-share').getByRole('slider').boundingBox();
  assert.ok(scrubber && scrubber.width >= 40, 'The scrubber must be usable on the square films');
+ const shareFilm = page.locator('#film-share video');
+ await page.getByRole('button', { name: /Puzzle QR code/ }).click();
+ await page.waitForFunction(() => {
+  const film = document.querySelector('#film-share video');
+  return film instanceof HTMLVideoElement && film.paused && Math.abs(film.currentTime - 7.4) < 0.1 && !film.seeking;
+ });
+ assert.ok(await shareFilm.isVisible());
  await page.getByRole('button', { name: 'Next feature' }).click();
  assert.equal(new URL(page.url()).hash, '#film-finish');
  await page.getByRole('button', { name: 'Next feature' }).click();

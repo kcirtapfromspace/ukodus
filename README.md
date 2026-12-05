@@ -150,9 +150,7 @@ are native captures of the same board.
 
 The photo comparison aligns the original puzzle image with the board opened
 after recognition, manual correction, and validation in Ukodus. The import film
-shows the last correction and the transition into play. The amber glass behind
-the opening handset is separate artwork. See the [showcase review](docs/ios-showcase-review.md)
-for its source and the design comparison with Rex.
+shows the last correction and the transition into play. The box beside the opening handset magnifies the same video frame. Its static fallback, the chapter thumbnails, and both views of the corrected clue are crops of the native captures. See the [showcase review](docs/ios-showcase-review.md) for the comparison with Rex.
 
 ### Building
 

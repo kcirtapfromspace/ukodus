@@ -23,8 +23,8 @@
 		.map(Number);
 </script>
 
-<section class="lesson wrap" id="try-a-hint" aria-labelledby="lesson-title">
-	<div class="spread" role="group" aria-labelledby="lesson-title">
+<section class="lesson" id="try-a-hint" aria-labelledby="lesson-title">
+	<div class="spread wrap" role="group" aria-labelledby="lesson-title">
 		{#each steps as step, i}<input
 				class="step"
 				type="radio"
@@ -33,19 +33,29 @@
 				checked={i === 0}
 			/>{/each}
 		<div class="copy">
-			<h2 id="lesson-title">Try the hint <em>yourself.</em></h2>
+			<p class="locator">Guided hint · Row 5, column 5</p>
+			<h2 id="lesson-title">Why <em>five?</em></h2>
 
 			<div class="steps">
 				{#each steps as step, i}<label for={'step-' + step.id}
 						><b aria-hidden="true">{i + 1}</b>{step.label}</label
 					>{/each}
 			</div>
+			<div class="candidates" aria-label="Possible digits for the center square">
+				{#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as digit}
+					<span
+						class:in-row={row.includes(digit)}
+						class:in-column={column.includes(digit)}
+						class:last={digit === 5}>{digit}</span
+					>
+				{/each}
+			</div>
 			<div class="reason">
 				{#each steps as step}<p class={step.id}>{step.explanation}</p>{/each}
 			</div>
 		</div>
 		<div class="sheet">
-			<div class="caption">Row 5 <span>×</span> Column 5</div>
+			<div class="caption">The center square <span>R5 · C5</span></div>
 			<div
 				class="grid"
 				role="img"
@@ -63,31 +73,15 @@
 					</span>
 				{/each}
 			</div>
-			<div class="candidates" aria-label="Possible digits for the center square">
-				{#each [1, 2, 3, 4, 5, 6, 7, 8, 9] as digit}
-					<span
-						class:in-row={row.includes(digit)}
-						class:in-column={column.includes(digit)}
-						class:last={digit === 5}>{digit}</span
-					>
-				{/each}
-			</div>
 		</div>
 	</div>
 </section>
 
 <style>
-	.lesson {
-		padding-block: clamp(44px, 6.5vw, 100px) 0;
-	}
 	.spread {
 		position: relative;
 		display: grid;
-		grid-template-columns: 1.12fr 0.88fr;
 		align-items: center;
-		gap: clamp(28px, 6vw, 95px);
-		padding: clamp(18px, 4vw, 66px) 0;
-		border-block: 1px solid var(--border);
 	}
 	.step {
 		position: absolute;
@@ -97,98 +91,57 @@
 	}
 	h2 {
 		margin: 0;
-		font: 470 clamp(40px, 5.2vw, 83px)/0.99 var(--serif);
+		font: 470 68px/0.98 var(--serif);
 		letter-spacing: -0.055em;
 	}
 	h2 em {
 		font-weight: 420;
-		color: var(--muted);
-	}
-	p {
-		margin: 18px 0;
-		max-width: 40ch;
-		color: var(--muted);
-		line-height: 1.65;
 	}
 	.steps {
-		margin-top: 28px;
 		display: flex;
 		flex-wrap: wrap;
-		gap: 7px;
 	}
 	label {
 		display: inline-flex;
 		align-items: center;
 		gap: 7px;
-		min-height: 42px;
-		padding: 8px 12px;
-		border-radius: 7px;
-		border: 1px solid var(--border);
 		color: var(--ink);
-		background: var(--paper);
 		font: 550 13px var(--sans);
 		cursor: pointer;
 	}
 	label b {
-		font: 10px var(--mono);
-		opacity: 0.8;
+		font: 11px var(--mono);
 	}
 	#step-row:checked ~ .copy [for='step-row'],
 	#step-column:checked ~ .copy [for='step-column'],
 	#step-place:checked ~ .copy [for='step-place'] {
 		background: var(--ink);
-		border-color: var(--ink);
 		color: var(--paper);
 	}
 	#step-row:focus-visible ~ .copy [for='step-row'],
 	#step-column:focus-visible ~ .copy [for='step-column'],
 	#step-place:focus-visible ~ .copy [for='step-place'] {
-		outline: 2px solid var(--focus);
+		outline: 2px solid var(--accent);
 		outline-offset: 3px;
-	}
-	.reason {
-		min-height: 5.3em;
 	}
 	.reason p {
 		display: none;
-		font-size: 14px;
+		line-height: 1.5;
+		color: var(--muted);
 	}
 	#step-row:checked ~ .copy .row,
 	#step-column:checked ~ .copy .column,
 	#step-place:checked ~ .copy .place {
 		display: block;
 	}
-	.sheet {
-		padding: clamp(17px, 2.3vw, 35px);
-		background: var(--paper2);
-		color: var(--ink);
-		border: 1px solid var(--border);
-		border-radius: 10px;
-		box-shadow: 6px 7px 0 var(--accent-soft);
-	}
-	.caption {
-		display: flex;
-		align-items: center;
-		gap: 9px;
-		font: 11px var(--mono);
-		margin-bottom: 13px;
-	}
-	.caption span {
-		color: var(--muted);
-	}
 	.grid {
 		display: grid;
 		grid-template-columns: repeat(9, 1fr);
-		gap: 0;
-		margin: 0;
-		border: 1px solid var(--faint);
-		border-radius: 0;
 	}
 	.grid > span {
 		display: grid;
 		place-items: center;
 		aspect-ratio: 1;
-		font: 500 clamp(12px, 1.5vw, 22px)/1 var(--sans);
 		border-right: 1px solid var(--border);
 		border-bottom: 1px solid var(--border);
 		transition:
@@ -213,28 +166,22 @@
 		transition-delay: calc(var(--order) * 24ms);
 	}
 	#step-column:checked ~ .sheet .peer-col {
-		background: var(--accent-soft);
 		transition-delay: calc(var(--vertical) * 24ms);
 	}
-	.sheet .grid .target {
+	.grid .target {
 		outline: 2px solid var(--accent);
 		outline-offset: -2px;
-		color: var(--accent);
 	}
 	.target b {
 		opacity: 0;
 	}
-	#step-place:checked ~ .sheet .target {
-		background: var(--accent);
-		color: var(--paper);
-	}
 	#step-place:checked ~ .sheet .target b {
 		opacity: 1;
-		animation: place-digit 0.36s cubic-bezier(0.18, 0.94, 0.28, 1.15);
+		animation: place-digit 0.36s ease-out;
 	}
 	@keyframes place-digit {
 		from {
-			transform: scale(1.55);
+			transform: scale(1.5);
 			opacity: 0.1;
 		}
 	}
@@ -242,42 +189,178 @@
 		display: grid;
 		grid-template-columns: repeat(9, 1fr);
 		text-align: center;
-		margin-top: 10px;
 		color: var(--ink);
 	}
-	.candidates span {
-		font: 550 13px/1.8 var(--mono);
-		border-radius: 4px;
-	}
 	.candidates .in-row,
-	#step-column:checked ~ .sheet .in-column,
-	#step-place:checked ~ .sheet .candidates span:not(.last) {
-		color: var(--faint);
+	#step-column:checked ~ .copy .in-column,
+	#step-place:checked ~ .copy .candidates span:not(.last) {
 		text-decoration: line-through;
 	}
-	#step-column:checked ~ .sheet .last,
-	#step-place:checked ~ .sheet .last {
-		color: var(--paper);
-		background: var(--ink);
+	.lesson {
+		--ink: #172a48;
+		--paper: #faf8ed;
+		--paper2: #fffdf8;
+		--border: #bcc5cb;
+		--faint: #738396;
+		--accent: #293eb6;
+		--accent-soft: #dce5ff;
+		--muted: #45556a;
+		background: var(--paper);
+		color: var(--ink);
+		padding: 0;
+	}
+	.spread {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+		grid-template-areas: 'board copy';
+		gap: clamp(34px, 7vw, 112px);
+		padding-block: clamp(50px, 6.6vw, 108px);
+		border: 0;
+	}
+	.copy {
+		grid-area: copy;
+	}
+	.sheet {
+		grid-area: board;
+		position: relative;
+		background: transparent;
+		box-shadow: none;
+		border: 0;
+		border-radius: 0;
+		padding: 0;
+		max-width: 540px;
+		width: 100%;
+	}
+	h2 {
+		font-size: clamp(68px, 8vw, 126px);
+		color: var(--ink);
+	}
+	h2 em {
+		color: var(--accent);
+	}
+	.copy .locator,
+	.caption {
+		font: 550 12px/1.3 var(--mono);
+		margin: 0 0 15px;
+		color: var(--muted);
+	}
+	.caption {
+		display: flex;
+		justify-content: space-between;
+		padding-bottom: 10px;
+		border-bottom: 1px solid var(--ink);
+	}
+	.grid {
+		background: var(--paper2);
+		border: 2px solid #283951;
+	}
+	.grid > span {
+		font: 470 clamp(14px, 2vw, 31px)/1 var(--serif);
+	}
+	.steps {
+		gap: 0;
+		margin: 25px 0 20px;
+		border-block: 1px solid var(--border);
+	}
+	label {
+		border: 0;
+		background: transparent;
+		border-radius: 0;
+		padding: 7px 10px;
+		min-height: 44px;
+		font-size: 13px;
+	}
+	.candidates {
+		gap: 2px;
+		margin-top: 0;
+	}
+	.candidates span {
+		border-bottom: 2px solid var(--ink);
+		border-radius: 0;
+		font: 500 clamp(20px, 2.8vw, 46px)/1.4 var(--serif);
+	}
+	.candidates .in-row,
+	#step-column:checked ~ .copy .in-column,
+	#step-place:checked ~ .copy .candidates span:not(.last) {
+		color: #707b8c;
+		border-color: #b9bfcc;
+		text-decoration-thickness: 1px;
+	}
+	#step-column:checked ~ .copy .last,
+	#step-place:checked ~ .copy .last {
+		color: #142547;
+		background: #dbec9a;
+		border-color: #496521;
+	}
+	#step-column:checked ~ .sheet .peer-row,
+	#step-place:checked ~ .sheet .peer-row,
+	#step-place:checked ~ .sheet .peer-col {
+		background: #e9eef7;
+	}
+	#step-column:checked ~ .sheet .peer-col {
+		background: #c9d5ff;
+	}
+	#step-place:checked ~ .sheet .target {
+		background: #d7eb83;
+		color: #1a2940;
+		outline-color: #3b4b20;
+	}
+	.reason {
+		min-height: 3.5em;
+	}
+	.reason p {
+		margin: 15px 0 0;
+		font-size: 15px;
 	}
 	@media (max-width: 760px) {
 		.spread {
-			grid-template-columns: 1fr;
-			gap: 12px;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-areas: 'copy' 'board';
+			gap: 17px;
 		}
 		.sheet {
-			width: min(100%, 395px);
-			justify-self: center;
+			max-width: 415px;
+		}
+		.steps {
+			margin: 15px 0 12px;
 		}
 		.reason {
-			min-height: 0;
+			min-height: 2.3em;
 		}
-		.grid > span {
-			font-size: clamp(14px, 4vw, 20px);
+		.reason p {
+			margin-top: 9px;
 		}
-		label {
-			font-size: 12px;
-			padding-inline: 10px;
+		.caption {
+			margin-bottom: 8px;
+		}
+		.candidates span {
+			font-size: clamp(24px, 5vw, 34px);
+		}
+		h2 {
+			font-size: clamp(62px, 12vw, 91px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.grid span,
+		.target b {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+			#step-row:checked ~ .sheet .peer-row {
+				animation: read-across linear both;
+				animation-timeline: view(block);
+				animation-range: entry calc(10% + var(--order) * 3%) entry calc(56% + var(--order) * 3%);
+			}
+			@keyframes read-across {
+				from {
+					background: var(--paper2);
+				}
+				to {
+					background: var(--accent-soft);
+				}
+			}
 		}
 	}
 </style>

@@ -5,127 +5,152 @@
 			name="appearance"
 			id="look-dark"
 		/>
-		<div class="copy">
-			<p class="platform">Ukodus on iPad</p>
-			<h2 id="gallery-title">A wider <em>view.</em></h2>
-			<p>The board and keypad, side by side.</p>
-			<div class="switch" role="group" aria-label="iPad appearance">
-				<label for="look-light">Light</label><label for="look-dark">Dark</label>
+		<input type="radio" name="ipad-view" id="view-all" checked /><input
+			type="radio"
+			name="ipad-view"
+			id="view-center"
+		/><input type="radio" name="ipad-view" id="view-keys" />
+		<header>
+			<div>
+				<p>Ukodus on iPad</p>
+				<h2 id="gallery-title">A wider <em>view.</em></h2>
 			</div>
-		</div>
-		<div
-			class="display"
-			role="img"
-			aria-label="Ukodus running in landscape on iPad Pro. Both appearances show the same selected center square."
-		>
-			<img
-				src="/assets/ios-native/ipad-light.webp"
-				width="1210"
-				height="834"
-				loading="lazy"
-				alt=""
-			/>
-			<img
-				class="night"
-				src="/assets/ios-native/ipad-dark.webp"
-				width="1210"
-				height="834"
-				loading="lazy"
-				alt=""
-			/>
+			<div class="switch" role="group" aria-label="iPad appearance">
+				<label for="look-light"><i aria-hidden="true">☼</i> Light</label><label for="look-dark"
+					><i aria-hidden="true">◐</i> Dark</label
+				>
+			</div>
+		</header>
+		<div class="workspace">
+			<div class="display">
+				<div class="capture">
+					<img
+						src="/assets/ios-native/ipad-light.webp"
+						width="1210"
+						height="834"
+						loading="lazy"
+						alt="Ukodus in landscape on iPad Pro with the center square selected and keypad beside it"
+					/>
+					<img
+						class="night"
+						src="/assets/ios-native/ipad-dark.webp"
+						width="1210"
+						height="834"
+						loading="lazy"
+						alt=""
+					/>
+				</div>
+			</div>
+			<nav aria-label="iPad close-ups" class="angles">
+				<label for="view-all"><span class="mini all" aria-hidden="true"></span>Full layout</label>
+				<label for="view-center"
+					><span class="mini center" aria-hidden="true"></span>Center square</label
+				>
+				<label for="view-keys"><span class="mini keys" aria-hidden="true"></span>Keypad</label>
+			</nav>
 		</div>
 	</div>
 </section>
 
 <style>
 	.gallery {
-		position: relative;
-		isolation: isolate;
-		overflow: hidden;
-		background: #dce6e5;
-		color: #172a31;
+		--surface: #d7e1e7;
+		--ink: #172a35;
+		--rule: #7d909a;
+		--picked: #20343f;
+		--on: #fff;
+		background: var(--surface);
+		color: var(--ink);
 		transition:
-			background-color 0.55s,
-			color 0.55s;
-	}
-	.gallery::before {
-		content: '';
-		position: absolute;
-		z-index: -1;
-		inset: 0;
-		background: radial-gradient(ellipse at 73% 58%, #abbccf 0%, transparent 62%);
-		transition: opacity 0.55s;
+			background 0.5s,
+			color 0.5s;
 	}
 	.gallery:has(#look-dark:checked) {
-		background: #141325;
-		color: #f1eaed;
-	}
-	.gallery:has(#look-dark:checked)::before {
-		opacity: 0.16;
+		--surface: #222737;
+		--ink: #f5f5ef;
+		--rule: #8c93a1;
+		--picked: #e2e8fc;
+		--on: #242838;
 	}
 	.gallery-inner {
 		position: relative;
-		display: grid;
-		grid-template-columns: minmax(0, 0.63fr) minmax(0, 1.37fr);
-		align-items: center;
-		gap: clamp(28px, 5vw, 80px);
-		padding-block: clamp(56px, 7vw, 120px);
+		padding-block: clamp(44px, 6vw, 95px);
 	}
 	input {
 		position: absolute;
-		opacity: 0;
 		width: 1px;
 		height: 1px;
+		opacity: 0;
+	}
+	header {
+		display: flex;
+		align-items: end;
+		justify-content: space-between;
+		gap: 12px;
+		margin: 0 0 clamp(14px, 2vw, 28px);
+	}
+	header p {
+		font: 550 12px var(--mono);
+		color: inherit;
+		margin: 0 0 11px;
 	}
 	h2 {
-		margin: 12px 0 18px;
-		font: 470 clamp(49px, 5.8vw, 91px)/0.96 var(--serif);
+		font: 470 clamp(48px, 6.7vw, 108px)/0.93 var(--serif);
 		letter-spacing: -0.06em;
+		margin: 0;
+		color: inherit;
 	}
 	h2 em {
-		display: block;
-		font-weight: 420;
-	}
-	p {
-		line-height: 1.5;
-		margin: 0 0 22px;
-	}
-	.platform {
-		margin: 0;
-		font: 550 13px/1.5 var(--sans);
-	}
-	.switch {
-		display: inline-flex;
-		gap: 2px;
-		border-radius: 28px;
-		padding: 3px;
-		border: 1px solid currentColor;
+		font-weight: 410;
 	}
 	label {
 		cursor: pointer;
-		display: inline-grid;
-		place-items: center;
-		min-height: 40px;
-		min-width: 68px;
-		border-radius: 24px;
-		font: 550 13px var(--sans);
+		font: 550 14px var(--sans);
+		color: inherit;
 	}
-	#look-light:checked ~ .copy [for='look-light'] {
-		background: #203337;
-		color: white;
+	.switch {
+		display: inline-flex;
+		align-self: end;
+		border: 1px solid var(--rule);
+		padding: 3px;
+		border-radius: 25px;
 	}
-	#look-dark:checked ~ .copy [for='look-dark'] {
-		background: #f6eff7;
-		color: #242133;
+	.switch label {
+		display: flex;
+		align-items: center;
+		gap: 5px;
+		border-radius: 22px;
+		padding: 8px 13px;
+		min-height: 37px;
 	}
-	#look-light:focus-visible ~ .copy [for='look-light'],
-	#look-dark:focus-visible ~ .copy [for='look-dark'] {
-		outline: 2px solid currentColor;
-		outline-offset: 5px;
+	.switch i {
+		font: 16px/1 var(--sans);
+	}
+	#look-light:checked ~ header [for='look-light'],
+	#look-dark:checked ~ header [for='look-dark'] {
+		background: var(--picked);
+		color: var(--on);
+	}
+	.workspace {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(124px, 0.22fr);
+		align-items: center;
+		gap: clamp(15px, 2.8vw, 44px);
+		padding-top: clamp(15px, 2vw, 29px);
+		border-top: 1px solid var(--rule);
 	}
 	.display {
+		overflow: hidden;
 		position: relative;
-		filter: drop-shadow(4px 22px 22px #1a263834);
+		border: 1px solid var(--rule);
+		border-radius: 5px;
+		isolation: isolate;
+		box-shadow: 0 8px 21px #14223518;
+	}
+	.capture {
+		position: relative;
+		transform-origin: 0 0;
+		transition: transform 0.72s cubic-bezier(0.22, 0.7, 0.17, 1);
 	}
 	img {
 		display: block;
@@ -136,26 +161,104 @@
 		position: absolute;
 		inset: 0;
 		opacity: 0;
-		transition: opacity 0.48s cubic-bezier(0.25, 0.7, 0.25, 1);
+		transition: opacity 0.4s;
 	}
-	#look-dark:checked ~ .display .night {
+	#look-dark:checked ~ .workspace .night {
 		opacity: 1;
 	}
-	@media (max-width: 650px) {
-		.gallery-inner {
+	#view-center:checked ~ .workspace .capture {
+		transform: translate(0, -54%) scale(2.05);
+	}
+	#view-keys:checked ~ .workspace .capture {
+		transform: translate(-83%, -4%) scale(1.85);
+	}
+	.angles {
+		display: grid;
+		gap: 6px;
+	}
+	.angles label {
+		display: flex;
+		align-items: center;
+		gap: 9px;
+		border-bottom: 1px solid var(--rule);
+		padding: 10px 3px;
+		min-height: 46px;
+		line-height: 1.2;
+	}
+	.mini {
+		width: 26px;
+		height: 18px;
+		border: 1px solid currentColor;
+		display: inline-block;
+		flex: none;
+		position: relative;
+	}
+	.mini::after {
+		content: '';
+		position: absolute;
+		background: currentColor;
+	}
+	.all::after {
+		inset: 2px;
+	}
+	.center::after {
+		left: 4px;
+		top: 7px;
+		width: 6px;
+		height: 6px;
+	}
+	.keys::after {
+		right: 2px;
+		top: 2px;
+		width: 9px;
+		height: 5px;
+	}
+	#view-all:checked ~ .workspace [for='view-all'],
+	#view-center:checked ~ .workspace [for='view-center'],
+	#view-keys:checked ~ .workspace [for='view-keys'] {
+		border-bottom: 3px solid var(--ink);
+		font-weight: 700;
+	}
+	#look-light:focus-visible ~ header [for='look-light'],
+	#look-dark:focus-visible ~ header [for='look-dark'],
+	#view-all:focus-visible ~ .workspace [for='view-all'],
+	#view-center:focus-visible ~ .workspace [for='view-center'],
+	#view-keys:focus-visible ~ .workspace [for='view-keys'] {
+		outline: 2px solid currentColor;
+		outline-offset: 3px;
+	}
+	@media (max-width: 720px) {
+		.workspace {
 			grid-template-columns: 1fr;
-			gap: 25px;
-			padding-block: 41px;
+			gap: 11px;
 		}
-		h2 {
-			font-size: 52px;
-			margin: 7px 0 8px;
+		.angles {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		h2 em {
-			display: inline;
+		.angles label {
+			font-size: 12px;
+			gap: 6px;
 		}
-		.copy p:not(.platform) {
-			margin-bottom: 14px;
+		.mini {
+			width: 21px;
+			height: 16px;
+		}
+		.switch label {
+			padding: 6px 9px;
+			font-size: 12px;
+		}
+		.switch i {
+			display: none;
+		}
+		header {
+			flex-wrap: wrap;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.gallery,
+		.capture,
+		.night {
+			transition: none;
 		}
 	}
 </style>

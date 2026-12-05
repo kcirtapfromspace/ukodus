@@ -7,7 +7,7 @@
 <SeoHead
 	title="Ukodus — Sudoku for iPhone, iPad and the web"
 	description="Watch Ukodus on iPhone and iPad, play free Sudoku in the browser, and explore puzzles by solving technique in the Galaxy."
-	image="https://ukodus.now/assets/ios-native/studio-cover.jpg"
+	image="https://ukodus.now/assets/ios-native/grid-cover.jpg"
 	url="https://ukodus.now/"
 	jsonLd={[
 		{
