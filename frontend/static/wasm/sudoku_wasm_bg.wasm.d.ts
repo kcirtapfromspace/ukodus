@@ -18,6 +18,7 @@ export const sudokugame_get_puzzle_string: (a: number) => [number, number];
 export const sudokugame_get_short_code: (a: number) => [number, number];
 export const sudokugame_get_state_json: (a: number) => [number, number];
 export const sudokugame_get_stats_json: (a: number) => [number, number];
+export const sudokugame_get_visible_hint_json: (a: number) => [number, number];
 export const sudokugame_get_width: (a: number) => number;
 export const sudokugame_handle_key: (a: number, b: any) => number;
 export const sudokugame_hints_used: (a: number) => number;

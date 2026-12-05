@@ -51,7 +51,7 @@
 {#if open}
 	<div class="tag-overlay" role="dialog" aria-modal="true" aria-labelledby="tag-title" tabindex="-1" use:modalFocus={() => onclose(null)}>
 		<div class="tag-panel">
-			<p class="dialog-kicker">Your place on the leaderboard</p>
+
 			<h2 id="tag-title">Enter Your Tag</h2>
 			<p class="tag-intro">A name for your best times. No account needed.</p>
 			<label for="player-tag">Player tag</label>
@@ -76,9 +76,8 @@
 {/if}
 
 <style>
-	.tag-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: #18151080; backdrop-filter: blur(6px); }
-	.tag-panel { width: min(420px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; padding: 32px; border-radius: 20px; border: 1px solid var(--border); background: var(--paper2); box-shadow: var(--shadow); }
-	.dialog-kicker { margin: 0 0 16px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+	.tag-overlay { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 24px; background: #14213a99; backdrop-filter: blur(6px); }
+	.tag-panel { width: min(420px, 100%); max-height: calc(100dvh - 48px); overflow-y: auto; padding: 32px; border-radius: 8px; border: 1px solid var(--border); background: var(--paper2); box-shadow: var(--shadow); }
 	h2 { font-size: 32px; margin: 0 0 14px; }
 	.tag-intro { font-size: 14px; line-height: 1.7; color: var(--muted); margin-bottom: 28px; }
 	label { display: block; font-size: 12px; margin-bottom: 10px; }

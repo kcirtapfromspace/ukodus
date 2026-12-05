@@ -301,6 +301,28 @@ impl SudokuGame {
         self.state.hints_used()
     }
 
+    /// Read the active hint for the wrapping, screen-reader-accessible browser panel.
+    #[wasm_bindgen]
+    pub fn get_visible_hint_json(&self) -> Option<String> {
+        let hint = self.state.current_hint()?;
+        let detailed = self.state.hint_detail() == game::HintDetailLevel::ProofDetail;
+        let proof = if detailed {
+            hint.proof.as_ref().map(render::proof_summary)
+        } else {
+            None
+        };
+        Some(
+            serde_json::json!({
+                "technique": hint.technique.to_string(),
+                "explanation": hint.explanation,
+                "rating": hint.technique.se_rating(),
+                "detailed": detailed,
+                "proof": proof,
+            })
+            .to_string(),
+        )
+    }
+
     /// Get the move log as JSON for anti-cheat replay
     #[wasm_bindgen]
     pub fn get_move_log(&self) -> String {

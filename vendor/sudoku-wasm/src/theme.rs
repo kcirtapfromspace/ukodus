@@ -92,24 +92,24 @@ impl Theme {
     /// Dark theme (default)
     pub fn dark() -> Self {
         Self {
-            background: Color::new(28, 27, 25),
-            grid_lines: Color::new(76, 69, 60),
-            box_border: Color::new(153, 141, 124),
-            cell_bg: Color::new(37, 35, 31),
-            highlight_bg: Color::new(52, 47, 40),
-            cursor_bg: Color::new(103, 72, 49),
-            same_value_bg: Color::new(65, 57, 45),
-            given_text: Color::new(242, 237, 228),
-            player_text: Color::new(100, 180, 255),
-            candidate_text: Color::new(185, 177, 165),
+            background: Color::new(21, 29, 48),
+            grid_lines: Color::new(81, 97, 122),
+            box_border: Color::new(147, 164, 188),
+            cell_bg: Color::new(32, 42, 62),
+            highlight_bg: Color::new(43, 56, 81),
+            cursor_bg: Color::new(58, 78, 130),
+            same_value_bg: Color::new(52, 68, 96),
+            given_text: Color::new(245, 242, 231),
+            player_text: Color::new(176, 214, 255),
+            candidate_text: Color::new(194, 204, 224),
             error_text: Color::new(255, 100, 100),
-            completed_bg: Color::new(40, 80, 40),
-            info_text: Color::new(185, 177, 165),
-            message_text: Color::new(239, 168, 120),
-            win_color: Color::new(100, 255, 150),
+            completed_bg: Color::new(53, 73, 48),
+            info_text: Color::new(194, 204, 224),
+            message_text: Color::new(221, 239, 158),
+            win_color: Color::new(221, 239, 158),
             lose_color: Color::new(255, 100, 100),
             hint_involved_bg: Color::new(60, 70, 50),
-            hint_target_bg: Color::new(100, 60, 30),
+            hint_target_bg: Color::new(73, 93, 48),
             hint_chain_on: Color::new(50, 120, 80),
             hint_chain_off: Color::new(130, 50, 50),
             hint_fish_base: Color::new(40, 80, 120),
@@ -118,33 +118,33 @@ impl Theme {
             hint_ur_floor: Color::new(50, 80, 120),
             hint_ur_roof: Color::new(120, 50, 90),
             hint_als_group: Color::new(80, 60, 120),
-            hint_panel_bg: Color::new(37, 35, 31),
+            hint_panel_bg: Color::new(32, 42, 62),
             hint_technique_text: Color::new(100, 220, 140),
             hint_explain_text: Color::new(200, 200, 200),
         }
     }
 
-    /// Light theme — warm paper palette matching the ukodus.now site
+    /// Light theme — same paper, ink and selection colors as the browser host.
     pub fn light() -> Self {
         Self {
-            background: Color::new(246, 241, 231), // --paper #f6f1e7
-            grid_lines: Color::new(190, 182, 168),
-            box_border: Color::new(100, 95, 82),
-            cell_bg: Color::new(250, 247, 240),
-            highlight_bg: Color::new(237, 228, 210),
-            cursor_bg: Color::new(200, 185, 155),
-            same_value_bg: Color::new(220, 210, 188),
-            given_text: Color::new(34, 32, 29),    // --ink
-            player_text: Color::new(33, 106, 138), // --accent2
-            candidate_text: Color::new(108, 101, 89),
-            error_text: Color::new(255, 59, 48), // --accent
-            completed_bg: Color::new(210, 228, 200),
-            info_text: Color::new(99, 99, 93), // --muted
-            message_text: Color::new(180, 120, 0),
-            win_color: Color::new(50, 180, 80),
-            lose_color: Color::new(255, 59, 48),
+            background: Color::new(248, 246, 238), // --paper
+            grid_lines: Color::new(187, 196, 210),
+            box_border: Color::new(101, 116, 147),
+            cell_bg: Color::new(255, 253, 248),
+            highlight_bg: Color::new(225, 232, 250),
+            cursor_bg: Color::new(173, 190, 244),
+            same_value_bg: Color::new(209, 219, 246),
+            given_text: Color::new(28, 41, 71),    // --ink
+            player_text: Color::new(38, 78, 161), // --accent2
+            candidate_text: Color::new(72, 85, 114),
+            error_text: Color::new(173, 42, 43),
+            completed_bg: Color::new(221, 239, 158),
+            info_text: Color::new(72, 85, 114), // --muted
+            message_text: Color::new(105, 72, 24),
+            win_color: Color::new(59, 106, 55),
+            lose_color: Color::new(173, 42, 43),
             hint_involved_bg: Color::new(220, 230, 200),
-            hint_target_bg: Color::new(255, 220, 180),
+            hint_target_bg: Color::new(221, 239, 158),
             hint_chain_on: Color::new(200, 240, 210),
             hint_chain_off: Color::new(255, 210, 210),
             hint_fish_base: Color::new(200, 220, 245),
@@ -153,7 +153,7 @@ impl Theme {
             hint_ur_floor: Color::new(200, 220, 250),
             hint_ur_roof: Color::new(245, 210, 230),
             hint_als_group: Color::new(225, 215, 245),
-            hint_panel_bg: Color::new(240, 235, 225),
+            hint_panel_bg: Color::new(233, 237, 242),
             hint_technique_text: Color::new(20, 120, 60),
             hint_explain_text: Color::new(40, 40, 40),
         }

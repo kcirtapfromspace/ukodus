@@ -31,12 +31,13 @@ try {
  }
  browser = await chromium.launch();
  // Search engines and fetch-only agents must receive the same guides without running scripts.
- const reader = await browser.newContext({ javaScriptEnabled: false });
+ const reader = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
  const staticPage = await reader.newPage();
  const sitemap = await reader.request.get(origin + '/sitemap.xml');
  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
   .map(match => new URL(match[1]).pathname);
  assert.ok(paths.includes('/play/') && paths.includes('/galaxy/'));
+ const shareImages = new Set();
  for (const path of paths) {
   const response = await staticPage.goto(origin + path, { waitUntil: 'domcontentloaded' });
   assert.equal(response?.status(), 200, path);
@@ -45,9 +46,55 @@ try {
   assert.ok(await staticPage.locator('main h1').innerText(), path);
   assert.ok(await staticPage.locator('meta[name="description"]').getAttribute('content'), path);
   assert.ok(await staticPage.locator('a[href="/llms.txt"]').count(), path);
+  const image = await staticPage.locator('meta[property="og:image"]').getAttribute('content');
+  assert.ok(image && !shareImages.has(image), 'Each route should have its own social image: ' + path);
+  shareImages.add(image);
+  const card = await reader.request.get(origin + new URL(image).pathname);
+  assert.ok(card.ok() && card.headers()['content-type']?.startsWith('image/'), path);
   if (path === '/play/') assert.match(await staticPage.locator('main').innerText(), /arrow keys/);
   if (path === '/galaxy/') assert.match(await staticPage.locator('main').innerText(), /solving techniques/);
  }
+ await staticPage.setViewportSize({ width: 390, height: 844 });
+ await staticPage.goto(origin);
+ await staticPage.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Guides' }).waitFor();
+ await staticPage.locator('.example summary').press('Enter');
+ assert.ok(await staticPage.getByText('The center cell is 5.').isVisible());
+ await staticPage.locator('.example summary').press('Enter');
+ assert.equal(await staticPage.getByText('The center cell is 5.').isVisible(), false);
+ await staticPage.goto(origin + '/how-to-play/');
+ await staticPage.getByText('Column', { exact: true }).click();
+ assert.ok(await staticPage.getByRole('radio', { name: 'Column' }).isChecked());
+ await staticPage.goto(origin + '/techniques/');
+ await staticPage.locator('.pair-study summary').press('Enter');
+ assert.ok(await staticPage.getByText(/The pair reserves 1 and 5/).isVisible());
+ await staticPage.goto(origin + '/difficulty/');
+ await staticPage.locator('label[for="inspect-Expert"]').click();
+ assert.ok(await staticPage.locator('.tier-reading:visible').getByText('4.5 – 5.5').isVisible());
+ await staticPage.goto(origin + '/about/');
+ await staticPage.locator('label[for="build-terminal"]').click();
+ assert.equal(await staticPage.locator('.build-frame video:visible').getAttribute('src'), '/assets/demos/tui.mp4');
+ await staticPage.goto(origin + '/privacy/');
+ await staticPage.getByRole('navigation', { name: 'Privacy policy sections' }).getByRole('link', { name: 'Your rights' }).click();
+ assert.equal(new URL(staticPage.url()).hash, '#rights');
+ await staticPage.goto(origin + '/app/');
+ await staticPage.getByRole('navigation', { name: 'App features' }).getByRole('link', { name: 'Difficulty' }).click();
+ assert.ok(await staticPage.locator('#film-pace video[controls]').isVisible());
+ await staticPage.locator('label[for="step-column"]').click();
+ assert.ok(await staticPage.locator('.reason .column').isVisible());
+ await staticPage.locator('label[for="look-dark"]').click();
+ assert.ok(await staticPage.locator('#look-dark').isChecked());
+ await staticPage.locator('label[for="read-after"]').click();
+ assert.ok(await staticPage.getByText('30 clues · Unique solution').isVisible());
+ await staticPage.locator('label[for="view-keys"]').click();
+ assert.ok(await staticPage.locator('#view-keys').isChecked());
+ await staticPage.locator('label[for="last-2"]').click();
+ assert.ok(await staticPage.locator('#answer-2').isVisible());
+ await staticPage.locator('label[for="last-5"]').click();
+ assert.ok(await staticPage.getByRole('link', { name: 'Watch the native finish' }).isVisible());
+ const movie = await staticPage.getByRole('link', { name: 'Watch the tour' }).getAttribute('href');
+ const movieHeader = await reader.request.get(origin + movie, { headers: { Range: 'bytes=0-63' } });
+ assert.ok(movieHeader.ok());
+ assert.ok((await movieHeader.body()).includes(Buffer.from('ftyp')));
  await reader.close();
  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
  /** @type {string[]} */
@@ -74,6 +121,42 @@ try {
    }
   };
  });
+ // Keep the controls usable on the narrowest supported layout.
+ await page.setViewportSize({ width: 320, height: 720 });
+ await page.emulateMedia({ reducedMotion: 'reduce' });
+ await page.goto(origin + '/app/#film-share');
+ const features = page.getByRole('navigation', { name: 'App features' });
+ await page.locator('#film-share').waitFor({ state: 'visible' });
+ assert.equal(await features.getByRole('link', { name: 'Puzzle sharing' }).getAttribute('aria-current'), 'true');
+ assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 320);
+ const scrubber = await page.locator('#film-share').getByRole('slider').boundingBox();
+ assert.ok(scrubber && scrubber.width >= 40, 'The scrubber must be usable on the square films');
+ const shareFilm = page.locator('#film-share video');
+ await page.getByRole('button', { name: /Puzzle QR code/ }).click();
+ await page.waitForFunction(() => {
+  const film = document.querySelector('#film-share video');
+  return film instanceof HTMLVideoElement && film.paused && Math.abs(film.currentTime - 7.4) < 0.1 && !film.seeking;
+ });
+ assert.ok(await shareFilm.isVisible());
+ await page.getByRole('button', { name: 'Next feature' }).click();
+ assert.equal(new URL(page.url()).hash, '#film-finish');
+ await page.getByRole('button', { name: 'Next feature' }).click();
+ await page.locator('#film-hint').waitFor({ state: 'visible' });
+ const phoneDemos = page.getByRole('navigation', { name: 'iPhone demos' });
+ await phoneDemos.getByRole('link', { name: 'Notes' }).click();
+ assert.equal(await page.locator('.phone video').getAttribute('src'), '/assets/ios-native/iphone-notes.mp4');
+ const comparison = page.getByRole('slider', { name: 'Compare the original and imported grid' });
+ await comparison.focus();
+ await comparison.press('End');
+ assert.equal(await comparison.getAttribute('aria-valuetext'), '100% original image');
+ await page.getByRole('link', { name: 'Watch the import' }).click();
+ const imported = page.getByRole('dialog', { name: 'Importing a puzzle' });
+ await imported.waitFor();
+ assert.equal(await imported.locator('video').getAttribute('src'), '/assets/ios-native/import.mp4');
+ await imported.getByRole('button', { name: 'Close film' }).click();
+ await imported.waitFor({ state: 'hidden' });
+ await page.emulateMedia({ reducedMotion: 'no-preference' });
+ await page.setViewportSize({ width: 1280, height: 900 });
  const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
  await page.goto(`${origin}/play/?p=${puzzle}`);
  await page.getByRole('button', { name: 'Set player tag', exact: true }).click();
@@ -119,7 +202,7 @@ try {
  assert.equal(arithmetic.exhausted.hint, null);
  await page.getByRole('button', { name: 'Toggle theme: light' }).click();
  await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark'
-  && getComputedStyle(document.body).backgroundColor === 'rgb(28, 27, 25)');
+  && getComputedStyle(document.body).backgroundColor === 'rgb(21, 29, 48)');
  // Read a freshly emitted WASM state, never the save left by an earlier page.
  const captureGame = async () => {
   const serialized = await page.evaluate(() => {
@@ -130,6 +213,17 @@ try {
   assert.ok(serialized, 'The live game must emit its current state');
   return JSON.parse(serialized);
  };
+ // Read the engine's actual hint in the document, including the detailed view.
+ await page.getByRole('button', { name: 'Hint', exact: true }).click();
+ const hintPanel = page.getByRole('region', { name: 'Current hint' });
+ await hintPanel.waitFor();
+ assert.ok(await hintPanel.locator('h2').innerText());
+ assert.ok(await hintPanel.locator('p').first().innerText());
+ assert.match(await hintPanel.innerText(), /for details/);
+ await page.locator('#game-canvas').press('?');
+ assert.doesNotMatch(await hintPanel.innerText(), /for details/);
+ await page.locator('#game-canvas').press('ArrowRight');
+ await hintPanel.waitFor({ state: 'hidden' });
  const initialGame = await captureGame();
  const initialBoard = puzzle.replaceAll('0', '.');
  assert.equal(initialGame.puzzle, initialBoard);

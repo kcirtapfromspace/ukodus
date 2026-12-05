@@ -1,4 +1,5 @@
 <script lang="ts">
+	import RegionStudy from '$lib/components/RegionStudy.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 </script>
 
@@ -6,19 +7,12 @@
 	title="How to Play Sudoku — Ukodus"
 	description="Learn how to play Sudoku on Ukodus. Controls, hints, sharing, and strategy."
 	url="https://ukodus.now/how-to-play/"
+	image="https://ukodus.now/assets/share/how-to-play.jpg"
+	imageAlt="The Sudoku rules with a highlighted row on a solved board."
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<p class="kicker">Your first move starts here</p>
-		<h1>How to Play Sudoku</h1>
-		<p>
-			Fill every row, column, and 3&times;3 box with the digits 1&ndash;9.
-			Each digit appears exactly once in each region. Ukodus generates
-			puzzles with a guaranteed unique solution, powered by a Rust engine
-			running in your browser via WebAssembly.
-		</p>
-	</section>
+<main id="main-content" tabindex="-1" class="wrap study-main">
+	<section class="study-head"><div class="study-copy"><h1>How to Play <em>Sudoku</em></h1><p>Fill every row, column, and 3×3 box with the digits 1–9. Choose a region to see all nine digits in place.</p></div><RegionStudy/></section>
 
 	<nav class="section-nav" aria-label="Playing guide sections"><a href="#getting-started">Getting started ↓</a><a href="#controls">Controls ↓</a><a href="#hints">Hints ↓</a><a href="#sharing">Sharing ↓</a></nav>
 	<section class="section" id="getting-started">
@@ -76,6 +70,9 @@
 						<tr><td><code>x</code> / <code>Shift + X</code></td><td>Clear candidates in this cell / every cell</td></tr>
 						<tr><td><code>?</code></td><td>Get a hint</td></tr>
 						<tr><td><code>!</code></td><td>Apply the current hint</td></tr>
+						<tr><td><code>Shift</code> + <code>1–9</code></td><td>Toggle a single pencil mark</td></tr>
+						<tr><td><code>g</code> / <code>v</code></td><td>Toggle ghost hints / valid cells</td></tr>
+						<tr><td><code>Shift + S</code></td><td>Open game statistics</td></tr>
 						<tr><td><code>Enter</code> / <code>Space</code></td><td>Confirm selection</td></tr>
 					</tbody>
 				</table>

@@ -14,12 +14,12 @@ beforeEach(() => { playerStore.secrets = false; });
 afterEach(cleanup);
 
 it.each([
-  [Home, 'Sudoku Galaxy', 'https://ukodus.now/'],
-  [About, 'Why Ukodus?', 'https://ukodus.now/about/'],
-  [HowToPlay, 'How to Play Sudoku', 'https://ukodus.now/how-to-play/'],
-  [Privacy, 'Privacy Policy', 'https://ukodus.now/privacy/']
-])('renders a public information page with its canonical URL', (component, heading, url) => {
-  render(component);
+  [() => render(Home), 'Sudoku Galaxy', 'https://ukodus.now/'],
+  [() => render(About), 'Why Ukodus?', 'https://ukodus.now/about/'],
+  [() => render(HowToPlay), 'How to Play Sudoku', 'https://ukodus.now/how-to-play/'],
+  [() => render(Privacy), 'Privacy Policy', 'https://ukodus.now/privacy/']
+] as const)('renders a public information page with its canonical URL', (renderPage, heading, url) => {
+  renderPage();
   expect(screen.getByRole('heading', { name: heading })).toBeInTheDocument();
   expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute('href', url);
   expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).toBeTruthy();
@@ -58,15 +58,38 @@ it('reveals secret technique families and individual techniques when unlocked', 
   expect(document.querySelectorAll('.technique-table tbody tr')).toHaveLength(46);
 });
 
-it('switches the app demonstration using both click and arrow keys', async () => {
+it('offers native films, appearance controls and a direct App Store link', async () => {
   render(AppPage);
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Terminal UI');
-  await fireEvent.click(screen.getByRole('tab', { name: 'WASM' }));
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('WASM');
-  expect(screen.getByRole('tab', { name: 'WASM' })).toHaveAttribute('aria-selected', 'true');
-  await fireEvent.keyDown(screen.getByRole('tab', { name: 'WASM' }), { key: 'ArrowRight' });
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Terminal UI');
-  for (const link of screen.getAllByRole('link', { name: 'Play in browser' })) {
-    expect(link).toHaveAttribute('href', '/play/');
+  const features = screen.getByRole('navigation', { name: 'App features' });
+  for (const link of features.querySelectorAll('a')) {
+    const scene = document.querySelector(link.hash);
+    expect(scene?.querySelector('video')).toHaveAttribute('preload', 'none');
+    expect(scene?.querySelector('h3')).toHaveTextContent(link.textContent!.trim());
   }
+  expect(features.querySelectorAll('a')).toHaveLength(6);
+  expect(screen.getByRole('link', { name: 'Watch the tour' })).toHaveAttribute('href', '/assets/ios-native/ukodus-tour.mp4');
+  for (const link of screen.getAllByRole('link', { name: 'View on the App Store' })) {
+    expect(link).toHaveAttribute('href', 'https://apps.apple.com/us/app/ukodus/id6758485043');
+  }
+  await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+  expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  expect(screen.getByRole('link', { name: 'Play in browser' })).toHaveAttribute('href', '/play/');
+});
+
+it('filters available techniques by name, family and tier and restores the catalog on clear', async () => {
+  render(Techniques);
+  const search = screen.getByRole('searchbox', { name: 'Find a technique' });
+  await fireEvent.input(search, { target: { value: 'x-wing' } });
+  expect(screen.getByRole('status')).toHaveTextContent('2 matches');
+  expect(screen.getByRole('heading', { name: 'Fish' })).toBeInTheDocument();
+  expect(screen.queryByText('Swordfish', { exact: true })).not.toBeInTheDocument();
+  await fireEvent.input(search, { target: { value: 'Beginner' } });
+  expect(screen.getByRole('status')).toHaveTextContent('1 match');
+  await fireEvent.input(search, { target: { value: 'intersections' } });
+  expect(screen.getByText('Pointing Pair', { exact: true })).toBeInTheDocument();
+  await fireEvent.input(search, { target: { value: 'Arithmetic Counting' } });
+  expect(screen.getByRole('status')).toHaveTextContent('0 matches');
+  await fireEvent.click(screen.getByRole('button', { name: 'Clear' }));
+  expect(search).toHaveFocus();
+  expect(screen.getByRole('heading', { name: 'Singles' })).toBeInTheDocument();
 });

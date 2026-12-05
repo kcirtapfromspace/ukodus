@@ -51,7 +51,8 @@
 	{#if node}
 		<div class="detail-panel" aria-live="polite">
 			<div class="detail-hash">{node.short_code || node.puzzle_hash || '---'}</div>
-			<div class="detail-meta">
+			{#if node.puzzle_string && /^[\d.]{81}$/.test(node.puzzle_string)}<div class="clue-preview" role="img" aria-label="Starting clues for the selected puzzle">{#each node.puzzle_string as digit}<span aria-hidden="true">{digit==='0'||digit==='.'?'':digit}</span>{/each}</div>{/if}
+ <div class="detail-meta">
 				<span>Primary technique <span class="val">{techniqueLabel(nodePrimaryTechnique(node))}</span></span>
 				<span>Difficulty <span class="val">{node.difficulty || '?'}</span></span>
 				<span>SE Rating <span class="val">{node.se_rating != null ? node.se_rating.toFixed(1) : '?'}</span></span>
@@ -121,4 +122,7 @@
 	th { font-size: 9px; font-weight: 400; color: var(--muted); text-align: left; }
 	td, th { padding: 8px 4px; border-bottom: 1px solid var(--grid-strong); }
 	.lb-empty { font-size: 12px; color: var(--muted); line-height: 1.7; padding: 12px 0; }
+
+ .clue-preview{width:min(100%,174px);display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border:1px solid #738ba7;margin:13px 0;background:#192c47}
+ .clue-preview span{display:grid;place-items:center;aspect-ratio:1;font:550 12px var(--sans);color:#f4f7ff;border:solid #52627a;border-width:0 1px 1px 0}.clue-preview span:nth-child(3n){border-right-color:#b5c2d4}.clue-preview span:nth-child(n+19):nth-child(-n+27),.clue-preview span:nth-child(n+46):nth-child(-n+54){border-bottom-color:#b5c2d4}
 </style>

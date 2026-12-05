@@ -48,10 +48,10 @@
 </div>
 
 <style>
-	.stats-bar { display: flex; align-items: center; justify-content: center; gap: 8px 24px; flex-wrap: wrap; padding: 16px 0; }
-	.stat-pill { color: var(--muted); font-size: 11px; white-space: nowrap; }
+	.stats-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px 14px; flex-wrap: wrap; padding: 12px 16px; border-block: 1px solid var(--border);background:var(--surface-muted); }
+	.stat-pill { color: var(--muted); font-size: 13px; white-space: nowrap; }
 	.stat-pill b { margin-left: 5px; color: var(--ink); font: 500 12px var(--mono); font-variant-numeric: tabular-nums; }
-	.tag-pill, .leaderboard-btn { min-height: 44px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; font-size: 11px; color: var(--ink); }
+	.tag-pill, .leaderboard-btn { min-height: 44px; padding: 10px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 3px; font-size: 13px; color: var(--ink); }
 	.tag-pill:hover, .leaderboard-btn:hover { background: var(--surface-hover); }
 	@media (max-width: 600px) { .stats-bar { gap: 12px 18px; } }
 </style>

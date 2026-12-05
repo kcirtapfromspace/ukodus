@@ -1,17 +1,36 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
+ const chapters = [
+ {id:'web',name:'Web'},{id:'ios',name:'iOS'},{id:'collection',name:'Data collection'},{id:'children',name:'Children'},
+ {id:'security',name:'Security'},{id:'changes',name:'Policy changes'},{id:'contact',name:'Contact'},{id:'rights',name:'Your rights'}
+ ];
+ let current=$state('');
+ onMount(()=>{
+  const sections=chapters.map(({id})=>document.getElementById(id)!);
+  let frame=0;
+  function measure(){
+   frame=0;
+   const top=(document.getElementById('topbar')?.offsetHeight ?? 0)+60;
+   current=sections.filter(el=>el.getBoundingClientRect().top<=top).at(-1)?.id ?? '';
+  }
+  function scroll(){if(!frame)frame=requestAnimationFrame(measure)}
+  measure();window.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',scroll);
+  return ()=>{cancelAnimationFrame(frame);window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll)};
+ });
 </script>
 
 <SeoHead
 	title="Privacy Policy — Ukodus"
 	description="How Ukodus handles saved games, player IDs, leaderboard submissions, and optional Apple services on web and iOS."
 	url="https://ukodus.now/privacy/"
+	image="https://ukodus.now/assets/share/privacy.jpg"
+	imageAlt="Ukodus privacy policy for the web and iOS apps."
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<p class="kicker">Your data, explained</p>
-		<h1>Privacy Policy</h1>
+<main id="main-content" tabindex="-1" class="wrap privacy study-main">
+	<section class="privacy-head">
+		<h1 class="reader-title">Privacy <em>Policy</em></h1>
 		<p><strong>Last updated:</strong> February 14, 2026</p>
 		<p>
 			Ukodus is a Sudoku puzzle game developed by Patrick Deutsch. This
@@ -20,7 +39,7 @@
 		</p>
 	</section>
 
-	<section class="section">
+	<div class="policy-layout"><nav aria-label="Privacy policy sections">{#each chapters as chapter}<a href={'#'+chapter.id} aria-current={current===chapter.id?'location':undefined}>{chapter.name}</a>{/each}</nav><div class="policy-body"><section class="section" id="web">
 		<h2>Web Version</h2>
 		<p>When playing on <a href="https://ukodus.now/play/">ukodus.now</a>, the following applies:</p>
 		<div class="grid">
@@ -43,7 +62,7 @@
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section" id="ios">
 		<h2>iOS App</h2>
 		<p>All game data in the iOS app is stored <strong>locally on your device</strong>: game progress, saved games, statistics, and preferences.</p>
 		<div class="grid">
@@ -58,7 +77,7 @@
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section" id="collection">
 		<h2>What We Do NOT Collect</h2>
 		<p>Ukodus does not collect any of the following, on any platform:</p>
 		<div class="grid">
@@ -77,28 +96,28 @@
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section" id="children">
 		<h2>Children's Privacy</h2>
 		<p>Ukodus does not collect personal information from anyone, including children under 13 years of age. The app contains no user-generated content, social features, or in-app purchases.</p>
 	</section>
 
-	<section class="section">
+	<section class="section" id="security">
 		<h2>Data Security</h2>
 		<p>All local data is protected by your device's built-in security measures. Web gameplay data is transmitted over HTTPS. iCloud data is protected by Apple's security infrastructure. We do not store passwords or sensitive credentials because no accounts exist.</p>
 	</section>
 
-	<section class="section">
+	<section class="section" id="changes">
 		<h2>Changes to This Policy</h2>
 		<p>We may update this privacy policy from time to time. Any changes will be reflected with a new "Last updated" date at the top of this page.</p>
 	</section>
 
-	<section class="section">
+	<section class="section" id="contact">
 		<h2>Contact</h2>
 		<p>If you have questions about this privacy policy, please contact:</p>
 		<p><strong>Patrick Deutsch</strong><br />GitHub: <a href="https://github.com/kcirtapfromspace">@kcirtapfromspace</a></p>
 	</section>
 
-	<section class="section">
+	<section class="section" id="rights">
 		<h2>Your Rights</h2>
 		<p>You can delete all app data at any time by:</p>
 		<div class="grid">
@@ -116,4 +135,14 @@
 			</div>
 		</div>
 	</section>
-</main>
+</div></div></main>
+
+<style>
+ .privacy-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:7px clamp(20px,6vw,90px);align-items:end;border-block:1px solid var(--border);padding-block:clamp(25px,4vw,66px)}
+ .privacy-head h1{grid-row:1/3;margin:0}.privacy-head p{margin:0;color:var(--muted);font:400 16px/1.6 var(--sans)}.privacy-head p:first-of-type{font:12px var(--mono)}
+ .policy-layout{display:grid;grid-template-columns:minmax(135px,.34fr) minmax(0,1fr);gap:clamp(24px,6vw,92px);padding-top:28px}
+ nav{position:sticky;top:92px;align-self:start;display:grid}nav a{border-bottom:1px solid var(--border);padding:11px 2px;font:550 14px var(--sans);color:var(--ink)}
+ .policy-body section:first-child{margin-top:0}.policy-body .grid{display:block}.policy-body .card{display:grid;grid-template-columns:minmax(125px,.5fr) 1fr;gap:16px}.policy-body .card h3{font-size:17px}.policy-body .section:target h2{color:var(--accent)}
+ @media(max-width:760px){.privacy-head,.policy-layout{grid-template-columns:1fr}.privacy-head h1{grid-row:auto;margin-bottom:13px}.policy-layout{padding-top:12px;gap:18px}nav{position:static;display:flex;flex-wrap:wrap;gap:0 12px}nav a{font-size:13px}.policy-body .card{display:block}}
+ nav a[aria-current]{color:var(--accent);box-shadow:inset 3px 0 var(--accent);padding-left:10px;background:var(--accent-soft)}@media(max-width:760px){nav a[aria-current]{padding-left:2px;box-shadow:inset 0 -2px var(--accent)}}
+</style>

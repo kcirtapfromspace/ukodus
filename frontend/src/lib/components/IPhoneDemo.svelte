@@ -1,155 +1,245 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
-	let video: HTMLVideoElement;
-	let paused = $state(true);
-
-	function play() {
-		void video.play()?.catch(() => { paused = true; });
+	import TourFilm from './ios/TourFilm.svelte';
+	const takes = [
+		{
+			film: 'iphone',
+			label: 'Hint',
+			box: 5,
+			cell: 'R5 · C5',
+			detail: 'Only five fits.',
+			x: 233,
+			y: 400,
+			description: 'Ukodus Sudoku gameplay on iPhone'
+		},
+		{
+			film: 'iphone-notes',
+			label: 'Notes',
+			box: 1,
+			cell: 'R1 · C3',
+			detail: 'Two possibilities.',
+			x: 49,
+			y: 216,
+			description: 'Penciling two candidates into one iPhone square'
+		},
+		{
+			film: 'iphone-undo',
+			label: 'Undo',
+			box: 1,
+			cell: 'R1 · C3',
+			detail: 'Bring a four back.',
+			x: 49,
+			y: 216,
+			description: 'Undoing and restoring a move on iPhone'
+		}
+	];
+	let selected = $state(0);
+	let take = $derived(takes[selected]);
+	let lens = $state<HTMLCanvasElement>();
+	function choose(event: MouseEvent, index: number) {
+		if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+		event.preventDefault();
+		selected = index;
 	}
-
-	onMount(() => {
-		const motion = window.matchMedia?.('(prefers-reduced-motion: reduce)');
-		if (!motion?.matches) play();
-		const respectMotion = () => { if (motion?.matches) video.pause(); };
-		motion?.addEventListener('change', respectMotion);
-		return () => motion?.removeEventListener('change', respectMotion);
-	});
+	function mirror(frame: HTMLVideoElement) {
+		const ctx = lens?.getContext('2d');
+		if (ctx && frame.readyState >= 2)
+			ctx.drawImage(frame, take.x, take.y, 187, 187, 0, 0, 374, 374);
+	}
 </script>
 
-<figure class="iphone" aria-label="Ukodus iOS demo video in a Cosmic Orange iPhone 17 Pro frame">
-	<div class="hardware" aria-hidden="true">
-		<span class="button action"></span>
-		<span class="button volume-up"></span>
-		<span class="button volume-down"></span>
-		<span class="button side"></span>
-		<span class="button camera"></span>
+<div class="handset-demo">
+	<div class="device-position">
+		{#key selected}<TourFilm
+				film={take.film}
+				phone
+				description={take.description}
+				onframe={mirror}
+			/><i
+				class="box-outline"
+				aria-hidden="true"
+				style={`left:${(100 * take.x) / 654}%;top:${(100 * take.y) / 1362}%`}
+			></i>{/key}
 	</div>
-	<div class="frame">
-		<div class="screen">
-			<!-- The recording includes the status bar and Dynamic Island. Keep them
-			     at their native aspect ratio; never add a second cutout over them. -->
-			<video
-				bind:this={video}
-				onplay={() => paused = false}
-				onpause={() => paused = true}
-				preload="metadata"
-				src="/assets/demos/ios-demo.mp4"
-				poster="/assets/demos/ios-demo-poster.jpg"
-				width="720"
-				height="1566"
-				aria-label="Ukodus Sudoku gameplay on iPhone"
-				playsinline
-				muted
-				loop
-			>
-				Your browser does not support video.
-			</video>
-		</div>
+	<div class="detail">
+		{#key selected}
+			<figure>
+				<figcaption><span>Box {take.box}</span><span>{take.cell}</span></figcaption>
+				<div class="lens">
+					<img
+						src={'/assets/ios-native/box-' + take.label.toLowerCase() + '.webp'}
+						width="187"
+						height="187"
+						alt={'Detail of box ' + take.box + ' on the iPhone board'}
+					/><canvas bind:this={lens} width="374" height="374" aria-hidden="true"></canvas>
+				</div>
+				<p>{take.detail}</p>
+			</figure>
+		{/key}
+		<nav class="takes" aria-label="iPhone demos">
+			{#each takes as item, i}<a
+					href={'/assets/ios-native/' + item.film + '.mp4'}
+					aria-current={i === selected ? 'true' : undefined}
+					onclick={(e) => choose(e, i)}>{item.label}</a
+				>{/each}
+		</nav>
 	</div>
-	<figcaption>
-		<span>Ukodus for iOS</span>
-		<button type="button" onclick={() => paused ? play() : video.pause()} aria-label={paused ? 'Play iPhone preview' : 'Pause iPhone preview'}>
-			<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-				{#if paused}<path d="m3 1 8 5-8 5z" />{:else}<path d="M3 1h2v10H3zm4 0h2v10H7z" />{/if}
-			</svg>
-			{paused ? 'Play preview' : 'Pause preview'}
-		</button>
-	</figcaption>
-</figure>
+</div>
 
 <style>
-	.iphone {
-		/* Scale the hardware and concentric screen corners together. The shell
-		   follows the 6.3-inch iPhone 17 Pro's approximately 71.9 × 150 mm body. */
-		container-type: inline-size;
+	.handset-demo {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 0.87fr);
+		align-items: center;
+		gap: clamp(16px, 2.9vw, 56px);
+		padding: clamp(30px, 3.5vw, 72px) clamp(20px, 3.3vw, 63px);
+		min-width: 0;
+		color: #fff;
+		background: var(--field);
+	}
+	.device-position {
 		position: relative;
-		isolation: isolate;
-		width: min(var(--phone-width, 350px), calc(100% - 12px));
-		margin: 0 auto;
+		justify-self: center;
+		width: min(100%, min(29.1svh, 296px));
+		filter: drop-shadow(2px 15px 11px #101b5c66);
 	}
-
-	figcaption { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 2px 0; color: var(--muted); font-size: 10px; }
-	figcaption button { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0 8px 8px; min-height: 44px; border: 0; background: transparent; color: var(--ink); font: inherit; cursor: pointer; }
-	figcaption button:hover { text-decoration: underline; text-underline-offset: 4px; }
-
-	.frame {
+	.device-position :global(.phone video) {
+		width: 100%;
+		height: auto;
+	}
+	.device-position :global(.phone .transport) {
+		right: 0;
+		bottom: -8px;
+	}
+	.device-position :global(.phone button) {
+		width: 36px;
+		height: 36px;
+		background: #101d4c;
+		border-color: #c7cdf7;
+	}
+	.detail {
+		min-width: 0;
+		max-width: 278px;
+	}
+	figure {
+		margin: 0;
+	}
+	figcaption {
+		display: flex;
+		justify-content: space-between;
+		color: #e3e8ff;
+		font: 500 clamp(10px, 0.88vw, 13px)/1.5 var(--mono);
+		padding-bottom: 8px;
+	}
+	.lens {
 		position: relative;
-		padding: 3.7cqw;
-		border-radius: 15.5cqw;
-		background: linear-gradient(105deg, #ae4b21, #f6ad76 18%, #ce622b 47%, #ed8b4b 78%, #a9461d);
-		box-shadow:
-			inset 0 0 0 0.25cqw #a54a20,
-			inset 0 0 0 0.55cqw #f5aa72,
-			0 3px 5px rgba(36, 32, 26, 0.16),
-			0 24px 48px -12px rgba(36, 32, 26, 0.3);
+		background: white;
+		border: 4px solid #f9faf8;
+		box-shadow: 4px 5px 0 #142875;
 	}
-
-	.frame::before {
-		content: '';
-		position: absolute;
-		inset: 0.9cqw;
-		border-radius: 14.6cqw;
-		background: #101112;
-		box-shadow: 0 0 0 0.2cqw #98451f;
-		pointer-events: none;
-	}
-
-	.frame::after {
-		content: '';
-		position: absolute;
-		top: 1.5cqw;
-		left: 44%;
-		width: 12%;
-		height: 0.45cqw;
-		border-radius: 1cqw;
-		background: #050506;
-		box-shadow: 0 0.2cqw 0 #2b2c2d;
-		pointer-events: none;
-	}
-
-	.screen {
-		position: relative;
-		overflow: hidden;
-		aspect-ratio: 720 / 1566;
-		border-radius: 11.8cqw;
-		background: #fff;
-		box-shadow: 0 0 0 0.25cqw #08090a;
-	}
-
-	video {
+	.lens img,
+	.lens canvas {
 		display: block;
 		width: 100%;
 		height: auto;
 	}
-
-	.hardware {
-		height: calc(100% - 60px);
+	.lens canvas {
 		position: absolute;
 		inset: 0;
-		z-index: -1;
-		pointer-events: none;
+	}
+	p {
+		color: #fff6e9;
+		font: 450 clamp(26px, 3.2vw, 53px)/1.03 var(--serif);
+		letter-spacing: -0.05em;
+		margin: 15px 0 25px;
+		min-height: 2.06em;
+		max-width: 7.4em;
+	}
+	.takes {
+		display: inline-flex;
+		max-width: 100%;
+		gap: 2px;
+		border-top: 1px solid #b1bdf68c;
+		padding-top: 7px;
+		flex-wrap: wrap;
+	}
+	.takes a {
+		display: grid;
+		place-items: center;
+		font: 600 clamp(11px, 1vw, 14px) var(--sans);
+		min-height: 39px;
+		padding: 0 clamp(5px, 0.75vw, 12px);
+		border-radius: 3px;
+		color: #f4f5ff;
+	}
+	.takes a[aria-current] {
+		background: var(--mark);
+		color: #17254c;
+	}
+	.takes a:hover {
+		text-decoration: underline;
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		figure {
+			animation: cut 0.35s ease-out;
+		}
+		@keyframes cut {
+			from {
+				opacity: 0.45;
+				transform: translateY(5px);
+			}
+		}
+	}
+	@media (max-width: 720px) {
+		.handset-demo {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+			padding: 22px max(6vw, 18px);
+			gap: 6vw;
+		}
+		.device-position {
+			width: min(100%, 190px);
+		}
+		.detail {
+			max-width: 192px;
+		}
+		.lens {
+			border-width: 3px;
+		}
+		p {
+			font-size: clamp(23px, 6.3vw, 36px);
+			margin: 13px 0 16px;
+		}
+		.takes a {
+			font-size: 12px;
+			padding: 0 6px;
+		}
+		.takes {
+			gap: 0;
+		}
+	}
+	@media (max-width: 360px) {
+		.takes a {
+			font-size: 11px;
+			padding: 0 4px;
+		}
 	}
 
-	.button {
+	.box-outline {
 		position: absolute;
-		left: -0.7cqw;
-		width: 1cqw;
-		border-radius: 0.6cqw 0 0 0.6cqw;
-		background: linear-gradient(90deg, #ad4a20, #ee985a 55%, #a2471f);
-		box-shadow: inset 0 0 0 0.15cqw rgba(108, 42, 17, 0.45);
+		pointer-events: none;
+		width: 28.6%;
+		height: 13.73%;
+		border: 1.5px solid #3e53b4;
+		box-shadow: 0 0 0 1px #fffc;
 	}
-
-	.action { top: 17%; height: 3.3%; }
-	.volume-up { top: 24%; height: 6.5%; }
-	.volume-down { top: 32.5%; height: 6.5%; }
-
-	.side,
-	.camera {
-		left: auto;
-		right: -0.7cqw;
-		border-radius: 0 0.6cqw 0.6cqw 0;
+	@media (prefers-reduced-motion: no-preference) {
+		.box-outline {
+			animation: isolate-box 0.44s ease-out;
+		}
+		@keyframes isolate-box {
+			from {
+				transform: scale(1.12);
+				opacity: 0;
+			}
+		}
 	}
-
-	.side { top: 26%; height: 10%; }
-	.camera { top: 62%; height: 6.2%; }
 </style>

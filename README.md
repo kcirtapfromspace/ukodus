@@ -134,6 +134,26 @@ The browser adapter's upstream source and local changes are recorded in
 `vendor/sudoku-wasm/UPSTREAM.md`. See [arithmetic certificates and replay](docs/arithmetic-integration.md)
 for the proof format, offline commands, search limits, and browser API.
 
+### iOS showcase media
+
+Use genuine captures from Ukodus running on iOS for every phone presentation.
+Use the simulator’s native display mask and Apple’s matching device artwork when
+showing a handset. Future feature chapters use recordings of the actual controls.
+
+The chapter films, three switchable handset recordings, full portrait tour, import
+demonstration, and iPad landscape captures live in `frontend/static/assets/ios-native/`.
+The recording source is Ukodus 1.1.7 at native revision `e36d680`. The iPhone
+presentation uses the 1206 × 2622 simulator recording, Xcode’s matching iPhone 17
+DeviceKit composite and the simulator’s own display mask. Its outer silhouette
+comes from the alpha channel of that composite and display. The iPad appearances
+are native captures of the same board.
+
+The photo comparison aligns the original puzzle image with the board opened
+after recognition, manual correction, and validation in Ukodus. The import film
+shows the last correction and the transition into play. The box beside the opening handset magnifies the same video frame. Its static fallback, the chapter thumbnails, and both views of the corrected clue are crops of the native captures. See the [showcase review](docs/ios-showcase-review.md) for the comparison with Rex.
+
+The guides use the same example board as the app showcase. The region study displays its solution. The naked-pair example uses column two after placing 5 at R5C5 and 2 at R5C2. The browser and terminal examples on the About page use real gameplay recordings with still posters. Page-specific share images and guide thumbnails use those captures and the rendered studies. The web fonts and their licenses are bundled under `frontend/static/assets/fonts/`.
+
 ### Building
 
 ```bash

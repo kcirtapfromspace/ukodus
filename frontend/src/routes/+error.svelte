@@ -5,28 +5,6 @@
 
 <SeoHead title="{page.status} — Ukodus" description="Page not found." url="https://ukodus.now/" noindex />
 
-<main id="main-content" tabindex="-1" class="wrap error-page">
-	<section class="error-intro">
-		<div>
-			<h1>{page.status}</h1>
-			<p class="subtitle">
-				{#if page.status === 404}
-					This page doesn't exist. Maybe you were looking for a puzzle?
-				{:else}
-					Something went wrong.
-				{/if}
-			</p>
-
-			<div class="cta">
-				<a class="btn primary" href="/play/">
-					<span class="dot" aria-hidden="true"></span>
-					Play Sudoku
-				</a>
-				<a class="btn" href="/galaxy/">Explore Galaxy</a>
-				<a class="btn" href="/">Home</a>
-			</div>
-		</div>
-	</section>
-</main>
-
-<style>.error-intro { padding: 64px 0 100px; max-width: 700px; } h1 { color: var(--accent); font-size: clamp(80px, 15vw, 160px); } .subtitle { font-size: 20px; }</style>
+<svelte:head><link rel="stylesheet" href="/assets/recovery.css"/></svelte:head>
+<main id="main-content" tabindex="-1" class="recovery"><h1 class="status-code" aria-label={String(page.status)}>{#each String(page.status) as digit}<span aria-hidden="true">{digit}</span>{/each}</h1>
+ <div><h2>{page.status===404?'Page not found':'Something went wrong'}</h2><p>{page.status===404?"This page doesn't exist. Check the address or pick up a puzzle below.":'Open the game or return to the homepage.'}</p><nav aria-label="Recovery links"><a href="/play/">Play Sudoku</a><a href="/galaxy/">Explore Galaxy</a><a href="/">Home</a></nav></div></main>

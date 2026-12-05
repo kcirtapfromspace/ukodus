@@ -13,7 +13,6 @@
 </script>
 
 <section class="technique-key" aria-labelledby="technique-key-title">
- <span class="section-number">02 / SOLVING TECHNIQUES</span>
  <div class="key-heading"><h2 id="technique-key-title">Explore by technique.</h2><a href="/techniques/">Learn the techniques <span aria-hidden="true">↗</span></a></div>
  <p>Practice a familiar technique or try something new. Choose one to find its puzzles in the galaxy.</p>
  {#if galaxyStore.loading && !mappings.length}<p>Finding puzzles…</p>
@@ -32,7 +31,6 @@
 
 <style>
  .technique-key { padding: 48px 20px; border-bottom: 1px solid #9eafc521; }
- .section-number { display: block; margin-bottom: 20px; color: #8fa3be; font: 9px var(--mono); letter-spacing: .13em; }
  .key-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
  h2 { margin: 0; font: 400 32px/1.3 var(--serif); color: #e5eaf2; }
  .key-heading a { display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: #b8c8dc; font-size: 12px; text-underline-offset: 5px; }

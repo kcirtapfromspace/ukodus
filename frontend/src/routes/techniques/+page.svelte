@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+	import PairStudy from '$lib/components/PairStudy.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 	import { playerStore } from '$lib/stores/player.svelte';
 
@@ -115,62 +117,78 @@
 	];
 
 	const totalTechniqueCount = families.reduce((count, family) => count + family.techniques.length, 0);
-	let techniqueCount = $derived(families
-		.filter((family) => !family.secret || playerStore.secrets)
-		.reduce((count, family) => count + family.techniques.filter((technique) => !technique.secret || playerStore.secrets).length, 0));
+	let searchable = $state(false);
+	let query = $state('');
+	let searchInput = $state<HTMLInputElement>();
+	onMount(() => { searchable = true; });
+
+	let visibleFamilies = $derived(families.filter(family => !family.secret || playerStore.secrets)
+		.map(family => ({ ...family, techniques: family.techniques.filter(tech => !tech.secret || playerStore.secrets) })));
+	let techniqueCount = $derived(visibleFamilies.reduce((sum, family) => sum + family.techniques.length, 0));
+	let term = $derived(query.trim().toLowerCase());
+	let matches = $derived(visibleFamilies.map(family => ({
+		...family,
+		techniques: family.techniques.filter(tech =>
+			[tech.name, tech.tier, family.label].some(value => value.toLowerCase().includes(term)))
+	})).filter(family => family.techniques.length));
+	let resultCount = $derived(matches.reduce((sum, family) => sum + family.techniques.length, 0));
+
+	function clearSearch() {
+		query = '';
+		searchInput?.focus();
+	}
 </script>
 
 <SeoHead
 	title="Sudoku Solving Techniques — Ukodus"
 	description={`All ${totalTechniqueCount} Sudoku techniques in the Ukodus engine catalog, including Arithmetic Counting. SE-inspired scores and difficulty tiers.`}
 	url="https://ukodus.now/techniques/"
+	image="https://ukodus.now/assets/share/techniques.jpg"
+	imageAlt="A naked pair from the Ukodus technique catalog."
 />
 
-<main id="main-content" tabindex="-1" class="wrap">
-	<section class="page-intro">
-		<p class="kicker">A field guide to Sudoku</p>
-		<h1>Solving Techniques</h1>
-		<p>
-			Explore {techniqueCount} techniques from the Ukodus engine catalog, organized by family.
-			Scores use an engine scale inspired by Sudoku Explainer (SE). Arithmetic Counting's
-			8.5 score is an uncalibrated estimate; it does not establish human solving difficulty.
-		</p>
-	</section>
+<main id="main-content" tabindex="-1" class="wrap study-main">
+	<section class="study-head"><div class="study-copy"><h1>Solving <em>Techniques</em></h1><p>Explore {techniqueCount} techniques by family, from a single candidate to a chain of deductions.</p></div><PairStudy/></section>
 
-	<nav class="section-nav" aria-label="Technique families">
-		{#each families as family}{#if !family.secret || playerStore.secrets}<a href={`#${family.id}`}>{family.label} ↓</a>{/if}{/each}
-	</nav>
+	<p class="catalog-scale">Engine scores use a scale inspired by Sudoku Explainer. Arithmetic Counting’s 8.5 is an uncalibrated estimate.</p>
+	{#if searchable}
+		<div class="catalog-search" role="search" aria-label="Technique catalog">
+			<label for="find-technique">Find a technique</label>
+			<div class="search-field">
+				<input id="find-technique" type="search" placeholder="Name, family or difficulty" bind:this={searchInput} bind:value={query} />
+				{#if query}<button type="button" onclick={clearSearch}>Clear</button>{/if}
+			</div>
+			<p role="status">{#if term}{resultCount} {resultCount === 1 ? 'match' : 'matches'}{#if !resultCount}. Try another name, family or difficulty.{/if}{/if}</p>
+		</div>
+	{/if}
+	{#if matches.length}
+		<nav class="section-nav" aria-label="Technique families">
+			{#each matches as family}<a href={'#' + family.id}>{family.label} ↓</a>{/each}
+		</nav>
+	{/if}
 
-	{#each families as family}
-		{#if !family.secret || playerStore.secrets}
-			<section class="section" id={family.id}>
-				<div class="family-header">
-					<div class="family-dot" style="background: {family.color}"></div>
-					<h2>{family.label}</h2>
-				</div>
-				<p class="family-desc">{family.desc}</p>
-				<p class="table-hint">Scroll the table sideways to see every column →</p>
-				<!-- svelte-ignore a11y_no_noninteractive_tabindex (Scrollable tables need keyboard focus.) -->
-				<div class="technique-table-wrap" tabindex="0" role="region" aria-label="Technique ratings">
-					<table class="data-table technique-table" style="--family-color: {family.color}">
-						<thead>
-							<tr><th>Technique</th><th>SE-inspired score</th><th>Tier</th></tr>
-						</thead>
-						<tbody>
-							{#each family.techniques as tech}
-								{#if !tech.secret || playerStore.secrets}
-									<tr>
-										<td>{tech.name}{#if tech.desc}<small>{tech.desc}</small>{/if}</td>
-										<td class="se-rating">{tech.se}</td>
-										<td><span class="tier-badge {tech.tierClass}">{tech.tier}</span></td>
-									</tr>
-								{/if}
-							{/each}
-						</tbody>
-					</table>
-				</div>
-			</section>
-		{/if}
+	{#each matches as family (family.id)}
+		<section class="section" id={family.id}>
+			<div class="family-header">
+				<div class="family-dot" style:background={family.color}></div>
+				<h2>{family.label}</h2>
+			</div>
+			<p class="family-desc">{family.desc}</p>
+			<div class="technique-table-wrap">
+				<table class="data-table technique-table" aria-label={family.label + ' technique ratings'} style:--family-color={family.color}>
+					<thead><tr><th>Technique</th><th>Engine score</th><th>Tier</th></tr></thead>
+					<tbody>
+						{#each family.techniques as tech}
+							<tr>
+								<td>{tech.name}{#if tech.desc}<small>{tech.desc}</small>{/if}</td>
+								<td class="se-rating">{tech.se}</td>
+								<td><span class="tier-badge {tech.tierClass}">{tech.tier}</span></td>
+							</tr>
+						{/each}
+					</tbody>
+				</table>
+			</div>
+		</section>
 	{/each}
 
 	<section class="section bottom-cta">
@@ -190,13 +208,29 @@
 </main>
 
 <style>
+	.catalog-scale{font:400 14px/1.5 var(--sans);color:var(--muted);max-width:65ch}.catalog-search { max-width: 100%; background:var(--surface-muted);padding:clamp(15px,2.2vw,31px);margin:20px 0 0;border-top:2px solid var(--ink) }
+	.catalog-search label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; }
+	.search-field { display: flex; align-items: center; padding: 0 6px 0 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 2px; }
+	.search-field:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+	.search-field input { border: 0; outline: 0; color: var(--ink); background: transparent; width: 100%; min-height: 46px; min-width: 0; font-size: 16px; }
+	.search-field input::-webkit-search-cancel-button { display: none; }
+	.search-field button { min-height: 44px; padding-inline: 10px; border: 0; color: var(--accent); background: transparent; font-size: 13px; }
+	.catalog-search p { font-size: 14px; color: var(--muted); }
+	.catalog-search p:empty { margin: 0; }
 	.family-header { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 	.family-header h2 { margin: 0; }
 	.family-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
 	.family-desc { margin-bottom: 24px; }
-	.technique-table { min-width: 540px; }
+	.technique-table { table-layout: fixed; }
+	.technique-table th:first-child { width: 45%; }
 	.technique-table th:first-child, .technique-table td:first-child { border-left: 3px solid var(--family-color); }
 	.technique-table small { display: block; margin-top: 8px; color: var(--muted); font-weight: 400; line-height: 1.65; max-width: 50ch; }
 	.se-rating { font: 12px var(--mono); font-variant-numeric: tabular-nums; }
-	.tier-badge { display: inline-flex; padding: 5px 8px; border: 1px solid var(--border); background: var(--grid); color: var(--ink); border-radius: 5px; font: 10px var(--mono); white-space: nowrap; }
+	.tier-badge { display: inline-flex; padding: 5px 8px; border: 1px solid var(--border); background: var(--grid); color: var(--ink); border-radius: 5px; font: 10px var(--mono); overflow-wrap: anywhere; }
+	@media (max-width: 480px) {
+		.technique-table th, .technique-table td { padding: 11px 7px; }
+		.technique-table th:first-child { width: 39%; }
+		.technique-table th:nth-child(2) { width: 25%; }
+		.tier-badge { padding: 4px; font-size: 10px; }
+	}
 </style>

@@ -233,7 +233,7 @@ it('cycles through accessible theme names and records the selected theme', async
   await fireEvent.click(screen.getByRole('button', { name: 'Toggle theme: light' }));
   expect(screen.getByRole('button', { name: 'Toggle theme: dark' })).toHaveTextContent('Dark');
   await fireEvent.click(screen.getByRole('button'));
-  expect(screen.getByRole('button')).toHaveTextContent('Hi-Con');
+  expect(screen.getByRole('button')).toHaveTextContent('High contrast');
   expect(posthogStore.captureEvent).toHaveBeenLastCalledWith('theme_changed', { theme: 'high-contrast' });
 });
 

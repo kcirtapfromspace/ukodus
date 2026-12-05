@@ -6,7 +6,7 @@ at commit `c371f588aec8a80bb5402d853b6d7414cdb9013c`.
 Only the crate manifest, Rust source, and upstream license are included. The
 browser host remains Ukodus's Svelte frontend. Local changes use the sibling
 vendored `sudoku-core`, expose arithmetic proof replay, and render arithmetic
-hint details. Both server and browser therefore build from the same engine.
+hint details. The browser host presents the engine’s active hint as accessible HTML and shares its paper, ink, and selection colors with the canvas in light and dark appearances. Both server and browser therefore build from the same engine.
 
 Run `./scripts/build-wasm.sh` from the repository root to regenerate the checked-in
 assets under `frontend/static/wasm`. The script uses this standalone workspace's
