@@ -60,10 +60,14 @@ it('reveals secret technique families and individual techniques when unlocked', 
 
 it('offers native films, appearance controls and a direct App Store link', async () => {
   render(AppPage);
-  expect(screen.getByRole('radio', { name: 'Guided hints' })).toBeChecked();
-  await fireEvent.click(screen.getByRole('radio', { name: 'Pencil marks' }));
-  expect(screen.getByRole('radio', { name: 'Pencil marks' })).toBeChecked();
-  expect(screen.getByRole('link', { name: 'Watch the tour' })).toHaveAttribute('href', '/assets/ios-tour/ukodus-tour.mp4');
+  const features = screen.getByRole('navigation', { name: 'App features' });
+  for (const link of features.querySelectorAll('a')) {
+    const scene = document.querySelector(link.hash);
+    expect(scene?.querySelector('video')).toHaveAttribute('preload', 'none');
+    expect(scene?.querySelector('h3')).toHaveTextContent(link.textContent!.trim());
+  }
+  expect(features.querySelectorAll('a')).toHaveLength(6);
+  expect(screen.getByRole('link', { name: 'Watch the tour' })).toHaveAttribute('href', '/assets/ios-native/ukodus-tour.mp4');
   for (const link of screen.getAllByRole('link', { name: 'View on the App Store' })) {
     expect(link).toHaveAttribute('href', 'https://apps.apple.com/us/app/ukodus/id6758485043');
   }

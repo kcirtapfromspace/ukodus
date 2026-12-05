@@ -1,235 +1,178 @@
 <script lang="ts">
 	import TourFilm from './TourFilm.svelte';
+
 	const chapters = [
 		{
 			id: 'hint',
-			label: 'Guided hints',
-			title: 'See why it’s a five.',
-			text: 'Ask for a hint on the center square. Ukodus identifies a naked single, explains why five is the only candidate, and lets you place it.',
-			alt: 'A native iPhone hint highlights row five, column five, shows the naked single explanation, and places a 5.'
+			height: 432,
+			title: 'Guided hints',
+			detail: 'See why the center square takes a five.',
+			alt: 'The selected square is empty. The native naked single hint explains the move, then 5 appears in the grid.'
 		},
 		{
 			id: 'notes',
-			label: 'Pencil marks',
-			title: 'Keep a possibility open.',
-			text: 'Select the third square in the top row, switch to Notes, and pencil in 2 and 4. Both stay small enough to leave room for the answer.',
-			alt: 'The player selects the third square, enables Notes and adds two small candidates to the same cell.'
+			height: 576,
+			title: 'Pencil marks',
+			detail: 'Keep a 2 and a 4 in the same square.',
+			alt: 'The Notes control turns on. Two small candidates appear in row one, column three.'
 		},
 		{
 			id: 'pace',
-			label: 'Difficulty',
-			title: 'Pick the right puzzle.',
-			text: 'Slide from Beginner through Intermediate to Expert. The rating changes with your selection and sets the difficulty of your next game.',
-			alt: 'The difficulty slider moves from Beginner at SE 1.5 through Intermediate and finishes on Expert at SE 4.7.'
+			height: 576,
+			title: 'Difficulty',
+			detail: 'Choose the rating for your next game.',
+			alt: 'The native slider moves from Beginner through Intermediate to Expert, updating the SE rating.'
+		},
+		{
+			id: 'undo',
+			height: 768,
+			title: 'Undo and redo',
+			detail: 'Take a move back or put it back on the board.',
+			alt: 'A four appears in the selected square, disappears on undo, then returns on redo.'
+		},
+		{
+			id: 'share',
+			height: 768,
+			title: 'Puzzle sharing',
+			detail: 'Scan the code to open the same puzzle.',
+			alt: 'The native share sheet opens over the board with the puzzle QR code and sharing controls.'
+		},
+		{
+			id: 'finish',
+			height: 768,
+			title: 'Game stats',
+			detail: 'Your time, mistakes, and hints at the finish.',
+			alt: 'The final digit completes the puzzle. Continue opens the native celebration and game statistics.'
 		}
 	];
 </script>
 
 <section id="tour" class="tour wrap" tabindex="-1" aria-labelledby="tour-heading">
-	<div class="tour-intro">
-		<h2 id="tour-heading">A closer look <em>at play.</em></h2>
-		<p>Three short films from the iPhone app. Pick a move to see it up close.</p>
-	</div>
-	<div class="deck" role="group" aria-label="Choose a film">
-		{#each chapters as chapter, i}<input
-				class="choice"
-				type="radio"
-				name="tour-film"
-				id={'choose-' + chapter.id}
-				checked={i === 0}
-				aria-controls={'film-' + chapter.id}
-			/>{/each}
-		<div class="choices">
-			{#each chapters as chapter, i}
-				<label for={'choose-' + chapter.id}
-					><span class="number" aria-hidden="true">0{i + 1}</span><span>{chapter.label}</span><i
-						aria-hidden="true">↗</i
-					></label
-				>
-			{/each}
-		</div>
-		<div class="panels">
-			{#each chapters as chapter}
-				<figure class={'panel ' + chapter.id} id={'film-' + chapter.id}>
-					<TourFilm film={chapter.id} description={chapter.alt} />
-					<figcaption>
-						<h3>{chapter.title}</h3>
-						<p>{chapter.text}</p>
-					</figcaption>
-				</figure>
-			{/each}
-		</div>
+	<h2 id="tour-heading">Inside Ukodus.</h2>
+	<nav class="index" aria-label="App features">
+		{#each chapters as chapter}<a href={'#film-' + chapter.id}>{chapter.title}</a>{/each}
+	</nav>
+	<div class="features">
+		{#each chapters as chapter, i}
+			<figure id={'film-' + chapter.id} class:lead={i === 0}>
+				<figcaption>
+					<h3>{chapter.title}</h3>
+					<p>{chapter.detail}</p>
+				</figcaption>
+				<TourFilm
+					film={chapter.id}
+					description={chapter.alt}
+					height={chapter.height}
+					auto={i === 0}
+				/>
+			</figure>
+		{/each}
 	</div>
 </section>
 
 <style>
 	.tour {
-		padding-block: clamp(62px, 7.5vw, 120px);
-	}
-	.tour-intro {
-		display: flex;
-		align-items: end;
-		justify-content: space-between;
-		gap: 36px;
-		padding-bottom: clamp(24px, 3vw, 44px);
+		padding-block: clamp(48px, 6.5vw, 98px);
 	}
 	h2 {
 		margin: 0;
-		font: 480 clamp(37px, 4.4vw, 70px)/1.04 var(--serif);
-		letter-spacing: -0.058em;
+		font: 480 clamp(40px, 4.5vw, 66px)/1.05 var(--serif);
+		letter-spacing: -0.05em;
 	}
-	h2 em {
-		font-weight: 430;
-		color: var(--muted);
-	}
-	.tour-intro p,
-	figcaption p {
-		margin: 0;
-		color: var(--muted);
-		line-height: 1.65;
-	}
-	.tour-intro p {
-		font-size: 15px;
-		max-width: 32ch;
-	}
-	.deck {
-		display: grid;
-		grid-template-columns: minmax(165px, 0.43fr) minmax(0, 1fr);
-		gap: clamp(24px, 4.5vw, 72px);
-		align-items: start;
-		position: relative;
-	}
-	.choice {
-		position: absolute;
-		width: 1px;
-		height: 1px;
-		opacity: 0;
-	}
-	.choices {
-		border-top: 1px solid var(--border);
-	}
-	label {
-		position: relative;
+	.index {
 		display: flex;
-		align-items: center;
-		gap: 14px;
-		min-height: 76px;
-		padding: 10px 8px;
-		color: var(--muted);
+		flex-wrap: wrap;
+		gap: 0 22px;
+		margin: 16px 0 clamp(25px, 3.8vw, 54px);
 		border-bottom: 1px solid var(--border);
-		cursor: pointer;
-		font: 500 clamp(16px, 1.6vw, 25px)/1.25 var(--sans);
-		transition:
-			color 0.25s,
-			background 0.25s;
 	}
-	label:hover {
-		color: var(--ink);
-		background: var(--grid);
+	.index a {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: var(--muted);
+		font-size: 13px;
 	}
-	.number {
-		font: 11px var(--mono);
-		align-self: center;
-	}
-	label i {
-		margin-left: auto;
-		opacity: 0;
-		transform: translate(-6px, 4px);
-		transition:
-			opacity 0.2s,
-			transform 0.32s;
-		font: normal 18px var(--sans);
-	}
-	#choose-hint:checked ~ .choices [for='choose-hint'],
-	#choose-notes:checked ~ .choices [for='choose-notes'],
-	#choose-pace:checked ~ .choices [for='choose-pace'] {
-		color: var(--ink);
-		border-bottom: 2px solid currentColor;
-	}
-	#choose-hint:checked ~ .choices [for='choose-hint'] i,
-	#choose-notes:checked ~ .choices [for='choose-notes'] i,
-	#choose-pace:checked ~ .choices [for='choose-pace'] i {
-		opacity: 1;
-		transform: none;
-	}
-	#choose-hint:focus-visible ~ .choices [for='choose-hint'],
-	#choose-notes:focus-visible ~ .choices [for='choose-notes'],
-	#choose-pace:focus-visible ~ .choices [for='choose-pace'] {
-		outline: 2px solid var(--focus);
-		outline-offset: 2px;
-	}
-	.panel {
-		display: none;
-		margin: 0;
-	}
-	#choose-hint:checked ~ .panels .hint,
-	#choose-notes:checked ~ .panels .notes,
-	#choose-pace:checked ~ .panels .pace {
-		display: block;
-		animation: cut-in 0.32s ease-out;
-	}
-	@keyframes cut-in {
-		from {
-			transform: translateY(5px);
-			opacity: 0.7;
-		}
-	}
-	figcaption {
-		padding-top: 20px;
+	.features {
 		display: grid;
-		grid-template-columns: 0.8fr 1.2fr;
-		gap: 20px;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: clamp(36px, 5vw, 80px) clamp(22px, 3vw, 46px);
 	}
-	figcaption h3 {
+	figure {
+		grid-column: span 2;
 		margin: 0;
-		font: 500 clamp(20px, 2.1vw, 30px)/1.12 var(--serif);
-		letter-spacing: -0.04em;
+		display: flex;
+		flex-direction: column-reverse;
+		justify-content: flex-end;
+		gap: 14px;
+		scroll-margin-top: 92px;
 	}
-	figcaption p {
-		font-size: 14px;
+	figure:nth-child(2),
+	figure:nth-child(3) {
+		grid-column: span 3;
+	}
+	figure.lead {
+		grid-column: 1/-1;
+		display: grid;
+		align-items: center;
+		grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+		gap: clamp(24px, 5vw, 80px);
+	}
+	h3 {
+		margin: 0;
+		font: 500 clamp(22px, 2.2vw, 34px)/1.13 var(--serif);
+		letter-spacing: -0.035em;
+	}
+	.lead h3 {
+		font-size: clamp(32px, 3.6vw, 52px);
+	}
+	p {
+		color: var(--muted);
+		font-size: 15px;
+		line-height: 1.55;
+		margin: 7px 0 0;
+		max-width: 35ch;
 	}
 	@media (max-width: 760px) {
-		.tour-intro {
-			display: block;
+		.features {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.tour-intro p {
-			margin-top: 14px;
-			max-width: 40ch;
+		figure,
+		figure:nth-child(2),
+		figure:nth-child(3) {
+			grid-column: span 1;
 		}
-		.deck {
-			display: block;
+		figure:last-child {
+			grid-column: 1/-1;
+			max-width: 580px;
 		}
-		.choices {
-			display: flex;
-			margin-bottom: 14px;
-		}
-		.choices label {
-			flex: 1;
-			min-height: 53px;
-			gap: 5px;
-			justify-content: center;
-			font-size: 14px;
-		}
-		label i {
-			display: none;
-		}
-		.number {
-			font-size: 9px;
-		}
-		figcaption {
-			display: block;
-		}
-		figcaption p {
-			margin-top: 8px;
-			max-width: 52ch;
+		.index {
+			column-gap: 15px;
 		}
 	}
-	@media (max-width: 370px) {
-		.number {
-			display: none;
+	@media (max-width: 600px) {
+		.features {
+			display: flex;
+			flex-direction: column;
+			gap: 36px;
 		}
-		.choices label {
-			font-size: 13px;
+		figure,
+		figure.lead {
+			display: flex;
+			flex-direction: column-reverse;
+			gap: 12px;
+		}
+		.lead h3 {
+			font-size: 27px;
+		}
+		.index {
+			margin: 12px 0 22px;
+		}
+		.index a {
+			min-height: 36px;
+		}
+		.tour p {
+			font-size: 14px;
 		}
 	}
 </style>

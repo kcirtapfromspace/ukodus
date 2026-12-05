@@ -70,6 +70,20 @@ it('respects motion preferences and pauses when the page becomes hidden', async 
   expect(video.pause).toHaveBeenCalledTimes(2);
 });
 
+it('pauses the native preview when the full tour starts playing', async () => {
+  render(TourFilm, { film: 'iphone', phone: true, description: 'iPhone preview' });
+  const preview = screen.getByLabelText('iPhone preview') as HTMLVideoElement;
+  vi.spyOn(preview, 'paused', 'get').mockReturnValue(false);
+  const reel = document.createElement('video');
+  document.body.append(reel);
+  try {
+    await fireEvent.play(reel);
+    expect(preview.pause).toHaveBeenCalledOnce();
+  } finally {
+    reel.remove();
+  }
+});
+
 it('loads the full cut on request and releases it when the dialog closes', async () => {
   render(TourLink, { chapters: '#tour' });
   const dialog = document.querySelector('dialog')!;
@@ -77,7 +91,7 @@ it('loads the full cut on request and releases it when the dialog closes', async
   dialog.close = () => { dialog.removeAttribute('open'); dialog.dispatchEvent(new Event('close')); };
   expect(dialog.querySelector('video')).toBeNull();
   await fireEvent.click(screen.getByRole('link', { name: 'Watch the tour' }));
-  expect(dialog.querySelector('video')).toHaveAttribute('src', '/assets/ios-tour/ukodus-tour.mp4');
+  expect(dialog.querySelector('video')).toHaveAttribute('src', '/assets/ios-native/ukodus-tour.mp4');
   await fireEvent.click(screen.getByRole('link', { name: 'Explore each move' }));
   expect(dialog.querySelector('video')).toBeNull();
 });

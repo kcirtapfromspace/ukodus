@@ -11,7 +11,7 @@
 	title="Ukodus for iPhone and iPad — See Sudoku in motion"
 	description="Watch the native Ukodus Sudoku app in action. Explore guided hints, pencil marks, technique-based difficulty, and light and dark boards on iPhone and iPad."
 	url="https://ukodus.now/app/"
-	image="https://ukodus.now/assets/ios-tour/app-cover.jpg"
+	image="https://ukodus.now/assets/ios-native/app-cover.jpg"
 	jsonLd={[
 		{
 			'@context': 'https://schema.org',
@@ -21,7 +21,7 @@
 			applicationCategory: 'GameApplication',
 			url: 'https://ukodus.now/app/',
 			downloadUrl: storeUrl,
-			screenshot: 'https://ukodus.now/assets/ios-tour/phone-hint.webp',
+			screenshot: 'https://ukodus.now/assets/ios-native/hint-screen.webp',
 			description:
 				'Native Sudoku for iPhone and iPad with pencil marks, guided hints, and technique-based difficulty.'
 		},
@@ -30,11 +30,11 @@
 			'@type': 'VideoObject',
 			name: 'Ukodus on iOS',
 			description:
-				'See a guided hint place a five, pencil two candidates into a cell, and adjust the native difficulty slider.',
-			thumbnailUrl: 'https://ukodus.now/assets/ios-tour/app-cover.jpg',
-			contentUrl: 'https://ukodus.now/assets/ios-tour/ukodus-tour.mp4',
-			uploadDate: '2026-12-04T17:09:00-07:00',
-			duration: 'PT29S'
+				'Choose a difficulty, pencil in candidates, undo a move, place a guided hint, share a puzzle, and see the final statistics.',
+			thumbnailUrl: 'https://ukodus.now/assets/ios-native/app-cover.jpg',
+			contentUrl: 'https://ukodus.now/assets/ios-native/ukodus-tour.mp4',
+			uploadDate: '2026-12-04T19:10:00-07:00',
+			duration: 'PT48.67S'
 		}
 	]}
 />
@@ -47,7 +47,7 @@
 	<section class="closing wrap" id="engine" aria-labelledby="closing-title">
 		<img src="/assets/app-icon.png" alt="" width="66" height="66" loading="lazy" />
 		<h2 id="closing-title">Play Ukodus.</h2>
-		<p>Available for iPhone and iPad. You can also play a puzzle for free in your browser.</p>
+
 		<div class="links">
 			<a class="btn primary" href={storeUrl}
 				>View on the App Store <span aria-hidden="true">↗</span></a

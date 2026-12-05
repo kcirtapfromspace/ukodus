@@ -4,20 +4,17 @@
 		{
 			id: 'row',
 			label: 'Check the row',
-			explanation:
-				'The row already contains 4, 8, 3 and 1. That leaves five possibilities for the center.'
+			explanation: 'The row leaves 2, 5, 6, 7 and 9.'
 		},
 		{
 			id: 'column',
 			label: 'Check the column',
-			explanation:
-				'The column is missing 3, 4 and 5. Of the five possibilities left in the row, only 5 also fits the column.'
+			explanation: 'The column leaves 3, 4 and 5. Only 5 fits both.'
 		},
 		{
 			id: 'place',
 			label: 'Place the 5',
-			explanation:
-				'The center square has exactly one candidate. Placing the 5 completes this naked single.'
+			explanation: 'One candidate remains. This is a naked single.'
 		}
 	];
 	const row = Array.from(examplePuzzle.slice(36, 45), Number);
@@ -37,7 +34,7 @@
 			/>{/each}
 		<div class="copy">
 			<h2 id="lesson-title">Try the hint <em>yourself.</em></h2>
-			<p>The film follows the center square. Work through the same move on the board.</p>
+
 			<div class="steps">
 				{#each steps as step, i}<label for={'step-' + step.id}
 						><b aria-hidden="true">{i + 1}</b>{step.label}</label
@@ -116,6 +113,7 @@
 		line-height: 1.65;
 	}
 	.steps {
+		margin-top: 22px;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 7px;

@@ -1,6 +1,18 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	let { film, description }: { film: string; description: string } = $props();
+	let {
+		film,
+		description,
+		phone = false,
+		auto = true,
+		height = 576
+	}: {
+		film: string;
+		description: string;
+		phone?: boolean;
+		auto?: boolean;
+		height?: number;
+	} = $props();
 	let video: HTMLVideoElement;
 	let enhanced = $state(false);
 	let playing = $state(false);
@@ -28,13 +40,24 @@
 		function update() {
 			if (!visible || document.hidden) {
 				if (!video.paused) video.pause();
-			} else if (!attempted && !reduced.matches && !connection?.saveData) {
+			} else if (
+				auto &&
+				!attempted &&
+				!reduced.matches &&
+				!connection?.saveData &&
+				!document.querySelector('dialog[open]')
+			) {
 				play();
 			}
 		}
 		function preferenceChanged() {
 			if (reduced.matches) video.pause();
 			else update();
+		}
+		function pauseForOtherVideo(event: Event) {
+			if (event.target instanceof HTMLVideoElement && event.target !== video && !video.paused) {
+				video.pause();
+			}
 		}
 		const observer = new IntersectionObserver(
 			([entry]) => {
@@ -45,26 +68,28 @@
 		);
 		observer.observe(video);
 		document.addEventListener('visibilitychange', update);
+		document.addEventListener('play', pauseForOtherVideo, true);
 		reduced.addEventListener('change', preferenceChanged);
 		return () => {
 			observer.disconnect();
 			document.removeEventListener('visibilitychange', update);
+			document.removeEventListener('play', pauseForOtherVideo, true);
 			reduced.removeEventListener('change', preferenceChanged);
 		};
 	});
 </script>
 
-<div class="film">
+<div class="film" class:phone>
 	<video
 		bind:this={video}
 		playsinline
 		muted
 		preload="none"
 		controls={!enhanced}
-		src={'/assets/ios-tour/' + film + '.mp4'}
-		poster={'/assets/ios-tour/' + film + '.webp'}
-		width="1120"
-		height="660"
+		src={'/assets/ios-native/' + film + '.mp4'}
+		poster={'/assets/ios-native/' + film + '.webp'}
+		width={phone ? 654 : 768}
+		height={phone ? 1362 : height}
 		aria-label={description}
 		onloadedmetadata={() => (duration = video.duration)}
 		ontimeupdate={() => (time = video.currentTime)}
@@ -84,31 +109,36 @@
 			<button
 				type="button"
 				onclick={() => (playing ? video.pause() : play())}
-				aria-label={(playing ? 'Pause' : ended ? 'Replay' : 'Play') + ' film'}
+				aria-label={(playing ? 'Pause' : ended ? 'Replay' : 'Play') +
+					(phone ? ' iPhone preview' : ' film')}
 			>
 				{#if playing}<i class="pause" aria-hidden="true"></i>Pause{:else}<i
 						class="play"
 						aria-hidden="true"
 					></i>{ended ? 'Replay' : 'Play'}{/if}
 			</button>
-			<input
-				type="range"
-				aria-label="Film position"
-				aria-valuetext={format(time)}
-				min="0"
-				max={duration || 1}
-				step=".05"
-				value={time}
-				disabled={!duration}
-				oninput={(event) => {
-					video.currentTime = Number(event.currentTarget.value);
-				}}
-				style={'--progress:' + (duration ? (100 * time) / duration : 0) + '%'}
-			/>
-			<span class="clock">{format(time)}</span>
-			<a class="enlarge" href={'/assets/ios-tour/' + film + '.mp4'} aria-label="Open full-size film"
-				>⛶</a
-			>
+			{#if !phone}
+				<input
+					type="range"
+					aria-label="Film position"
+					aria-valuetext={format(time)}
+					min="0"
+					max={duration || 1}
+					step=".05"
+					value={time}
+					disabled={!duration}
+					oninput={(event) => {
+						video.currentTime = Number(event.currentTarget.value);
+					}}
+					style={'--progress:' + (duration ? (100 * time) / duration : 0) + '%'}
+				/>
+				<span class="clock">{format(time)}</span>
+				<a
+					class="enlarge"
+					href={'/assets/ios-native/' + film + '.mp4'}
+					aria-label="Open full-size film">⛶</a
+				>
+			{/if}
 		</div>
 	{/if}
 </div>
@@ -116,7 +146,8 @@
 <style>
 	.film {
 		overflow: hidden;
-		border-radius: 15px;
+		border-radius: 12px;
+		border: 1px solid var(--border);
 		background: #242421;
 		color: #f5f3eb;
 	}
@@ -124,7 +155,6 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		aspect-ratio: 1120/660;
 	}
 	.transport {
 		display: flex;
@@ -216,6 +246,37 @@
 		}
 		.film {
 			border-radius: 10px;
+		}
+	}
+	.phone {
+		border: 0;
+		overflow: visible;
+		background: transparent;
+		color: #282d35;
+		border-radius: 0;
+	}
+	.phone video {
+		width: auto;
+		max-width: 100%;
+		height: clamp(375px, 62svh, 574px);
+		aspect-ratio: 654/1362;
+	}
+	.phone .transport {
+		min-height: 36px;
+		justify-content: center;
+		padding: 0;
+	}
+	.phone button {
+		min-height: 36px;
+		min-width: 52px;
+		justify-content: center;
+	}
+	.phone button:hover {
+		color: #46347a;
+	}
+	@media (max-width: 640px) {
+		.phone video {
+			height: clamp(324px, 86vw, 436px);
 		}
 	}
 </style>

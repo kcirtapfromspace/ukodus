@@ -136,14 +136,19 @@ for the proof format, offline commands, search limits, and browser API.
 
 ### iOS showcase media
 
-The website tour uses simulator recordings of Ukodus 1.1.7 from native revision `e36d680`.
-The hint and pencil-mark chapters share the grid in `frontend/src/lib/hint-example.ts`.
-The difficulty chapter records the home-screen slider. The iPhone 17 and iPad Pro 11-inch
-appearance gallery uses that same grid on both devices.
+Use genuine captures from Ukodus running on iOS for every phone presentation.
+Use the simulator’s native display mask and Apple’s matching device artwork when
+showing a handset. Future feature chapters use recordings of the actual controls.
 
-The three chapter films and the 29-second full cut live in
-`frontend/static/assets/ios-tour/`. Each close-up follows the corresponding native recording.
-The app page also provides still frames and a text description for each move.
+The six chapter films, inline iPhone preview, full portrait tour, and iPad
+landscape captures live in `frontend/static/assets/ios-native/`. The recording
+source is Ukodus 1.1.7 at native revision `e36d680`. The iPhone hero combines its
+1206 × 2622 screen recording with Xcode’s iPhone 17 DeviceKit composite and
+simulator display mask. The film chapters crop the same native footage. The
+iPad light and dark images are separate native captures of the same board.
+
+See the [showcase review](docs/ios-showcase-review.md) for the comparison with Rex
+and the next feature worth filming.
 
 ### Building
 

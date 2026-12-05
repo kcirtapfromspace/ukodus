@@ -6,7 +6,7 @@
 	let followingChapters = false;
 	let player = $state<HTMLVideoElement>();
 	let showing = $state(false);
-	const movie = '/assets/ios-tour/ukodus-tour.mp4';
+	const movie = '/assets/ios-native/ukodus-tour.mp4';
 
 	function closed() {
 		showing = false;
@@ -41,15 +41,20 @@
 			controls
 			playsinline
 			muted
-			poster="/assets/ios-tour/app-cover.jpg"
+			poster="/assets/ios-native/tour-poster.webp"
 			src={movie}
-			width="1120"
-			height="660"
-			aria-label="Ukodus app tour with guided hints, pencil marks, and the difficulty slider"
-		></video>
+			width="804"
+			height="1748"
+			aria-label="Ukodus on iPhone, from choosing a puzzle to finishing a game"
+			><track
+				kind="chapters"
+				src="/assets/ios-native/chapters.vtt"
+				srclang="en"
+				label="Features"
+			/></video
+		>
 	{/if}
 	<div class="foot">
-		<p>Guided hints, pencil marks, and difficulty on iPhone.</p>
 		<a
 			href={chapters}
 			onclick={() => {
@@ -81,7 +86,7 @@
 		background: #252520;
 		border: 1px solid #77766d;
 		border-radius: 16px;
-		width: min(920px, calc(100% - 24px));
+		width: min(calc(100% - 24px), max(265px, 34dvh));
 		max-height: 94dvh;
 		overflow: auto;
 		overscroll-behavior: contain;
@@ -132,17 +137,12 @@
 		display: block;
 		width: 100%;
 		height: auto;
-		max-height: 69dvh;
+		height: min(68dvh, 720px);
+		object-fit: contain;
 		background: #171714;
 	}
 	.foot {
 		flex-wrap: wrap;
-	}
-	.foot p {
-		margin: 0;
-		padding-block: 7px;
-		color: #cccac2;
-		font-size: 13px;
 	}
 	.foot a {
 		text-decoration: underline;

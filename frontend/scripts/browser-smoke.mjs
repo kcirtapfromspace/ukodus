@@ -31,7 +31,7 @@ try {
  }
  browser = await chromium.launch();
  // Search engines and fetch-only agents must receive the same guides without running scripts.
- const reader = await browser.newContext({ javaScriptEnabled: false });
+ const reader = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce' });
  const staticPage = await reader.newPage();
  const sitemap = await reader.request.get(origin + '/sitemap.xml');
  const paths = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)]
@@ -56,7 +56,7 @@ try {
  await staticPage.locator('.example summary').press('Enter');
  assert.equal(await staticPage.getByText('The center cell is 5.').isVisible(), false);
  await staticPage.goto(origin + '/app/');
- await staticPage.locator('label[for="choose-pace"]').click();
+ await staticPage.getByRole('navigation', { name: 'App features' }).getByRole('link', { name: 'Difficulty' }).click();
  assert.ok(await staticPage.locator('#film-pace video[controls]').isVisible());
  await staticPage.locator('label[for="step-column"]').click();
  assert.ok(await staticPage.locator('.reason .column').isVisible());
