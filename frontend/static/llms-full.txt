@@ -24,7 +24,7 @@ https://ukodus.now/galaxy/
 
 ## Platforms and data
 
-The iOS app offers touch controls. The app page includes demonstrations and the App Store link. In the browser, progress and a generated player ID are stored locally. Completed game results can be submitted for the leaderboard and puzzle statistics.
+The paid iPhone and iPad app offers touch controls, pencil marks, guided hints, a difficulty slider, and light and dark appearances. The app tour at https://ukodus.now/app/ shows each interaction and links to the App Store. In the browser, progress and a generated player ID are stored locally. Completed game results can be submitted for the leaderboard and puzzle statistics.
 https://ukodus.now/app/
 https://ukodus.now/privacy/
 

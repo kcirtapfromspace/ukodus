@@ -134,6 +134,17 @@ The browser adapter's upstream source and local changes are recorded in
 `vendor/sudoku-wasm/UPSTREAM.md`. See [arithmetic certificates and replay](docs/arithmetic-integration.md)
 for the proof format, offline commands, search limits, and browser API.
 
+### iOS showcase media
+
+The website tour uses simulator recordings of Ukodus 1.1.7 from native revision `e36d680`.
+The hint and pencil-mark chapters share the grid in `frontend/src/lib/hint-example.ts`.
+The difficulty chapter records the home-screen slider. The iPhone 17 and iPad Pro 11-inch
+appearance gallery uses that same grid on both devices.
+
+The three chapter films and the 29-second full cut live in
+`frontend/static/assets/ios-tour/`. Each close-up follows the corresponding native recording.
+The app page also provides still frames and a text description for each move.
+
 ### Building
 
 ```bash

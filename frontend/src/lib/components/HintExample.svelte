@@ -1,7 +1,7 @@
 <script lang="ts">
+	import { examplePuzzle as puzzle } from '$lib/hint-example';
 	let { linkToGame = true }: { linkToGame?: boolean } = $props();
 
-	const puzzle = '530070000600195000098000060800060003400803001700020006060000280000419005000080079';
 	const center = 40;
 </script>
 

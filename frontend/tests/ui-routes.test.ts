@@ -58,17 +58,18 @@ it('reveals secret technique families and individual techniques when unlocked', 
   expect(document.querySelectorAll('.technique-table tbody tr')).toHaveLength(46);
 });
 
-it('switches the app demonstration using both click and arrow keys', async () => {
+it('offers native films, appearance controls and a direct App Store link', async () => {
   render(AppPage);
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Terminal UI');
-  await fireEvent.click(screen.getByRole('tab', { name: 'WASM' }));
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('WASM');
-  expect(screen.getByRole('tab', { name: 'WASM' })).toHaveAttribute('aria-selected', 'true');
-  await fireEvent.keyDown(screen.getByRole('tab', { name: 'WASM' }), { key: 'ArrowRight' });
-  expect(screen.getByRole('tabpanel')).toHaveTextContent('Terminal UI');
-  for (const link of screen.getAllByRole('link', { name: 'Play in browser' })) {
-    expect(link).toHaveAttribute('href', '/play/');
+  expect(screen.getByRole('radio', { name: 'Guided hints' })).toBeChecked();
+  await fireEvent.click(screen.getByRole('radio', { name: 'Pencil marks' }));
+  expect(screen.getByRole('radio', { name: 'Pencil marks' })).toBeChecked();
+  expect(screen.getByRole('link', { name: 'Watch the tour' })).toHaveAttribute('href', '/assets/ios-tour/ukodus-tour.mp4');
+  for (const link of screen.getAllByRole('link', { name: 'View on the App Store' })) {
+    expect(link).toHaveAttribute('href', 'https://apps.apple.com/us/app/ukodus/id6758485043');
   }
+  await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
+  expect(screen.getByRole('radio', { name: 'Dark' })).toBeChecked();
+  expect(screen.getByRole('link', { name: 'Play in browser' })).toHaveAttribute('href', '/play/');
 });
 
 it('filters available techniques by name, family and tier and restores the catalog on clear', async () => {

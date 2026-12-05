@@ -55,6 +55,17 @@ try {
  assert.ok(await staticPage.getByText('The center cell is 5.').isVisible());
  await staticPage.locator('.example summary').press('Enter');
  assert.equal(await staticPage.getByText('The center cell is 5.').isVisible(), false);
+ await staticPage.goto(origin + '/app/');
+ await staticPage.locator('label[for="choose-pace"]').click();
+ assert.ok(await staticPage.locator('#film-pace video[controls]').isVisible());
+ await staticPage.locator('label[for="step-column"]').click();
+ assert.ok(await staticPage.locator('.reason .column').isVisible());
+ await staticPage.locator('label[for="look-dark"]').click();
+ assert.ok(await staticPage.locator('#look-dark').isChecked());
+ const movie = await staticPage.getByRole('link', { name: 'Watch the tour' }).getAttribute('href');
+ const movieHeader = await reader.request.get(origin + movie, { headers: { Range: 'bytes=0-63' } });
+ assert.ok(movieHeader.ok());
+ assert.ok((await movieHeader.body()).includes(Buffer.from('ftyp')));
  await reader.close();
  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
  /** @type {string[]} */

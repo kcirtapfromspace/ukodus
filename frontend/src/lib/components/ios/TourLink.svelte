@@ -1,0 +1,151 @@
+<script lang="ts">
+	import { tick } from 'svelte';
+	let { chapters }: { chapters: string } = $props();
+	let dialog: HTMLDialogElement;
+	let trigger: HTMLAnchorElement;
+	let followingChapters = false;
+	let player = $state<HTMLVideoElement>();
+	let showing = $state(false);
+	const movie = '/assets/ios-tour/ukodus-tour.mp4';
+
+	function closed() {
+		showing = false;
+		if (!followingChapters) trigger.focus({ preventScroll: true });
+		followingChapters = false;
+	}
+
+	async function open(event: MouseEvent) {
+		if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !dialog.showModal)
+			return;
+		event.preventDefault();
+		showing = true;
+		dialog.showModal();
+		await tick();
+		void player?.play().catch(() => {});
+	}
+</script>
+
+<a bind:this={trigger} class="watch" href={movie} onclick={open}
+	><i aria-hidden="true"></i> Watch the tour</a
+>
+<dialog bind:this={dialog} aria-labelledby="film-title" onclose={closed}>
+	<div class="head">
+		<h2 id="film-title">Ukodus on iOS</h2>
+		<form method="dialog">
+			<button type="submit" aria-label="Close film">Close <span aria-hidden="true">×</span></button>
+		</form>
+	</div>
+	{#if showing}
+		<video
+			bind:this={player}
+			controls
+			playsinline
+			muted
+			poster="/assets/ios-tour/app-cover.jpg"
+			src={movie}
+			width="1120"
+			height="660"
+			aria-label="Ukodus app tour with guided hints, pencil marks, and the difficulty slider"
+		></video>
+	{/if}
+	<div class="foot">
+		<p>Guided hints, pencil marks, and difficulty on iPhone.</p>
+		<a
+			href={chapters}
+			onclick={() => {
+				followingChapters = true;
+				dialog.close();
+			}}>Explore each move <span aria-hidden="true">↓</span></a
+		>
+	</div>
+</dialog>
+
+<style>
+	.watch {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		min-height: 47px;
+		padding-inline: 3px;
+		font: 600 14px/1.2 var(--sans);
+	}
+	.watch i {
+		width: 0;
+		height: 0;
+		border-block: 4px solid transparent;
+		border-left: 6px solid currentColor;
+	}
+	dialog {
+		color-scheme: dark;
+		color: #f9f6ef;
+		background: #252520;
+		border: 1px solid #77766d;
+		border-radius: 16px;
+		width: min(920px, calc(100% - 24px));
+		max-height: 94dvh;
+		overflow: auto;
+		overscroll-behavior: contain;
+		padding: 0;
+		box-shadow: 0 30px 120px #0009;
+	}
+	dialog::backdrop {
+		background: #131310cd;
+		backdrop-filter: blur(8px);
+	}
+	dialog[open] {
+		animation: open-film 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+	}
+	@keyframes open-film {
+		from {
+			opacity: 0.4;
+			transform: translateY(9px) scale(0.99);
+		}
+	}
+	.head,
+	.foot {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 10px 16px;
+		padding: 6px 18px;
+	}
+	h2 {
+		margin: 0;
+		font: 550 15px var(--sans);
+		letter-spacing: 0;
+	}
+	button,
+	.foot a {
+		display: inline-flex;
+		align-items: center;
+		gap: 8px;
+		min-height: 44px;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: 550 13px var(--sans);
+	}
+	button span {
+		font-size: 20px;
+	}
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 69dvh;
+		background: #171714;
+	}
+	.foot {
+		flex-wrap: wrap;
+	}
+	.foot p {
+		margin: 0;
+		padding-block: 7px;
+		color: #cccac2;
+		font-size: 13px;
+	}
+	.foot a {
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+</style>

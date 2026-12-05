@@ -4,7 +4,7 @@
 
 <SeoHead
 	title="About Ukodus — Sudoku Hints, Ratings and the Galaxy"
-	description="Ukodus is a free, open-source Sudoku app with 46 solving techniques, 8 difficulty tiers, progressive hints with logical proofs, and a unique Galaxy visualization. No ads, no accounts."
+	description="Ukodus is an open-source Sudoku project with 46 solving techniques, 8 difficulty tiers, progressive hints with logical proofs, and a unique Galaxy visualization. No ads, no accounts."
 	url="https://ukodus.now/about/"
 	jsonLd={{
 		'@context': 'https://schema.org',
@@ -18,7 +18,7 @@
 	<section class="page-intro">
 		<h1>Why Ukodus?</h1>
 		<p class="lead">
-			Ukodus is a free, open-source Sudoku platform with 46 techniques in its solver catalog,
+			Ukodus is an open-source Sudoku platform with 46 techniques in its solver catalog,
 			technique-based difficulty ratings, progressive hints that teach you real solving logic,
 			and a Galaxy map of puzzles grouped by solving technique. You can play without an account.
 		</p>
@@ -142,8 +142,8 @@
 		<h2>Frequently asked questions</h2>
 
 		<div class="faq-item">
-			<h3>Is Ukodus really free?</h3>
-			<p>Yes. No ads, no premium tier, no in-app purchases. The project is open source and funded by the developer.</p>
+			<h3>How much does Ukodus cost?</h3>
+			<p>The browser game is free. The native iPhone and iPad app is a paid download. See the <a href="https://apps.apple.com/us/app/ukodus/id6758485043">App Store listing</a> for your local price.</p>
 		</div>
 
 		<div class="faq-item">
