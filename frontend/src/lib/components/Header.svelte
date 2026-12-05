@@ -105,12 +105,14 @@
 		.product .nav-controls :global(.theme-toggle) { min-width:38px; }
 		.product:not(.enhanced) .navigation { flex-wrap:wrap; }
 	}
-	@media(max-width:365px) {
+	@media(max-width:420px) {
 		.product .topbar-inner { width:calc(100% - 20px); gap:6px; }
 		.product .brand { gap:6px; }
 		.product .brand img { width:27px; height:27px; }
 		.product .wordmark { font-size:18px; }
 		.product .store-shortcut { font-size:12px; padding-inline:8px; gap:2px; margin-right:4px; }
+	}
+	@media(max-width:365px) {
 		.product .menu-toggle { width:42px; font-size:0; gap:0; justify-content:center; }
 	}
 	@media (max-width: 760px) {
