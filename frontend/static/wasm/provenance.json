@@ -3,13 +3,13 @@
   "target": "wasm32-unknown-unknown",
   "core": {
     "repository": "https://github.com/kcirtapfromspace/sudoku-core",
-    "base_revision": "094a836f11b414b0f734c292ca3b387fcd461cc6",
-    "vendored_source_sha256": "cad38ffb9530d08d48e80f5a1707dccd70d2be2e35fafc487cf3ba14d28cdbae",
-    "source_sha256": "a94ca50e34b80827b4fc08d07a924663455ff3acedc2e2b2984711e6b7e4ba1f",
+    "base_revision": "cbfbcbdb05eb1e83e13e8c3770cd617abc2caae0",
+    "vendored_source_sha256": "c8d7e93503609e2cb6e50340a43a1ac2b51cc56aad255a63f4bd6d5e5cb76db6",
+    "source_sha256": "9570b206cc87620b85db3f5c05e3649423e7a01bb23c175bab0a81b93c84b220",
     "files": {
       "Cargo.lock": "26d4de4c3c22813406b705c678e006656cdd833e5e54b7e4749b14bbe0d049b8",
       "Cargo.toml": "c4bf3c09d6033f91d0e7361a75b02033d851814c36b234d914ccfdfb5aeb01b2",
-      "src/bitset.rs": "5e4dc826743e58c6f5ee3fd543d4ac3ae90a18d68bd35b99e506eeb08197f14e",
+      "src/bitset.rs": "593c3c245de3060af38799219b7036766ed6e5a3e24e59b122ae8ca2ac47c23a",
       "src/bitset_tests.rs": "2b49ee787eaa2461dbebc7a75fc42f4b5e732b67e8a34f9b378d2906853f4524",
       "src/cell.rs": "9fea44963d02c56df35ca1faa36e5c3dfc61afe83fb5af5000784d8d39ae8456",
       "src/cell_tests.rs": "49d1a7f7348bc6b96f7790c6ce736710c514ae017df3cbd0e620053076b0d53c",
@@ -19,8 +19,8 @@
       "src/diversity_tests.rs": "bb283a157af0ea8555de1824bfbcafd60a0c598ecca54d2711cc31a30a3237ae",
       "src/generator.rs": "efaa348124c829b590956aa1c5f99d3daf16660f4138d1aa53322bdfb9cad7ae",
       "src/generator_tests.rs": "8a72c68576ca887d937f64422274e65c6082bf8b5da4eed031af4ba324b1b268",
-      "src/grid.rs": "69b96c92679853aad9881cf1c53df6ca2396b2d2f202bab1516ca3c832b71cb4",
-      "src/grid_tests.rs": "1e8ca34fd10685f6a470371c8dd72a9dc8c4836728c07ce71cab963bf10f9929",
+      "src/grid.rs": "b54418550c635b35184f1ab78b74039420ea684284f5748ed9e6a9901002f863",
+      "src/grid_tests.rs": "07e95aa824ee0a843e1b38143b7e9e771d3d5e157c54b58e00354fd2c16ed1fc",
       "src/hash.rs": "023de23325d0db896947b5db93ca6045702002b8fbeba96544179604ace0063a",
       "src/hash_tests.rs": "0cf481c3af24efc8b3c40ce8a77e0d35641c3db9912bcd1bd09b692260f42332",
       "src/lib.rs": "2bd078978c0c9464b6710d9abb6095091e5e3f3245ccb0648a1d7ca582ca41dd",
@@ -41,10 +41,10 @@
       "src/solver/basic_tests.rs": "ecd0379e0bb45557cc24406cb15a52e898b91c03ffe7b0e83dc4cfcf7a932d22",
       "src/solver/behavior_tests.rs": "0f4fbc028acca2a97b2eaee1fa8b4b55f7519b4a03a654a2a90da03a634445e9",
       "src/solver/explain.rs": "47d98e4e76aca44b50c9314377874bc24d509f84ead14d91c1627e7e3aa1c592",
-      "src/solver/fabric.rs": "8a245d948cb581a14bd1cecfa50b776e9e47130a310d3ea858abdb618302323c",
+      "src/solver/fabric.rs": "69bb4c604a623e821429e1207257b1791537ba804ec2443be9b3ed7f28f754d5",
       "src/solver/fabric_tests.rs": "c0e12ada7fdcc00eb7e0faa2a37d679ec7b24a8eaa097629b9db43d591244c15",
       "src/solver/fish_engine.rs": "99b1ece07aa745d5578129b8c626b4855fb1c59160fa641c8f1fba90738cc49d",
-      "src/solver/mod.rs": "feb104a0b297d673f54943c6e7aff0857ed8fbcda67de75e424b0c376fc5a9a1",
+      "src/solver/mod.rs": "d49558494ea1f397722018eee1315a16e75960e9f0e2ba0a7b04ef646348fd50",
       "src/solver/mod_tests.rs": "736e690e8e09f6fb506b8fba083198f0306cd7caf39c0980b6c4e3e1ed964dd2",
       "src/solver/technique_tests.rs": "24930f90e54dd85a01b782bda809e28dc7926342116bdbdb99dfb7fa083df201",
       "src/solver/types.rs": "54eedb633387773b7e95ced5002164a7036b135bb8a824925ae3c3233bf4e2ab",
@@ -69,7 +69,7 @@
     }
   },
   "toolchain": {
-    "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+    "rustc": "rustc 1.99.0 (b940084d7 2026-09-28)",
     "wasm-pack": "wasm-pack 0.14.0"
   },
   "build_scripts": {
@@ -78,7 +78,7 @@
   },
   "artifacts": {
     "sudoku_wasm.js": "9e53583f9fd9d6b312f19502cd5889b95e86be6c665d5f0c39dd046f3ca7bba0",
-    "sudoku_wasm_bg.wasm": "f2647c6dbbab743619262504c0f921516334e37f098e0fbf7a9dcd785e8700eb",
+    "sudoku_wasm_bg.wasm": "f5bb59926ceae7162efe53072eef29b23b16f3310d7cf0d903b2771841f64595",
     "sudoku_wasm.d.ts": "7358ce1e91a69fff8fa4e4945299a659fc25d3bdbd3d0d4f224515b01c562995",
     "sudoku_wasm_bg.wasm.d.ts": "c6bc0520a2f48363156bac9df4a1e56d1a18524503ee8d58e9e0472ba8766677",
     "package.json": "fb2acf11d9e0f6cb69204280356fbc565f894c9cd0914d7e4c5343c0ca74bd0c"
