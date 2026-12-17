@@ -1,6 +1,8 @@
+import { playerStore } from './player.svelte';
+import type { SudokuGame } from '$lib/wasm/loader';
+
 const SAVE_KEY = 'sudoku_save';
 const STATS_KEY = 'sudoku_stats';
-const SECRETS_KEY = 'ukodus_secrets';
 
 export interface GameStats {
 	games_played: number;
@@ -17,15 +19,20 @@ class GameStore {
 		best_time: 999999
 	});
 
-	saveState(game: { get_state_json(): string; get_stats_json(): string; is_secrets_unlocked?(): boolean }) {
+	// Unlocks belong to the player. Loading a fresh puzzle must never revoke one.
+	syncSecrets(game: Pick<SudokuGame, 'is_secrets_unlocked' | 'set_secrets_unlocked'>) {
+		try {
+			const unlocked = game.is_secrets_unlocked?.();
+			if (playerStore.secrets && !unlocked) game.set_secrets_unlocked?.(true);
+			else if (unlocked && !playerStore.secrets) playerStore.setSecrets(true);
+		} catch { /* Older engines may not support unlocks. */ }
+	}
+
+	saveState(game: Pick<SudokuGame, 'get_state_json' | 'get_stats_json' | 'is_secrets_unlocked' | 'set_secrets_unlocked'>) {
+		this.syncSecrets(game);
 		try {
 			localStorage.setItem(SAVE_KEY, game.get_state_json());
 			localStorage.setItem(STATS_KEY, game.get_stats_json());
-			try {
-				if (game.is_secrets_unlocked) {
-					localStorage.setItem(SECRETS_KEY, game.is_secrets_unlocked() ? '1' : '0');
-				}
-			} catch { /* method not available */ }
 		} catch { /* save failed */ }
 	}
 

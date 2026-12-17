@@ -272,12 +272,29 @@ try {
  assert.doesNotThrow(() => JSON.parse(saved.game || ''));
  assert.doesNotThrow(() => JSON.parse(saved.stats || ''));
  assert.equal(await page.getByPlaceholder('ACE').count(), 0);
+ // Unlock on the live board, then follow client-side links without reloading.
+ const konami = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+ assert.equal(returnedGame.secrets_unlocked, false);
+ for (const key of konami) await page.locator('#game-canvas').press(key);
+ assert.equal(await page.evaluate(() => localStorage.getItem('ukodus_secrets')), '1');
+ assert.equal((await captureGame()).secrets_unlocked, true);
+ await page.locator('#primary-navigation a[href="/how-to-play/"]').click();
+ await page.getByRole('heading', { name: 'Master and Extreme' }).waitFor();
+ await page.locator('.guide-nav a[href="/techniques/"]').click();
+ await page.locator('#chains').waitFor();
+ await page.locator('.guide-nav a[href="/difficulty/"]').click();
+ await page.getByRole('heading', { name: '8 Difficulty Tiers' }).waitFor();
+ assert.equal(await page.locator('html').getAttribute('data-smoke-navigation'), 'same-document');
  // Visit the prerendered Galaxy directly and verify that hydration enables its map and controls.
  const star = { id: 'smoke', puzzle_hash: 'smoke', short_code: 'M1A2B3C4', difficulty: 'Easy',
   se_rating: 2.3, techniques: ['NakedSingle'], play_count: 4 };
  await page.route('**/api/v1/galaxy/overview', route => route.fulfill({ json: { nodes: [star], edges: [] } }));
  await page.route('**/api/v1/galaxy/stats', route => route.fulfill({ json: { total_puzzles: 1, total_plays: 4 } }));
- await page.goto(origin + '/galaxy/');
+ await page.locator('#primary-navigation a[href="/galaxy/"]').click();
+ await page.locator('.constellation-rail').getByText('Chains', { exact: true }).waitFor();
+ assert.equal(await page.locator('html').getAttribute('data-smoke-navigation'), 'same-document');
+ await page.reload();
+ await page.locator('.constellation-rail').getByText('Chains', { exact: true }).waitFor();
  await page.getByRole('button', { name: 'Puzzle M1A2B3C4, Easy, 4 plays' }).waitFor();
  await page.getByRole('button', { name: 'Filter sky' }).click();
  await page.getByRole('complementary', { name: 'Galaxy filters' }).waitFor();

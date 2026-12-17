@@ -1,5 +1,5 @@
 <script lang="ts">
- import { onMount } from 'svelte';
+ import { onMount, untrack } from 'svelte';
  import SeoHead from '$lib/components/SeoHead.svelte';
  import GalaxyGraph from '$lib/galaxy/GalaxyGraph.svelte';
  import GalaxyFilters from '$lib/galaxy/GalaxyFilters.svelte';
@@ -17,10 +17,11 @@
   galaxyStore.selectNode(null); galaxyStore.focusFamily(key); filtersOpen = false;
  }
  function closeFilters(event: KeyboardEvent) { if (event.key === 'Escape' && filtersOpen) { filtersOpen = false; filterButton?.focus(); } }
- onMount(() => {
-  galaxyStore.initWithSecrets(playerStore.secrets);
-  interactive = true;
+ $effect(() => {
+  const unlocked = playerStore.secrets;
+  untrack(() => galaxyStore.initWithSecrets(unlocked));
  });
+ onMount(() => { interactive = true; });
 </script>
 
 <svelte:window onkeydown={closeFilters} />

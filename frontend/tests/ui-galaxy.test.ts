@@ -141,6 +141,21 @@ it('shows aggregate counts and counts each observed visible technique once', asy
   expect(view.container.querySelectorAll('.stat-value')[2]).toHaveTextContent(/^3 \/ 46$/);
 });
 
+it('enables newly unlocked stars on an open map without resetting other filters', async () => {
+  galaxyStore.nodes = [node('secret', 'XChain')];
+  galaxyStore.activeFilters = new Set(['singles']);
+  render(GalaxyPage);
+  expect(screen.queryByRole('button', { name: /^Chains/ })).not.toBeInTheDocument();
+  playerStore.secrets = true;
+  await tick();
+  expect(screen.getByRole('button', { name: /^Chains/ })).toBeEnabled();
+  expect(galaxyStore.activeFilters.has('chains')).toBe(true);
+  expect(galaxyStore.activeFilters.has('fish')).toBe(false);
+  galaxyStore.toggleFilter('chains');
+  await tick();
+  expect(galaxyStore.activeFilters.has('chains')).toBe(false);
+});
+
 it('renders the empty galaxy page and initializes unlocked families', async () => {
   playerStore.secrets = true;
   const init = vi.spyOn(galaxyStore, 'initWithSecrets');

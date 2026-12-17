@@ -53,7 +53,7 @@ it('round-trips game state, stats and secrets and formats statistics', async () 
  gameStore.updateStats('broken'); expect(gameStore.stats.games_played).toBe(3);
  gameStore.updateStats('{}'); expect(gameStore.stats).toEqual({ games_played: 0, games_won: 0, current_streak: 0, best_time: 999999 });
  gameStore.saveState({ get_state_json: () => 'state', get_stats_json: () => '{}', is_secrets_unlocked: () => false });
- expect(localStorage.getItem('ukodus_secrets')).toBe('0');
+ expect(localStorage.getItem('ukodus_secrets')).toBe('1');
 });
 
 it('does not interrupt gameplay when saving or optional WASM preferences fail', async () => {
