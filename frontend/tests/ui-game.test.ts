@@ -106,6 +106,36 @@ it('tolerates corrupt saved data and optional prefetch failures', async () => {
   expect(screen.queryByText(/Failed to load/)).not.toBeInTheDocument();
 });
 
+it('publishes engine unlocks before navigating and keeps them across fresh boards', async () => {
+  const view = render(GameCanvas, { onready: vi.fn() });
+  await settle();
+  services.game.is_secrets_unlocked.mockReturnValue(true);
+  await fireEvent.keyDown(window, { key: 'a' });
+  expect(playerStore.secrets).toBe(true);
+  expect(localStorage.getItem('ukodus_secrets')).toBe('1');
+  services.game.is_secrets_unlocked.mockReturnValue(false);
+  view.unmount();
+  expect(localStorage.getItem('ukodus_secrets')).toBe('1');
+});
+
+it('applies site unlocks to the running game and to a replacement puzzle', async () => {
+  render(GameCanvas, { onready: vi.fn() });
+  await settle();
+  playerStore.setSecrets(true);
+  await settle();
+  expect(services.game.set_secrets_unlocked).toHaveBeenCalledWith(true);
+  services.game.screen_state.mockReturnValueOnce('Loading');
+  const frame = () => {
+    const pending = [...frames.values()];
+    frames.clear();
+    for (const callback of pending) callback(16);
+  };
+  frame();
+  services.game.set_secrets_unlocked.mockClear();
+  frame();
+  expect(services.game.set_secrets_unlocked).toHaveBeenCalledWith(true);
+});
+
 it('routes keys to the engine, suppresses browser game shortcuts, and respects modals', async () => {
   render(GameCanvas, { onready: vi.fn() });
   await settle();
@@ -173,7 +203,7 @@ it('debounces resizes and removes listeners, pending work and services on unmoun
   view.unmount();
   expect(localStorage.getItem('sudoku_save')).toBe('{"state":"saved"}');
   expect(localStorage.getItem('sudoku_stats')).toBe('{}');
-  expect(localStorage.getItem('ukodus_secrets')).toBe('0');
+  expect(localStorage.getItem('ukodus_secrets')).toBeNull();
   expect(services.bridgeStop).toHaveBeenCalledOnce();
   expect(services.destroy).toHaveBeenCalledOnce();
   expect(services.miningStop).toHaveBeenCalledOnce();

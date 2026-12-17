@@ -2,7 +2,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { loadWasm, type SudokuGame, type VisibleHint } from '$lib/wasm/loader';
 	import { themeStore } from '$lib/stores/theme.svelte';
-	import { playerStore } from '$lib/stores/player.svelte';
+	import { gameStore } from '$lib/stores/game.svelte';
 	import { posthogStore } from '$lib/stores/posthog.svelte';
 	import { GameBridge } from './GameBridge';
 	import { puzzlePrefetch } from '$lib/wasm/puzzle-prefetch';
@@ -57,6 +57,7 @@
 	function playKey(event: KeyboardEvent) {
 		if (!game) return;
 		game.handle_key(event);
+		gameStore.syncSecrets(game);
 		const current = game.get_visible_hint_json();
 		hint = current ? JSON.parse(current) : null;
 	}
@@ -90,12 +91,7 @@
 	}
 
 	function saveGame() {
-		if (!game) return;
-		localStorage.setItem('sudoku_save', game.get_state_json());
-		localStorage.setItem('sudoku_stats', game.get_stats_json());
-		try {
-			localStorage.setItem('ukodus_secrets', game.is_secrets_unlocked?.() ? '1' : '0');
-		} catch { /* method not available */ }
+		if (game) gameStore.saveState(game);
 	}
 
 	function warmupPuzzle(difficulty: string) {
@@ -136,7 +132,7 @@
 			} else if (sharedPuzzle && sharedPuzzle.length === 81) {
 				try { game.load_puzzle_string(sharedPuzzle); } catch { /* invalid */ }
 			} else {
-				const saved = localStorage.getItem('sudoku_save');
+				const saved = gameStore.loadSavedState();
 				if (saved) {
 					try { game.load_state_json(saved); } catch { /* corrupt */ }
 				}
@@ -148,14 +144,10 @@
 				warmupPuzzle(currentDiff);
 			} catch { /* prefetch not critical */ }
 
-			const savedStats = localStorage.getItem('sudoku_stats');
+			const savedStats = gameStore.loadSavedStats();
 			if (savedStats) {
 				try { game.load_stats_json(savedStats); } catch { /* corrupt */ }
 			}
-
-			try {
-				if (playerStore.secrets) game.set_secrets_unlocked?.(true);
-			} catch { /* method not available */ }
 
 			// Resize handler
 			window.addEventListener('resize', handleResize);
@@ -218,10 +210,15 @@
 			}
 
 			// Game loop — checks for pending new game each frame
+			let previousScreen: string | undefined;
 			function gameLoop() {
 				if (!game || destroyed) return;
 				game.tick();
-				if (game.screen_state?.() === 'Loading') {
+				const screen = game.screen_state?.();
+				// Wins can award an unlock, and a new puzzle can replace the engine state.
+				if (screen !== previousScreen) gameStore.syncSecrets(game);
+				previousScreen = screen;
+				if (screen === 'Loading') {
 					handlePendingNewGame();
 				}
 				animationId = requestAnimationFrame(gameLoop);
@@ -246,6 +243,10 @@
 			errorMsg = 'Failed to load: ' + (err instanceof Error ? err.message : String(err));
 			loading = false;
 		}
+	});
+
+	$effect(() => {
+		if (game) gameStore.syncSecrets(game);
 	});
 
 	// Sync theme to WASM

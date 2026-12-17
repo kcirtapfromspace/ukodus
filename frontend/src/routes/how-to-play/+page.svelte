@@ -1,5 +1,6 @@
 <script lang="ts">
 	import RegionStudy from '$lib/components/RegionStudy.svelte';
+	import { playerStore } from '$lib/stores/player.svelte';
 	import SeoHead from '$lib/components/SeoHead.svelte';
 </script>
 
@@ -17,7 +18,7 @@
 	<nav class="section-nav" aria-label="Playing guide sections"><a href="#getting-started">Getting started ↓</a><a href="#controls">Controls ↓</a><a href="#hints">Hints ↓</a><a href="#sharing">Sharing ↓</a></nav>
 	<section class="section" id="getting-started">
 		<h2>Getting Started</h2>
-		<p>Click <a href="/play/">Play</a> and choose a difficulty tier. Six tiers are available by default:</p>
+			<p>Click <a href="/play/">Play</a> and press <kbd>n</kbd> to choose a difficulty tier. {playerStore.secrets ? 'All eight tiers are unlocked.' : 'Six tiers are available by default.'}</p>
 		<div class="grid">
 			<div class="card">
 				<h3>Beginner</h3>
@@ -41,8 +42,13 @@
 				<p>Demands advanced techniques: XY-Wings, Unique Rectangles, and more.</p>
 			</div>
 			<div class="card">
-				<h3>Secret Tiers</h3>
-				<p>Master and Extreme tiers are hidden by default. Discover how to unlock them for the hardest puzzles.</p>
+				{#if playerStore.secrets}
+					<h3>Master and Extreme</h3>
+					<p>In the menu, press <kbd>7</kbd> for Master or <kbd>8</kbd> for Extreme. Explore the <a href="/techniques/#chains">advanced techniques</a>.</p>
+				{:else}
+					<h3>Secret Tiers</h3>
+					<p>Master and Extreme tiers are hidden by default. Discover how to unlock them for the hardest puzzles.</p>
+				{/if}
 			</div>
 		</div>
 	</section>

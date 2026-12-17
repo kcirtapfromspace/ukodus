@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { createRawSnippet } from 'svelte';
 import RootLayout from '../src/routes/+layout.svelte';
 import PlayLayout from '../src/routes/play/+layout.svelte';
@@ -19,6 +19,7 @@ vi.mock('../src/lib/stores/posthog.svelte', () => ({
 const children = createRawSnippet(() => ({ render: () => '<main>Route content</main>' }));
 
 beforeEach(() => {
+  localStorage.clear();
   playerStore.id = 'saved-player';
   playerStore.tag = 'ACE';
   playerStore.secrets = false;
@@ -26,7 +27,42 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+  vi.useRealTimers();
   document.body.classList.remove('secrets-unlocked');
+});
+
+const code = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
+
+it('unlocks immediately with either letter case and announces it briefly', async () => {
+  vi.useFakeTimers();
+  render(RootLayout, { children });
+  for (const key of [...code.slice(0, 8), 'Shift', 'B', 'A']) await fireEvent.keyDown(window, { key });
+  expect(playerStore.secrets).toBe(true);
+  expect(localStorage.getItem('ukodus_secrets')).toBe('1');
+  expect(document.body).toHaveClass('secrets-unlocked');
+  expect(screen.getByRole('status')).toHaveTextContent('Master and Extreme unlocked');
+  await vi.advanceTimersByTimeAsync(5000);
+  expect(screen.getByRole('status')).toBeEmptyDOMElement();
+});
+
+it('ignores typing, shortcuts and interrupted codes, then accepts a fresh attempt', async () => {
+  render(RootLayout, { children });
+  const input = document.createElement('input');
+  screen.getByRole('main').appendChild(input);
+  for (const key of code) await fireEvent.keyDown(input, { key });
+  for (const key of code) await fireEvent.keyDown(window, { key, metaKey: key === 'b' });
+  for (const key of [...code.slice(0, 8), 'x', 'b', 'a']) await fireEvent.keyDown(window, { key });
+  expect(playerStore.secrets).toBe(false);
+  await fireEvent.keyDown(window, { key: 'ArrowUp' });
+  for (const key of code) await fireEvent.keyDown(window, { key });
+  expect(playerStore.secrets).toBe(true);
+});
+
+it('receives an unlock from another open tab', async () => {
+  render(RootLayout, { children });
+  window.dispatchEvent(new StorageEvent('storage', { key: 'ukodus_secrets', newValue: '1' }));
+  expect(playerStore.secrets).toBe(true);
+  expect(document.body).toHaveClass('secrets-unlocked');
 });
 
 it('renders the shared navigation and route content while restoring the player identity', () => {

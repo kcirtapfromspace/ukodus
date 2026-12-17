@@ -178,8 +178,7 @@ class GalaxyStore {
 
 	initWithSecrets(secretsUnlocked: boolean) {
 		if (secretsUnlocked) {
-			const all = new Set(Object.keys(TECHNIQUE_FAMILIES));
-			this.activeFilters = all;
+			this.activeFilters = new Set([...this.activeFilters, ...SECRET_FAMILIES]);
 		}
 	}
 
